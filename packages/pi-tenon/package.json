@@ -1,0 +1,51 @@
+{
+  "name": "pi-tenon",
+  "version": "0.1.0",
+  "description": "Purely defensive AppSec extensions and Agent Skills package for Pi (@earendil-works/pi-coding-agent)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "appsec",
+    "defensive-security",
+    "sast",
+    "vex",
+    "semgrep",
+    "tenon"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yanauto/tenon.git",
+    "directory": "packages/pi-tenon"
+  },
+  "files": [
+    "extensions",
+    "skills",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/defensive-bash-guard.ts",
+      "./extensions/loop-breaker-tree.ts",
+      "./extensions/verification-gate.ts"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "changelogPath": "./CHANGELOG.md"
+  },
+  "scripts": {
+    "test": "node --test tests/extensions.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-agent-core": "*",
+    "typebox": "*"
+  }
+}

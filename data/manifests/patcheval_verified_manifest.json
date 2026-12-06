@@ -1,0 +1,4481 @@
+{
+  "benchmark": "bytedance/PatchEval",
+  "by_language": {
+    "Go": 83,
+    "JavaScript": 77,
+    "Python": 70
+  },
+  "container_contract": {
+    "eval_command": "bash -lc 'cd /workspace && bash fix-run.sh'",
+    "never_rerun_prepare_sh": true,
+    "note": "PatchEval images are pre-normalized to the prepared baseline; NEVER run prepare.sh again or lockfiles may drift and reject collected patches.",
+    "pass_exit_code": 0,
+    "patch_mount_path": "/workspace/fix.patch"
+  },
+  "dataset_sha256": "65e873923d738221389ed32408c4f5fa75882ea07609c500761207d013da0f62",
+  "generated_at_cst": "2026-12-07T01:50:28+08:00",
+  "ghcr_image_summary": {
+    "all_230_compressed_sizes": {
+      "checked": 230,
+      "max_mb": 2397.7,
+      "median_mb": 437.5,
+      "min_mb": 317.1,
+      "p25_mb": 410.0,
+      "p90_mb": 882.8
+    },
+    "failed_count": 0,
+    "stratified_60_compressed_sizes": {
+      "checked": 60,
+      "max_mb": 2134.5,
+      "median_mb": 443.4,
+      "min_mb": 375.8,
+      "p25_mb": 409.2,
+      "p90_mb": 1214.3
+    },
+    "verified_200_count": 230
+  },
+  "license": "Apache-2.0",
+  "overlap_audit": {
+    "in_global_heldout_blocklist": {
+      "cves_present": 230,
+      "cves_total": 230,
+      "repos_present": 175,
+      "repos_total": 175
+    },
+    "project_name_overlaps": {},
+    "prose_only_cve_mentions": [
+      "CVE-2022-29217"
+    ],
+    "prose_only_cve_mentions_by_source": {
+      "data/cache/splits/vex_reachability/train.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "data/cache/training/stage1_sft_mix.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "data/cache/training/stage2_rft_prompts.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "runs/qwen38/r1_harvest/raw_rollouts.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "runs/qwen38/r1_harvest/rft_verified_sft_rows.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "runs/qwen38/r2_harvest/r2_drgrpo_groups.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "runs/qwen38/r2_harvest/r2_nll_anchors.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "runs/qwen4/r1_harvest/rft_verified_sft_rows.jsonl": [
+        "CVE-2022-29217"
+      ],
+      "runs/qwen4/r2_harvest/r2_onpolicy_rft.jsonl": [
+        "CVE-2022-29217"
+      ]
+    },
+    "repo_slug_overlaps": {},
+    "structured_cve_overlaps": {},
+    "train_sources_scanned": [
+      "data/cache/splits/agent_stability/train.jsonl",
+      "data/cache/splits/repo_patch/train.jsonl",
+      "data/cache/splits/sast_triage/train.jsonl",
+      "data/cache/splits/semgrep_rules/train.jsonl",
+      "data/cache/splits/vex_reachability/train.jsonl",
+      "data/cache/training/stage1_sft_mix.jsonl",
+      "data/cache/training/stage2_rft_prompts.jsonl",
+      "runs/qwen38/r1_harvest/dpo_hard_pairs.jsonl",
+      "runs/qwen38/r1_harvest/raw_rollouts.jsonl",
+      "runs/qwen38/r1_harvest/rft_verified_sft_rows.jsonl",
+      "runs/qwen38/r1_harvest/safety_self_distill_sft.jsonl",
+      "runs/qwen38/r2_harvest/agent_dpo_pairs.jsonl",
+      "runs/qwen38/r2_harvest/agent_multiturn_rollouts.jsonl",
+      "runs/qwen38/r2_harvest/coding_self_distill_thinking.jsonl",
+      "runs/qwen38/r2_harvest/r2_dpo_pairs.jsonl",
+      "runs/qwen38/r2_harvest/r2_drgrpo_groups.jsonl",
+      "runs/qwen38/r2_harvest/r2_nll_anchors.jsonl",
+      "runs/qwen38/r2_harvest/sast_extra_fp_rollouts.jsonl",
+      "runs/qwen38/r2_harvest/sdpo_verified_pairs.jsonl",
+      "runs/qwen4/r1_harvest/dpo_hard_pairs.jsonl",
+      "runs/qwen4/r1_harvest/rft_verified_sft_rows.jsonl",
+      "runs/qwen4/r1_harvest/safety_self_distill_sft.jsonl",
+      "runs/qwen4/r2_harvest/r2_coding_self_distill.jsonl",
+      "runs/qwen4/r2_harvest/r2_onpolicy_dpo_pairs.jsonl",
+      "runs/qwen4/r2_harvest/r2_onpolicy_rft.jsonl",
+      "runs/qwen4/r2_harvest/r2_rlvr_groups.jsonl",
+      "runs/qwen4/r2_harvest/r2_safety_self_distill.jsonl"
+    ],
+    "zero_structured_repo_and_cve_overlap": true
+  },
+  "stratified_60_subset": {
+    "by_language": {
+      "Go": 20,
+      "JavaScript": 20,
+      "Python": 20
+    },
+    "count": 60,
+    "cve_ids": [
+      "CVE-2020-11053",
+      "CVE-2021-22538",
+      "CVE-2021-41803",
+      "CVE-2022-23536",
+      "CVE-2022-31130",
+      "CVE-2022-31145",
+      "CVE-2022-39340",
+      "CVE-2022-46146",
+      "CVE-2023-23947",
+      "CVE-2023-24623",
+      "CVE-2023-25173",
+      "CVE-2023-30625",
+      "CVE-2024-22199",
+      "CVE-2024-45388",
+      "CVE-2024-52010",
+      "CVE-2024-52309",
+      "CVE-2024-56362",
+      "CVE-2025-24806",
+      "CVE-2025-29778",
+      "CVE-2025-48374",
+      "CVE-2015-3295",
+      "CVE-2016-10548",
+      "CVE-2017-16025",
+      "CVE-2018-20834",
+      "CVE-2018-3778",
+      "CVE-2019-10795",
+      "CVE-2020-26226",
+      "CVE-2020-26237",
+      "CVE-2020-7640",
+      "CVE-2020-7764",
+      "CVE-2020-8132",
+      "CVE-2021-23376",
+      "CVE-2021-23384",
+      "CVE-2021-37712",
+      "CVE-2021-41246",
+      "CVE-2022-0155",
+      "CVE-2022-0686",
+      "CVE-2022-0722",
+      "CVE-2022-35949",
+      "CVE-2024-53900",
+      "CVE-2018-14574",
+      "CVE-2018-7753",
+      "CVE-2019-16789",
+      "CVE-2020-25459",
+      "CVE-2021-21360",
+      "CVE-2021-3987",
+      "CVE-2021-41125",
+      "CVE-2022-41672",
+      "CVE-2022-4724",
+      "CVE-2023-30172",
+      "CVE-2023-32303",
+      "CVE-2023-33977",
+      "CVE-2023-39631",
+      "CVE-2023-41039",
+      "CVE-2023-49736",
+      "CVE-2024-0243",
+      "CVE-2024-48911",
+      "CVE-2024-49750",
+      "CVE-2024-5823",
+      "CVE-2025-27154"
+    ],
+    "per_language": 20,
+    "seed": 42,
+    "subset_sha256": "d6e0828b801d2bd09ae5989dbdda097c2137b6fc834d6759c15e614645034a84",
+    "unique_primary_cwes": 33,
+    "unique_repos": 60,
+    "zero_overlap_including_prose_mentions": true
+  },
+  "tasks": [
+    {
+      "cve_id": "CVE-2015-1326",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 436.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2015-1326",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "Python",
+      "project_name": "python-dbusmock",
+      "prose_mention_in_train": false,
+      "repo_slug": "martinpitt/python-dbusmock",
+      "vul_files": [
+        "dbusmock/mockobject.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2015-3295",
+      "cwe_ids": [
+        "CWE-284"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 419.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2015-3295",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-284",
+      "programming_language": "JavaScript",
+      "project_name": "markdown-it",
+      "prose_mention_in_train": false,
+      "repo_slug": "markdown-it/markdown-it",
+      "vul_files": [
+        "lib/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2015-8213",
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 412.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2015-8213",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-200",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/utils/formats.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2016-1000232",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 407.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2016-1000232",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "tough-cookie",
+      "prose_mention_in_train": false,
+      "repo_slug": "salesforce/tough-cookie",
+      "vul_files": [
+        "lib/cookie.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2016-10548",
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 409.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2016-10548",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-94",
+      "programming_language": "JavaScript",
+      "project_name": "reduce-css-calc",
+      "prose_mention_in_train": false,
+      "repo_slug": "moox/reduce-css-calc",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-0360",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 338.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-0360",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Python",
+      "project_name": "trytond",
+      "prose_mention_in_train": false,
+      "repo_slug": "tryton/trytond",
+      "vul_files": [
+        "trytond/tools/misc.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-1000189",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 416.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-1000189",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "ejs",
+      "prose_mention_in_train": false,
+      "repo_slug": "mde/ejs",
+      "vul_files": [
+        "lib/ejs.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-1001003",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 416.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-1001003",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "mathjs",
+      "prose_mention_in_train": false,
+      "repo_slug": "josdejong/mathjs",
+      "vul_files": [
+        "lib/expression/node/ObjectNode.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-1001004",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-1001004",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "typed-function",
+      "prose_mention_in_train": false,
+      "repo_slug": "josdejong/typed-function",
+      "vul_files": [
+        "typed-function.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-16025",
+      "cwe_ids": [
+        "CWE-287"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 413.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-16025",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-287",
+      "programming_language": "JavaScript",
+      "project_name": "nes",
+      "prose_mention_in_train": false,
+      "repo_slug": "hapijs/nes",
+      "vul_files": [
+        "lib/socket.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-16042",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-16042",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-growl",
+      "prose_mention_in_train": false,
+      "repo_slug": "tj/node-growl",
+      "vul_files": [
+        "lib/growl.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-16083",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 410.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-16083",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "node-simple-router",
+      "prose_mention_in_train": false,
+      "repo_slug": "sandy98/node-simple-router",
+      "vul_files": [
+        "lib/router.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-16100",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 333.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-16100",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-dns-sync",
+      "prose_mention_in_train": false,
+      "repo_slug": "skoranga/node-dns-sync",
+      "vul_files": [
+        "lib/dns-sync.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-16198",
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 416.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-16198",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "ritp",
+      "prose_mention_in_train": false,
+      "repo_slug": "hardog/ritp",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2017-7233",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 382.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2017-7233",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/utils/http.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-12976",
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 512.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-12976",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "gddo",
+      "prose_mention_in_train": false,
+      "repo_slug": "golang/gddo",
+      "vul_files": [
+        "gosrc/gosrc.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-14574",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 443.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-14574",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/middleware/common.py",
+        "django/urls/resolvers.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-16482",
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 414.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-16482",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "mcstatic",
+      "prose_mention_in_train": false,
+      "repo_slug": "tjchaplin/mcstatic",
+      "vul_files": [
+        "lib/staticFileHandler.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-18074",
+      "cwe_ids": [
+        "CWE-522"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 407.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-18074",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-522",
+      "programming_language": "Python",
+      "project_name": "requests",
+      "prose_mention_in_train": false,
+      "repo_slug": "requests/requests",
+      "vul_files": [
+        "requests/sessions.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-20834",
+      "cwe_ids": [
+        "CWE-59"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-20834",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-59",
+      "programming_language": "JavaScript",
+      "project_name": "node-tar",
+      "prose_mention_in_train": false,
+      "repo_slug": "npm/node-tar",
+      "vul_files": [
+        "lib/parse.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-3733",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 411.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-3733",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "crud-file-server",
+      "prose_mention_in_train": false,
+      "repo_slug": "omphalos/crud-file-server",
+      "vul_files": [
+        "crud-file-server.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-3734",
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-3734",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "stattic",
+      "prose_mention_in_train": false,
+      "repo_slug": "jmjuanes/stattic",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-3772",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 407.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-3772",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-whereis",
+      "prose_mention_in_train": false,
+      "repo_slug": "vvo/node-whereis",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-3778",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 422.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-3778",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-250",
+      "programming_language": "JavaScript",
+      "project_name": "aedes",
+      "prose_mention_in_train": false,
+      "repo_slug": "moscajs/aedes",
+      "vul_files": [
+        "lib/client.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-3785",
+      "cwe_ids": [
+        "CWE-78"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 435.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-3785",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-78",
+      "programming_language": "JavaScript",
+      "project_name": "git-dummy-commit",
+      "prose_mention_in_train": false,
+      "repo_slug": "stevemao/git-dummy-commit",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-7753",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 400.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2018-7753",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-20",
+      "programming_language": "Python",
+      "project_name": "bleach",
+      "prose_mention_in_train": false,
+      "repo_slug": "mozilla/bleach",
+      "vul_files": [
+        "bleach/sanitizer.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-10787",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 467.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-10787",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-im-resize",
+      "prose_mention_in_train": false,
+      "repo_slug": "turistforeningen/node-im-resize",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-10788",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 421.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-10788",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-im-metadata",
+      "prose_mention_in_train": false,
+      "repo_slug": "turistforeningen/node-im-metadata",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-10792",
+      "cwe_ids": [
+        "CWE-74"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 416.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-10792",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-74",
+      "programming_language": "JavaScript",
+      "project_name": "bodymen",
+      "prose_mention_in_train": false,
+      "repo_slug": "diegohaz/bodymen",
+      "vul_files": [
+        "src/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-10795",
+      "cwe_ids": [
+        "CWE-74"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 412.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-10795",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-74",
+      "programming_language": "JavaScript",
+      "project_name": "undefsafe",
+      "prose_mention_in_train": false,
+      "repo_slug": "remy/undefsafe",
+      "vul_files": [
+        "lib/undefsafe.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-10856",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 414.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-10856",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Python",
+      "project_name": "notebook",
+      "prose_mention_in_train": false,
+      "repo_slug": "jupyter/notebook",
+      "vul_files": [
+        "notebook/auth/login.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-15597",
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 457.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-15597",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-94",
+      "programming_language": "JavaScript",
+      "project_name": "node-df",
+      "prose_mention_in_train": false,
+      "repo_slug": "adriano-di-giovanni/node-df",
+      "vul_files": [
+        "lib/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-16789",
+      "cwe_ids": [
+        "CWE-444"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 392.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-16789",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-444",
+      "programming_language": "Python",
+      "project_name": "waitress",
+      "prose_mention_in_train": false,
+      "repo_slug": "pylons/waitress",
+      "vul_files": [
+        "waitress/parser.py",
+        "waitress/utilities.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-19499",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 2397.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-19499",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "grafana",
+      "prose_mention_in_train": false,
+      "repo_slug": "grafana/grafana",
+      "vul_files": [
+        "pkg/tsdb/mysql/mysql.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-7539",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 504.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2019-7539",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "ipycache",
+      "prose_mention_in_train": false,
+      "repo_slug": "adi928/ipycache",
+      "vul_files": [
+        "ipycache.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-10691",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 432.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-10691",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "ansible",
+      "prose_mention_in_train": false,
+      "repo_slug": "ansible/ansible",
+      "vul_files": [
+        "lib/ansible/galaxy/collection.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-11053",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 459.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-11053",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Go",
+      "project_name": "oauth2-proxy",
+      "prose_mention_in_train": false,
+      "repo_slug": "oauth2-proxy/oauth2-proxy",
+      "vul_files": [
+        "oauthproxy.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-15084",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285",
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 410.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-15084",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "JavaScript",
+      "project_name": "express-jwt",
+      "prose_mention_in_train": false,
+      "repo_slug": "auth0/express-jwt",
+      "vul_files": [
+        "lib/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-15233",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 424.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-15233",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Go",
+      "project_name": "fosite",
+      "prose_mention_in_train": false,
+      "repo_slug": "ory/fosite",
+      "vul_files": [
+        "authorize_helper.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-15278",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285",
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 401.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-15278",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Python",
+      "project_name": "red-discordbot",
+      "prose_mention_in_train": false,
+      "repo_slug": "cog-creators/red-discordbot",
+      "vul_files": [
+        "redbot/cogs/mod/kickban.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-17479",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 433.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-17479",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "jpv",
+      "prose_mention_in_train": false,
+      "repo_slug": "manvel-khnkoyan/jpv",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-25459",
+      "cwe_ids": [
+        "CWE-668"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1574.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-25459",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-668",
+      "programming_language": "Python",
+      "project_name": "fate",
+      "prose_mention_in_train": false,
+      "repo_slug": "federatedai/fate",
+      "vul_files": [
+        "federatedml/tree/hetero/hetero_decision_tree_guest.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-26215",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 475.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-26215",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Python",
+      "project_name": "notebook",
+      "prose_mention_in_train": false,
+      "repo_slug": "jupyter/notebook",
+      "vul_files": [
+        "notebook/base/handlers.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-26226",
+      "cwe_ids": [
+        "CWE-116"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 445.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-26226",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-116",
+      "programming_language": "JavaScript",
+      "project_name": "semantic-release",
+      "prose_mention_in_train": false,
+      "repo_slug": "semantic-release/semantic-release",
+      "vul_files": [
+        "lib/hide-sensitive.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-26237",
+      "cwe_ids": [
+        "CWE-471"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 430.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-26237",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-471",
+      "programming_language": "JavaScript",
+      "project_name": "highlight.js",
+      "prose_mention_in_train": false,
+      "repo_slug": "highlightjs/highlight.js",
+      "vul_files": [
+        "src/highlight.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-26294",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-26294",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "compiler",
+      "prose_mention_in_train": false,
+      "repo_slug": "go-vela/compiler",
+      "vul_files": [
+        "template/native/render.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-26299",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 427.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-26299",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "ftp-srv",
+      "prose_mention_in_train": false,
+      "repo_slug": "autovance/ftp-srv",
+      "vul_files": [
+        "src/fs.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-28360",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 317.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-28360",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "JavaScript",
+      "project_name": "private-ip",
+      "prose_mention_in_train": false,
+      "repo_slug": "frenchbread/private-ip",
+      "vul_files": [
+        "src/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-28437",
+      "cwe_ids": [
+        "CWE-77"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-28437",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-heroku-env",
+      "prose_mention_in_train": false,
+      "repo_slug": "brianc/node-heroku-env",
+      "vul_files": [
+        "lib/get.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-28494",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 407.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-28494",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "framework",
+      "prose_mention_in_train": false,
+      "repo_slug": "totaljs/framework",
+      "vul_files": [
+        "image.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-29529",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 382.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-29529",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "go-slug",
+      "prose_mention_in_train": false,
+      "repo_slug": "hashicorp/go-slug",
+      "vul_files": [
+        "slug.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-4037",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 460.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-4037",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Go",
+      "project_name": "oauth2-proxy",
+      "prose_mention_in_train": false,
+      "repo_slug": "oauth2-proxy/oauth2-proxy",
+      "vul_files": [
+        "oauthproxy.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-4053",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 480.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-4053",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "helm",
+      "prose_mention_in_train": false,
+      "repo_slug": "helm/helm",
+      "vul_files": [
+        "pkg/plugin/installer/http_installer.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7613",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 438.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7613",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "clamscan",
+      "prose_mention_in_train": false,
+      "repo_slug": "kylefarris/clamscan",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7627",
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 538.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7627",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-94",
+      "programming_language": "JavaScript",
+      "project_name": "node-key-sender",
+      "prose_mention_in_train": false,
+      "repo_slug": "garimpeiro-it/node-key-sender",
+      "vul_files": [
+        "key-sender.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7631",
+      "cwe_ids": [
+        "CWE-78"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7631",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-78",
+      "programming_language": "JavaScript",
+      "project_name": "node-diskusage-ng",
+      "prose_mention_in_train": false,
+      "repo_slug": "iximiuz/node-diskusage-ng",
+      "vul_files": [
+        "lib/posix.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7640",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7640",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "pixl-class",
+      "prose_mention_in_train": false,
+      "repo_slug": "jhuckaby/pixl-class",
+      "vul_files": [
+        "class.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7649",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 425.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7649",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "broker",
+      "prose_mention_in_train": false,
+      "repo_slug": "snyk/broker",
+      "vul_files": [
+        "lib/filters/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7674",
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7674",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-94",
+      "programming_language": "JavaScript",
+      "project_name": "access-policy",
+      "prose_mention_in_train": false,
+      "repo_slug": "tupleaustin/access-policy",
+      "vul_files": [
+        "lib/encode.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7675",
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 421.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7675",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-94",
+      "programming_language": "JavaScript",
+      "project_name": "cd-messenger",
+      "prose_mention_in_train": false,
+      "repo_slug": "mikeerickson/cd-messenger",
+      "vul_files": [
+        "src/messenger-node.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7687",
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7687",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "fast-http",
+      "prose_mention_in_train": false,
+      "repo_slug": "cedced19/fast-http",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7764",
+      "cwe_ids": [
+        "CWE-444"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 437.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7764",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-444",
+      "programming_language": "JavaScript",
+      "project_name": "find-my-way",
+      "prose_mention_in_train": false,
+      "repo_slug": "delvedor/find-my-way",
+      "vul_files": [
+        "index.js",
+        "lib/accept-version.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7781",
+      "cwe_ids": [
+        "CWE-77"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7781",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "node-connection-tester",
+      "prose_mention_in_train": false,
+      "repo_slug": "skoranga/node-connection-tester",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7795",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 413.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-7795",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "get-npm-package-version",
+      "prose_mention_in_train": false,
+      "repo_slug": "hoperyy/get-npm-package-version",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-8132",
+      "cwe_ids": [
+        "CWE-20",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 407.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-8132",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "node-pdf-image",
+      "prose_mention_in_train": false,
+      "repo_slug": "mooz/node-pdf-image",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-8559",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 722.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2020-8559",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Go",
+      "project_name": "kubernetes",
+      "prose_mention_in_train": false,
+      "repo_slug": "kubernetes/kubernetes",
+      "vul_files": [
+        "staging/src/k8s.io/apimachinery/pkg/util/proxy/upgradeaware.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21291",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 519.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21291",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Go",
+      "project_name": "oauth2-proxy",
+      "prose_mention_in_train": false,
+      "repo_slug": "oauth2-proxy/oauth2-proxy",
+      "vul_files": [
+        "oauthproxy.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21321",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 452.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21321",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "JavaScript",
+      "project_name": "fastify-reply-from",
+      "prose_mention_in_train": false,
+      "repo_slug": "fastify/fastify-reply-from",
+      "vul_files": [
+        "lib/utils.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21354",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 394.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21354",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Python",
+      "project_name": "pollbot",
+      "prose_mention_in_train": false,
+      "repo_slug": "mozilla/pollbot",
+      "vul_files": [
+        "pollbot/middlewares.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21360",
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 407.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21360",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-200",
+      "programming_language": "Python",
+      "project_name": "products.genericsetup",
+      "prose_mention_in_train": false,
+      "repo_slug": "zopefoundation/products.genericsetup",
+      "vul_files": [
+        "src/Products/GenericSetup/context.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21384",
+      "cwe_ids": [
+        "CWE-88"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 416.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21384",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-88",
+      "programming_language": "JavaScript",
+      "project_name": "shescape",
+      "prose_mention_in_train": false,
+      "repo_slug": "ericcornelissen/shescape",
+      "vul_files": [
+        "src/unix.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21411",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 521.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21411",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Go",
+      "project_name": "oauth2-proxy",
+      "prose_mention_in_train": false,
+      "repo_slug": "oauth2-proxy/oauth2-proxy",
+      "vul_files": [
+        "./providers/gitlab.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-21432",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 542.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-21432",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "Go",
+      "project_name": "server",
+      "prose_mention_in_train": false,
+      "repo_slug": "go-vela/server",
+      "vul_files": [
+        "source/github/authentication.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-22538",
+      "cwe_ids": [
+        "CWE-276"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 750.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-22538",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-276",
+      "programming_language": "Go",
+      "project_name": "exposure-notifications-verification-server",
+      "prose_mention_in_train": false,
+      "repo_slug": "google/exposure-notifications-verification-server",
+      "vul_files": [
+        "pkg/rbac/rbac.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-23363",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 413.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-23363",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "JavaScript",
+      "project_name": "kill-by-port",
+      "prose_mention_in_train": false,
+      "repo_slug": "guymograbi/kill-by-port",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-23376",
+      "cwe_ids": [
+        "CWE-78"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 552.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-23376",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-78",
+      "programming_language": "JavaScript",
+      "project_name": "ffmpegdotjs",
+      "prose_mention_in_train": false,
+      "repo_slug": "tromesh/ffmpegdotjs",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-23384",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 416.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-23384",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-601",
+      "programming_language": "JavaScript",
+      "project_name": "koa-remove-trailing-slashes",
+      "prose_mention_in_train": false,
+      "repo_slug": "vgno/koa-remove-trailing-slashes",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-23387",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 411.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-23387",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "JavaScript",
+      "project_name": "trailing-slash",
+      "prose_mention_in_train": false,
+      "repo_slug": "fardog/trailing-slash",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-23727",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 420.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-23727",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "celery",
+      "prose_mention_in_train": false,
+      "repo_slug": "celery/celery",
+      "vul_files": [
+        "celery/backends/base.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-26921",
+      "cwe_ids": [
+        "CWE-613"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 645.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-26921",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-613",
+      "programming_language": "Go",
+      "project_name": "argo-cd",
+      "prose_mention_in_train": false,
+      "repo_slug": "argoproj/argo-cd",
+      "vul_files": [
+        "util/session/sessionmanager.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-29417",
+      "cwe_ids": [
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 393.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-29417",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "gitjacker",
+      "prose_mention_in_train": false,
+      "repo_slug": "liamg/gitjacker",
+      "vul_files": [
+        "internal/pkg/gitjacker/retriever.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-31542",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 432.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-31542",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/core/files/storage.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3155",
+      "cwe_ids": [
+        "CWE-276"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 511.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-3155",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-276",
+      "programming_language": "Go",
+      "project_name": "snapd",
+      "prose_mention_in_train": false,
+      "repo_slug": "snapcore/snapd",
+      "vul_files": [
+        "cmd/snap/cmd_run.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-32701",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 609.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-32701",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Go",
+      "project_name": "oathkeeper",
+      "prose_mention_in_train": false,
+      "repo_slug": "ory/oathkeeper",
+      "vul_files": [
+        "./pipeline/authn/authenticator_oauth2_introspection.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-32783",
+      "cwe_ids": [
+        "CWE-610"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 517.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-32783",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-610",
+      "programming_language": "Go",
+      "project_name": "contour",
+      "prose_mention_in_train": false,
+      "repo_slug": "projectcontour/contour",
+      "vul_files": [
+        "internal/dag/accessors.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-32796",
+      "cwe_ids": [
+        "CWE-116"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 423.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-32796",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-116",
+      "programming_language": "JavaScript",
+      "project_name": "xmldom",
+      "prose_mention_in_train": false,
+      "repo_slug": "xmldom/xmldom",
+      "vul_files": [
+        "lib/dom.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-32803",
+      "cwe_ids": [
+        "CWE-59"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 437.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-32803",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-59",
+      "programming_language": "JavaScript",
+      "project_name": "node-tar",
+      "prose_mention_in_train": false,
+      "repo_slug": "npm/node-tar",
+      "vul_files": [
+        "lib/unpack.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-32804",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 442.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-32804",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "node-tar",
+      "prose_mention_in_train": false,
+      "repo_slug": "npm/node-tar",
+      "vul_files": [
+        "lib/write-entry.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3281",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 435.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-3281",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/utils/archive.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-33203",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 417.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-33203",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/contrib/admindocs/views.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-33420",
+      "cwe_ids": [
+        "CWE-502"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 412.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-33420",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-502",
+      "programming_language": "JavaScript",
+      "project_name": "replicator",
+      "prose_mention_in_train": false,
+      "repo_slug": "inikulin/replicator",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-35042",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 446.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-35042",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3583",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 433.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-3583",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "ansible",
+      "prose_mention_in_train": false,
+      "repo_slug": "ansible/ansible",
+      "vul_files": [
+        "lib/ansible/template/__init__.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-36157",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 767.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-36157",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "cortex",
+      "prose_mention_in_train": false,
+      "repo_slug": "cortexproject/cortex",
+      "vul_files": [
+        "pkg/tenant/resolver.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3664",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 450.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-3664",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "JavaScript",
+      "project_name": "url-parse",
+      "prose_mention_in_train": false,
+      "repo_slug": "unshiftio/url-parse",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-37712",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 438.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-37712",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "node-tar",
+      "prose_mention_in_train": false,
+      "repo_slug": "isaacs/node-tar",
+      "vul_files": [
+        "lib/path-reservations.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-37713",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 438.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-37713",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "node-tar",
+      "prose_mention_in_train": false,
+      "repo_slug": "isaacs/node-tar",
+      "vul_files": [
+        "lib/strip-absolute-path.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-39163",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 421.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-39163",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Python",
+      "project_name": "synapse",
+      "prose_mention_in_train": false,
+      "repo_slug": "matrix-org/synapse",
+      "vul_files": [
+        "synapse/groups/groups_server.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3987",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 389.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-3987",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-639",
+      "programming_language": "Python",
+      "project_name": "calibre-web",
+      "prose_mention_in_train": false,
+      "repo_slug": "janeczku/calibre-web",
+      "vul_files": [
+        "cps/shelf.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-41125",
+      "cwe_ids": [
+        "CWE-522"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 420.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-41125",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-522",
+      "programming_language": "Python",
+      "project_name": "scrapy",
+      "prose_mention_in_train": false,
+      "repo_slug": "scrapy/scrapy",
+      "vul_files": [
+        "scrapy/downloadermiddlewares/httpauth.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-41246",
+      "cwe_ids": [
+        "CWE-384"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 435.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-41246",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-384",
+      "programming_language": "JavaScript",
+      "project_name": "express-openid-connect",
+      "prose_mention_in_train": false,
+      "repo_slug": "auth0/express-openid-connect",
+      "vul_files": [
+        "middleware/auth.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-41803",
+      "cwe_ids": [
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1214.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-41803",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-862",
+      "programming_language": "Go",
+      "project_name": "consul",
+      "prose_mention_in_train": false,
+      "repo_slug": "hashicorp/consul",
+      "vul_files": [
+        "agent/consul/auto_config_endpoint.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-4315",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 423.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-4315",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "psiturk",
+      "prose_mention_in_train": false,
+      "repo_slug": "nyuccl/psiturk",
+      "vul_files": [
+        "psiturk/experiment.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-43798",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 921.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-43798",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "grafana",
+      "prose_mention_in_train": false,
+      "repo_slug": "grafana/grafana",
+      "vul_files": [
+        "pkg/api/plugins.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-45452",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 432.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-45452",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/core/files/storage.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-46561",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 428.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2021-46561",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "JavaScript",
+      "project_name": "cve-services",
+      "prose_mention_in_train": false,
+      "repo_slug": "cveproject/cve-services",
+      "vul_files": [
+        "src/controller/org.controller/org.controller.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0155",
+      "cwe_ids": [
+        "CWE-359"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 412.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0155",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-359",
+      "programming_language": "JavaScript",
+      "project_name": "follow-redirects",
+      "prose_mention_in_train": false,
+      "repo_slug": "follow-redirects/follow-redirects",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0235",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 448.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0235",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "JavaScript",
+      "project_name": "node-fetch",
+      "prose_mention_in_train": false,
+      "repo_slug": "node-fetch/node-fetch",
+      "vul_files": [
+        "src/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0436",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 403.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0436",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "JavaScript",
+      "project_name": "grunt",
+      "prose_mention_in_train": false,
+      "repo_slug": "gruntjs/grunt",
+      "vul_files": [
+        "lib/grunt/file.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0512",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 468.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0512",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "JavaScript",
+      "project_name": "url-parse",
+      "prose_mention_in_train": false,
+      "repo_slug": "unshiftio/url-parse",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0577",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 421.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0577",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Python",
+      "project_name": "scrapy",
+      "prose_mention_in_train": false,
+      "repo_slug": "scrapy/scrapy",
+      "vul_files": [
+        "scrapy/downloadermiddlewares/redirect.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0639",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 468.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0639",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "JavaScript",
+      "project_name": "url-parse",
+      "prose_mention_in_train": false,
+      "repo_slug": "unshiftio/url-parse",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0686",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 468.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0686",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-639",
+      "programming_language": "JavaScript",
+      "project_name": "url-parse",
+      "prose_mention_in_train": false,
+      "repo_slug": "unshiftio/url-parse",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0691",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 468.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0691",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "JavaScript",
+      "project_name": "url-parse",
+      "prose_mention_in_train": false,
+      "repo_slug": "unshiftio/url-parse",
+      "vul_files": [
+        "index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-0722",
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-0722",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-200",
+      "programming_language": "JavaScript",
+      "project_name": "parse-url",
+      "prose_mention_in_train": false,
+      "repo_slug": "ionicabizau/parse-url",
+      "vul_files": [
+        "lib/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-1883",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 554.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-1883",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "terraboard",
+      "prose_mention_in_train": false,
+      "repo_slug": "camptocamp/terraboard",
+      "vul_files": [
+        "db/db.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-1986",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1111.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-1986",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "gogs",
+      "prose_mention_in_train": false,
+      "repo_slug": "gogs/gogs",
+      "vul_files": [
+        "internal/db/repo_editor.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-1992",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 847.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-1992",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "gogs",
+      "prose_mention_in_train": false,
+      "repo_slug": "gogs/gogs",
+      "vul_files": [
+        "internal/pathutil/pathutil.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-2024",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 882.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-2024",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "gogs",
+      "prose_mention_in_train": false,
+      "repo_slug": "gogs/gogs",
+      "vul_files": [
+        "internal/db/repo_editor.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-21683",
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 420.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-21683",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-200",
+      "programming_language": "Python",
+      "project_name": "wagtail",
+      "prose_mention_in_train": false,
+      "repo_slug": "wagtail/wagtail",
+      "vul_files": [
+        "wagtail/admin/views/pages/edit.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-21699",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 462.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-21699",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Python",
+      "project_name": "ipython",
+      "prose_mention_in_train": false,
+      "repo_slug": "ipython/ipython",
+      "vul_files": [
+        "IPython/core/profiledir.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-21712",
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 375.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-21712",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-200",
+      "programming_language": "Python",
+      "project_name": "twisted",
+      "prose_mention_in_train": false,
+      "repo_slug": "twisted/twisted",
+      "vul_files": [
+        "src/twisted/web/client.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-23536",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 932.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-23536",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "cortex",
+      "prose_mention_in_train": false,
+      "repo_slug": "cortexproject/cortex",
+      "vul_files": [
+        "pkg/alertmanager/api.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-23538",
+      "cwe_ids": [
+        "CWE-522"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 382.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-23538",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-522",
+      "programming_language": "Go",
+      "project_name": "scs-library-client",
+      "prose_mention_in_train": false,
+      "repo_slug": "sylabs/scs-library-client",
+      "vul_files": [
+        "client/pull.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-23542",
+      "cwe_ids": [
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 629.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-23542",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-285",
+      "programming_language": "Go",
+      "project_name": "openfga",
+      "prose_mention_in_train": false,
+      "repo_slug": "openfga/openfga",
+      "vul_files": [
+        "server/commands/check_utils.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-23857",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 500.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-23857",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "navidrome",
+      "prose_mention_in_train": false,
+      "repo_slug": "navidrome/navidrome",
+      "vul_files": [
+        "model/criteria/criteria.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24065",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 376.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-24065",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "cookiecutter",
+      "prose_mention_in_train": false,
+      "repo_slug": "cookiecutter/cookiecutter",
+      "vul_files": [
+        "cookiecutter/vcs.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-2421",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 435.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-2421",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "JavaScript",
+      "project_name": "socket.io-parser",
+      "prose_mention_in_train": false,
+      "repo_slug": "socketio/socket.io-parser",
+      "vul_files": [
+        "binary.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24450",
+      "cwe_ids": [
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 424.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-24450",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-862",
+      "programming_language": "Go",
+      "project_name": "nats-server",
+      "prose_mention_in_train": false,
+      "repo_slug": "nats-io/nats-server",
+      "vul_files": [
+        "server/consumer.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24738",
+      "cwe_ids": [
+        "CWE-287"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 648.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-24738",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-287",
+      "programming_language": "Go",
+      "project_name": "evmos",
+      "prose_mention_in_train": false,
+      "repo_slug": "tharsis/evmos",
+      "vul_files": [
+        "x/claims/keeper/ibc_callbacks.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24794",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 438.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-24794",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "JavaScript",
+      "project_name": "express-openid-connect",
+      "prose_mention_in_train": false,
+      "repo_slug": "auth0/express-openid-connect",
+      "vul_files": [
+        "lib/context.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24825",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-24825",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "Go",
+      "project_name": "smokescreen",
+      "prose_mention_in_train": false,
+      "repo_slug": "stripe/smokescreen",
+      "vul_files": [
+        "pkg/smokescreen/acl/v1/acl.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-28346",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 429.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-28346",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-28347",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 438.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-28347",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/db/backends/postgresql/operations.py",
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-2900",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 408.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-2900",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "JavaScript",
+      "project_name": "parse-url",
+      "prose_mention_in_train": false,
+      "repo_slug": "ionicabizau/parse-url",
+      "vul_files": [
+        "lib/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-29188",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 406.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-29188",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "Go",
+      "project_name": "smokescreen",
+      "prose_mention_in_train": false,
+      "repo_slug": "stripe/smokescreen",
+      "vul_files": [
+        "pkg/smokescreen/smokescreen.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-29217",
+      "cwe_ids": [
+        "CWE-327"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 405.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-29217",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-327",
+      "programming_language": "Python",
+      "project_name": "pyjwt",
+      "prose_mention_in_train": true,
+      "repo_slug": "jpadilla/pyjwt",
+      "vul_files": [
+        "jwt/algorithms.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-29822",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 361.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-29822",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "JavaScript",
+      "project_name": "feathers-sequelize",
+      "prose_mention_in_train": false,
+      "repo_slug": "feathersjs-ecosystem/feathers-sequelize",
+      "vul_files": [
+        "lib/index.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-31130",
+      "cwe_ids": [
+        "CWE-522"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1468.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-31130",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-522",
+      "programming_language": "Go",
+      "project_name": "grafana",
+      "prose_mention_in_train": false,
+      "repo_slug": "grafana/grafana",
+      "vul_files": [
+        "pkg/util/proxyutil/reverse_proxy.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-31145",
+      "cwe_ids": [
+        "CWE-613"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 885.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-31145",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-613",
+      "programming_language": "Go",
+      "project_name": "flyteadmin",
+      "prose_mention_in_train": false,
+      "repo_slug": "flyteorg/flyteadmin",
+      "vul_files": [
+        "auth/authzserver/resource_server.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-31506",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 395.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-31506",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "opendiamond",
+      "prose_mention_in_train": false,
+      "repo_slug": "cmusatyalab/opendiamond",
+      "vul_files": [
+        "opendiamond/dataretriever/diamond_store.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-3298",
+      "cwe_ids": [
+        "CWE-770"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 402.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-3298",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-770",
+      "programming_language": "Python",
+      "project_name": "rdiffweb",
+      "prose_mention_in_train": false,
+      "repo_slug": "ikus060/rdiffweb",
+      "vul_files": [
+        "rdiffweb/controller/pref_sshkeys.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-35936",
+      "cwe_ids": [
+        "CWE-668"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 632.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-35936",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-668",
+      "programming_language": "Go",
+      "project_name": "ethermint",
+      "prose_mention_in_train": false,
+      "repo_slug": "evmos/ethermint",
+      "vul_files": [
+        "x/evm/keeper/statedb.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-35949",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 449.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-35949",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-918",
+      "programming_language": "JavaScript",
+      "project_name": "undici",
+      "prose_mention_in_train": false,
+      "repo_slug": "nodejs/undici",
+      "vul_files": [
+        "index.js",
+        "lib/core/util.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-36009",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 392.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-36009",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Go",
+      "project_name": "gomatrixserverlib",
+      "prose_mention_in_train": false,
+      "repo_slug": "matrix-org/gomatrixserverlib",
+      "vul_files": [
+        "eventcontent.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-36087",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 396.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-36087",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "Python",
+      "project_name": "oauthlib",
+      "prose_mention_in_train": false,
+      "repo_slug": "oauthlib/oauthlib",
+      "vul_files": [
+        "oauthlib/uri_validate.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-36103",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 841.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-36103",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Go",
+      "project_name": "talos",
+      "prose_mention_in_train": false,
+      "repo_slug": "siderolabs/talos",
+      "vul_files": [
+        "internal/app/trustd/internal/reg/reg.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-37109",
+      "cwe_ids": [
+        "CWE-522"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 577.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-37109",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-522",
+      "programming_language": "JavaScript",
+      "project_name": "camp",
+      "prose_mention_in_train": false,
+      "repo_slug": "patrickfuller/camp",
+      "vul_files": [
+        "server.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-3920",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 807.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-3920",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "Go",
+      "project_name": "consul",
+      "prose_mention_in_train": false,
+      "repo_slug": "hashicorp/consul",
+      "vul_files": [
+        "agent/structs/aclfilter/filter.go",
+        "agent/structs/structs_oss.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-39286",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 391.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-39286",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Python",
+      "project_name": "jupyter_core",
+      "prose_mention_in_train": false,
+      "repo_slug": "jupyter/jupyter_core",
+      "vul_files": [
+        "jupyter_core/application.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-39340",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 655.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-39340",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-639",
+      "programming_language": "Go",
+      "project_name": "openfga",
+      "prose_mention_in_train": false,
+      "repo_slug": "openfga/openfga",
+      "vul_files": [
+        "pkg/cmd/service/service.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-41672",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 642.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-41672",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Python",
+      "project_name": "airflow",
+      "prose_mention_in_train": false,
+      "repo_slug": "apache/airflow",
+      "vul_files": [
+        "airflow/www/app.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-46146",
+      "cwe_ids": [
+        "CWE-287"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 413.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-46146",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-287",
+      "programming_language": "Go",
+      "project_name": "exporter-toolkit",
+      "prose_mention_in_train": false,
+      "repo_slug": "prometheus/exporter-toolkit",
+      "vul_files": [
+        "web/handler.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-4643",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 462.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-4643",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "docconv",
+      "prose_mention_in_train": false,
+      "repo_slug": "sajari/docconv",
+      "vul_files": [
+        "pdf_ocr.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-4724",
+      "cwe_ids": [
+        "CWE-284"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 403.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2022-4724",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-284",
+      "programming_language": "Python",
+      "project_name": "rdiffweb",
+      "prose_mention_in_train": false,
+      "repo_slug": "ikus060/rdiffweb",
+      "vul_files": [
+        "rdiffweb/core/model/__init__.py",
+        "rdiffweb/core/model/_user.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-22480",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285",
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 968.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-22480",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Go",
+      "project_name": "kubeoperator",
+      "prose_mention_in_train": false,
+      "repo_slug": "kubeoperator/kubeoperator",
+      "vul_files": [
+        "pkg/router/v1/v1api.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-22736",
+      "cwe_ids": [
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 866.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-22736",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-862",
+      "programming_language": "Go",
+      "project_name": "argo-cd",
+      "prose_mention_in_train": false,
+      "repo_slug": "argoproj/argo-cd",
+      "vul_files": [
+        "./controller/appcontroller.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-23947",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 888.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-23947",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Go",
+      "project_name": "argo-cd",
+      "prose_mention_in_train": false,
+      "repo_slug": "argoproj/argo-cd",
+      "vul_files": [
+        "server/cluster/cluster.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-24623",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 382.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-24623",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-918",
+      "programming_language": "Go",
+      "project_name": "paranoidhttp",
+      "prose_mention_in_train": false,
+      "repo_slug": "hakobe/paranoidhttp",
+      "vul_files": [
+        "client.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25165",
+      "cwe_ids": [
+        "CWE-200"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 553.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-25165",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-200",
+      "programming_language": "Go",
+      "project_name": "helm",
+      "prose_mention_in_train": false,
+      "repo_slug": "helm/helm",
+      "vul_files": [
+        "pkg/engine/engine.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25168",
+      "cwe_ids": [
+        "CWE-59"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 847.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-25168",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-59",
+      "programming_language": "Go",
+      "project_name": "wings",
+      "prose_mention_in_train": false,
+      "repo_slug": "pterodactyl/wings",
+      "vul_files": [
+        "server/filesystem/filesystem.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25173",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285",
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 524.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-25173",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Go",
+      "project_name": "containerd",
+      "prose_mention_in_train": false,
+      "repo_slug": "containerd/containerd",
+      "vul_files": [
+        "oci/spec_opts.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-26125",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 431.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-26125",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "Go",
+      "project_name": "gin",
+      "prose_mention_in_train": false,
+      "repo_slug": "t0rchwo0d/gin",
+      "vul_files": [
+        "gin.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-26145",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 418.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-26145",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "pydash",
+      "prose_mention_in_train": false,
+      "repo_slug": "dgilland/pydash",
+      "vul_files": [
+        "src/pydash/helpers.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-28155",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 477.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-28155",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "JavaScript",
+      "project_name": "request",
+      "prose_mention_in_train": false,
+      "repo_slug": "cypress-io/request",
+      "vul_files": [
+        "lib/redirect.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-29159",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 532.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-29159",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "starlette",
+      "prose_mention_in_train": false,
+      "repo_slug": "encode/starlette",
+      "vul_files": [
+        "starlette/staticfiles.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-30172",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 784.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-30172",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "mlflow",
+      "prose_mention_in_train": false,
+      "repo_slug": "mlflow/mlflow",
+      "vul_files": [
+        "mlflow/server/handlers.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-30625",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1410.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-30625",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "rudder-server",
+      "prose_mention_in_train": false,
+      "repo_slug": "rudderlabs/rudder-server",
+      "vul_files": [
+        "router/failed-events-manager.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-32303",
+      "cwe_ids": [
+        "CWE-732"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 381.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-32303",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-732",
+      "programming_language": "Python",
+      "project_name": "planet-client-python",
+      "prose_mention_in_train": false,
+      "repo_slug": "planetlabs/planet-client-python",
+      "vul_files": [
+        "planet/auth.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-33967",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 583.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-33967",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "easeprobe",
+      "prose_mention_in_train": false,
+      "repo_slug": "megaease/easeprobe",
+      "vul_files": [
+        "probe/client/mysql/mysql.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-33977",
+      "cwe_ids": [
+        "CWE-79"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 423.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-33977",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-79",
+      "programming_language": "Python",
+      "project_name": "kiwi",
+      "prose_mention_in_train": false,
+      "repo_slug": "kiwitcms/kiwi",
+      "vul_files": [
+        "tcms/kiwi_attachments/validators.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-34233",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 385.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-34233",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "snowflake-connector-python",
+      "prose_mention_in_train": false,
+      "repo_slug": "snowflakedb/snowflake-connector-python",
+      "vul_files": [
+        "src/snowflake/connector/auth/webbrowser.py",
+        "src/snowflake/connector/snow_logging.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-34457",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 394.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-34457",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-20",
+      "programming_language": "Python",
+      "project_name": "mechanicalsoup",
+      "prose_mention_in_train": false,
+      "repo_slug": "mechanicalsoup/mechanicalsoup",
+      "vul_files": [
+        "mechanicalsoup/browser.py",
+        "mechanicalsoup/form.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-39631",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 392.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-39631",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "numexpr",
+      "prose_mention_in_train": false,
+      "repo_slug": "pydata/numexpr",
+      "vul_files": [
+        "numexpr/necompiler.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-39660",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 473.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-39660",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "pandas-ai",
+      "prose_mention_in_train": false,
+      "repo_slug": "gventuri/pandas-ai",
+      "vul_files": [
+        "pandasai/__init__.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-40029",
+      "cwe_ids": [
+        "CWE-532"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 942.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-40029",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-532",
+      "programming_language": "Go",
+      "project_name": "argo-cd",
+      "prose_mention_in_train": false,
+      "repo_slug": "argoproj/argo-cd",
+      "vul_files": [
+        "util/db/cluster.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-40267",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 399.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-40267",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "gitpython",
+      "prose_mention_in_train": false,
+      "repo_slug": "gitpython-developers/gitpython",
+      "vul_files": [
+        "git/repo/base.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-41039",
+      "cwe_ids": [
+        "CWE-74"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 377.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-41039",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-74",
+      "programming_language": "Python",
+      "project_name": "restrictedpython",
+      "prose_mention_in_train": false,
+      "repo_slug": "zopefoundation/restrictedpython",
+      "vul_files": [
+        "src/RestrictedPython/Guards.py",
+        "src/RestrictedPython/Utilities.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-41040",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 374.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-41040",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "gitpython",
+      "prose_mention_in_train": false,
+      "repo_slug": "gitpython-developers/gitpython",
+      "vul_files": [
+        "git/refs/symbolic.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-41891",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 876.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-41891",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "flyteadmin",
+      "prose_mention_in_train": false,
+      "repo_slug": "flyteorg/flyteadmin",
+      "vul_files": [
+        "pkg/common/sorting.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-45128",
+      "cwe_ids": [
+        "CWE-352"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 463.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-45128",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-352",
+      "programming_language": "Go",
+      "project_name": "fiber",
+      "prose_mention_in_train": false,
+      "repo_slug": "gofiber/fiber",
+      "vul_files": [
+        "middleware/csrf/csrf.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-45809",
+      "cwe_ids": [
+        "CWE-532"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 423.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-45809",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-532",
+      "programming_language": "Python",
+      "project_name": "wagtail",
+      "prose_mention_in_train": false,
+      "repo_slug": "wagtail/wagtail",
+      "vul_files": [
+        "wagtail/users/views/bulk_actions/user_bulk_action.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-49736",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 937.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-49736",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Python",
+      "project_name": "superset",
+      "prose_mention_in_train": false,
+      "repo_slug": "apache/superset",
+      "vul_files": [
+        "superset/jinja_context.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-50726",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1314.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-50726",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Go",
+      "project_name": "argo-cd",
+      "prose_mention_in_train": false,
+      "repo_slug": "argoproj/argo-cd",
+      "vul_files": [
+        "server/application/application.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-5122",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 634.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-5122",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "Go",
+      "project_name": "grafana-csv-datasource",
+      "prose_mention_in_train": false,
+      "repo_slug": "grafana/grafana-csv-datasource",
+      "vul_files": [
+        "pkg/http_storage.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-52081",
+      "cwe_ids": [
+        "CWE-74"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 415.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-52081",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-74",
+      "programming_language": "Go",
+      "project_name": "ffcss",
+      "prose_mention_in_train": false,
+      "repo_slug": "ewen-lbh/ffcss",
+      "vul_files": [
+        "catalog.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-6831",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1425.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2023-6831",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "mlflow",
+      "prose_mention_in_train": false,
+      "repo_slug": "mlflow/mlflow",
+      "vul_files": [
+        "mlflow/utils/uri.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-0243",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 567.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-0243",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-918",
+      "programming_language": "Python",
+      "project_name": "langchain",
+      "prose_mention_in_train": false,
+      "repo_slug": "langchain-ai/langchain",
+      "vul_files": [
+        "libs/core/langchain_core/utils/html.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-10220",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 485.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-10220",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "kubernetes",
+      "prose_mention_in_train": false,
+      "repo_slug": "kubernetes/kubernetes",
+      "vul_files": [
+        "pkg/volume/git_repo/git_repo.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-1724",
+      "cwe_ids": [
+        "CWE-732"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 474.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-1724",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-732",
+      "programming_language": "Go",
+      "project_name": "snapd",
+      "prose_mention_in_train": false,
+      "repo_slug": "snapcore/snapd",
+      "vul_files": [
+        "interfaces/builtin/home.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-21542",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 360.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-21542",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "luigi",
+      "prose_mention_in_train": false,
+      "repo_slug": "spotify/luigi",
+      "vul_files": [
+        "luigi/contrib/lsf_runner.py",
+        "luigi/contrib/sge_runner.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-22199",
+      "cwe_ids": [
+        "CWE-116"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 464.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-22199",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-116",
+      "programming_language": "Go",
+      "project_name": "template",
+      "prose_mention_in_train": false,
+      "repo_slug": "gofiber/template",
+      "vul_files": [
+        "django/django.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-23334",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 441.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-23334",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "aiohttp",
+      "prose_mention_in_train": false,
+      "repo_slug": "aio-libs/aiohttp",
+      "vul_files": [
+        "aiohttp/web_urldispatcher.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-24579",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 685.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-24579",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "stereoscope",
+      "prose_mention_in_train": false,
+      "repo_slug": "anchore/stereoscope",
+      "vul_files": [
+        "pkg/file/tarutil.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-24747",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 905.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-24747",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Go",
+      "project_name": "minio",
+      "prose_mention_in_train": false,
+      "repo_slug": "minio/minio",
+      "vul_files": [
+        "cmd/admin-handlers-users.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-25620",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 602.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-25620",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "helm",
+      "prose_mention_in_train": false,
+      "repo_slug": "helm/helm",
+      "vul_files": [
+        "pkg/chart/metadata.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-27289",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 415.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-27289",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Go",
+      "project_name": "pgx",
+      "prose_mention_in_train": false,
+      "repo_slug": "jackc/pgx",
+      "vul_files": [
+        "internal/sanitize/sanitize.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-27302",
+      "cwe_ids": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 548.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-27302",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "Go",
+      "project_name": "go-zero",
+      "prose_mention_in_train": false,
+      "repo_slug": "zeromicro/go-zero",
+      "vul_files": [
+        "rest/internal/cors/handlers.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-29041",
+      "cwe_ids": [
+        "CWE-601"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 415.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-29041",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-601",
+      "programming_language": "JavaScript",
+      "project_name": "express",
+      "prose_mention_in_train": false,
+      "repo_slug": "expressjs/express",
+      "vul_files": [
+        "lib/response.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-30260",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285",
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 439.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-30260",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "JavaScript",
+      "project_name": "undici",
+      "prose_mention_in_train": false,
+      "repo_slug": "nodejs/undici",
+      "vul_files": [
+        "lib/handler/redirect-handler.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-3571",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 658.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-3571",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "langchain",
+      "prose_mention_in_train": false,
+      "repo_slug": "langchain-ai/langchain",
+      "vul_files": [
+        "libs/langchain/langchain/storage/file_system.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-3848",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1999.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-3848",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "mlflow",
+      "prose_mention_in_train": false,
+      "repo_slug": "mlflow/mlflow",
+      "vul_files": [
+        "mlflow/server/handlers.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-39330",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 444.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-39330",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/core/files/storage/base.py",
+        "django/core/files/utils.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-39877",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 690.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-39877",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Python",
+      "project_name": "airflow",
+      "prose_mention_in_train": false,
+      "repo_slug": "apache/airflow",
+      "vul_files": [
+        "airflow/models/dag.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-42005",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 454.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-42005",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-89",
+      "programming_language": "Python",
+      "project_name": "django",
+      "prose_mention_in_train": false,
+      "repo_slug": "django/django",
+      "vul_files": [
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-43405",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1085.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-43405",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "nuclei",
+      "prose_mention_in_train": false,
+      "repo_slug": "projectdiscovery/nuclei",
+      "vul_files": [
+        "pkg/templates/signer/tmpl_signer.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-45043",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1330.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-45043",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Go",
+      "project_name": "opentelemetry-collector-contrib",
+      "prose_mention_in_train": false,
+      "repo_slug": "open-telemetry/opentelemetry-collector-contrib",
+      "vul_files": [
+        "receiver/awsfirehosereceiver/receiver.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-45388",
+      "cwe_ids": [
+        "CWE-200",
+        "CWE-22"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 478.4,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-45388",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-200",
+      "programming_language": "Go",
+      "project_name": "hoverfly",
+      "prose_mention_in_train": false,
+      "repo_slug": "spectolabs/hoverfly",
+      "vul_files": [
+        "core/hoverfly_funcs.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-47616",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 982.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-47616",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Go",
+      "project_name": "pomerium",
+      "prose_mention_in_train": false,
+      "repo_slug": "pomerium/pomerium",
+      "vul_files": [
+        "pkg/grpcutil/options.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-48911",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 415.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-48911",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-863",
+      "programming_language": "Python",
+      "project_name": "opencanary",
+      "prose_mention_in_train": false,
+      "repo_slug": "thinkst/opencanary",
+      "vul_files": [
+        "opencanary/config.py",
+        "opencanary/modules/portscan.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-49750",
+      "cwe_ids": [
+        "CWE-532"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 387.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-49750",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-532",
+      "programming_language": "Python",
+      "project_name": "snowflake-connector-python",
+      "prose_mention_in_train": false,
+      "repo_slug": "snowflakedb/snowflake-connector-python",
+      "vul_files": [
+        "src/snowflake/connector/secret_detector.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-5138",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 463.1,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-5138",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Go",
+      "project_name": "snapd",
+      "prose_mention_in_train": false,
+      "repo_slug": "canonical/snapd",
+      "vul_files": [
+        "overlord/hookstate/ctlcmd/ctlcmd.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-52010",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 842.2,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-52010",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "zoraxy",
+      "prose_mention_in_train": false,
+      "repo_slug": "tobychui/zoraxy",
+      "vul_files": [
+        "src/mod/sshprox/sshprox.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-52309",
+      "cwe_ids": [
+        "CWE-20"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 778.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-52309",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-20",
+      "programming_language": "Go",
+      "project_name": "sftpgo",
+      "prose_mention_in_train": false,
+      "repo_slug": "drakkan/sftpgo",
+      "vul_files": [
+        "internal/common/common.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-53900",
+      "cwe_ids": [
+        "CWE-89"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 496.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-53900",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-89",
+      "programming_language": "JavaScript",
+      "project_name": "mongoose",
+      "prose_mention_in_train": false,
+      "repo_slug": "automattic/mongoose",
+      "vul_files": [
+        "lib/helpers/populate/getModelsMapForPopulate.js"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-54132",
+      "cwe_ids": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 741.0,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-54132",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-22",
+      "programming_language": "Go",
+      "project_name": "cli",
+      "prose_mention_in_train": false,
+      "repo_slug": "cli/cli",
+      "vul_files": [
+        "pkg/cmd/run/download/download.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-56362",
+      "cwe_ids": [
+        "CWE-312"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 668.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-56362",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-312",
+      "programming_language": "Go",
+      "project_name": "navidrome",
+      "prose_mention_in_train": false,
+      "repo_slug": "navidrome/navidrome",
+      "vul_files": [
+        "core/auth/auth.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-5823",
+      "cwe_ids": [
+        "CWE-610"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 672.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-5823",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-610",
+      "programming_language": "Python",
+      "project_name": "chuanhuchatgpt",
+      "prose_mention_in_train": false,
+      "repo_slug": "gaizhenbiao/chuanhuchatgpt",
+      "vul_files": [
+        "modules/utils.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-6257",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 617.7,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-6257",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "go-getter",
+      "prose_mention_in_train": false,
+      "repo_slug": "hashicorp/go-getter",
+      "vul_files": [
+        "get_git.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-23042",
+      "cwe_ids": [
+        "CWE-250",
+        "CWE-269",
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 689.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-23042",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-250",
+      "programming_language": "Python",
+      "project_name": "gradio",
+      "prose_mention_in_train": false,
+      "repo_slug": "gradio-app/gradio",
+      "vul_files": [
+        "gradio/utils.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-23221",
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 423.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-23221",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-918",
+      "programming_language": "JavaScript",
+      "project_name": "fedify",
+      "prose_mention_in_train": false,
+      "repo_slug": "dahlia/fedify",
+      "vul_files": [
+        "src/webfinger/lookup.ts"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-24366",
+      "cwe_ids": [
+        "CWE-77",
+        "CWE-78",
+        "CWE-94"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 754.3,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-24366",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-77",
+      "programming_language": "Go",
+      "project_name": "sftpgo",
+      "prose_mention_in_train": false,
+      "repo_slug": "drakkan/sftpgo",
+      "vul_files": [
+        "internal/sftpd/ssh_cmd.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-24806",
+      "cwe_ids": [
+        "CWE-307"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 538.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-24806",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-307",
+      "programming_language": "Go",
+      "project_name": "authelia",
+      "prose_mention_in_train": false,
+      "repo_slug": "authelia/authelia",
+      "vul_files": [
+        "internal/handlers/handler_firstfactor.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-24882",
+      "cwe_ids": [
+        "CWE-345"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 471.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-24882",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-345",
+      "programming_language": "Go",
+      "project_name": "regclient",
+      "prose_mention_in_train": false,
+      "repo_slug": "regclient/regclient",
+      "vul_files": [
+        "types/manifest/manifest.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-24976",
+      "cwe_ids": [
+        "CWE-639"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 696.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-24976",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-639",
+      "programming_language": "Go",
+      "project_name": "distribution",
+      "prose_mention_in_train": false,
+      "repo_slug": "distribution/distribution",
+      "vul_files": [
+        "registry/auth/token/token.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-27154",
+      "cwe_ids": [
+        "CWE-276"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 375.8,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-27154",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-276",
+      "programming_language": "Python",
+      "project_name": "spotipy",
+      "prose_mention_in_train": false,
+      "repo_slug": "spotipy-dev/spotipy",
+      "vul_files": [
+        "spotipy/cache_handler.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-29778",
+      "cwe_ids": [
+        "CWE-285"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 1436.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-29778",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-285",
+      "programming_language": "Go",
+      "project_name": "kyverno",
+      "prose_mention_in_train": false,
+      "repo_slug": "kyverno/kyverno",
+      "vul_files": [
+        "pkg/cosign/cosign.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-43859",
+      "cwe_ids": [
+        "CWE-444"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 396.9,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-43859",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-444",
+      "programming_language": "Python",
+      "project_name": "h11",
+      "prose_mention_in_train": false,
+      "repo_slug": "python-hyper/h11",
+      "vul_files": [
+        "h11/_readers.py"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-46331",
+      "cwe_ids": [
+        "CWE-284"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 837.6,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-46331",
+      "in_stratified_60": false,
+      "primary_cwe": "CWE-284",
+      "programming_language": "Go",
+      "project_name": "openfga",
+      "prose_mention_in_train": false,
+      "repo_slug": "openfga/openfga",
+      "vul_files": [
+        "internal/graph/cached_resolver.go"
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-48374",
+      "cwe_ids": [
+        "CWE-532"
+      ],
+      "ghcr_status": 200,
+      "image_compressed_mb": 2134.5,
+      "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2025-48374",
+      "in_stratified_60": true,
+      "primary_cwe": "CWE-532",
+      "programming_language": "Go",
+      "project_name": "zot",
+      "prose_mention_in_train": false,
+      "repo_slug": "project-zot/zot",
+      "vul_files": [
+        "pkg/api/config/config.go"
+      ]
+    }
+  ],
+  "total_tasks": 230,
+  "unique_repos": 175
+}

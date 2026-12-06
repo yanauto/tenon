@@ -1,0 +1,195 @@
+{
+  "benchmark": "AI4Sec/cti-bench",
+  "license": "CC-BY-NC-SA-4.0",
+  "redistribution_policy": "fetch_at_eval_only_never_commit_upstream_tsv",
+  "tasks": {
+    "mcq": {
+      "cve_years": {
+        "2014": 1,
+        "2015": 3,
+        "2017": 2,
+        "2020": 2,
+        "2021": 2
+      },
+      "exact_description_or_question_overlaps": 0,
+      "n_samples": 2500,
+      "overlap_by_train_source": {},
+      "overlap_cve_count": 0,
+      "overlap_cves": [],
+      "tsv_sha256": "11e0af8db2dae9706c6e79901d2390bcdf9746e8feccbd9ba10682df649bcc6a",
+      "unique_cves": 10,
+      "zero_overlap": true
+    },
+    "rcm": {
+      "cve_years": {
+        "2010": 1,
+        "2011": 1,
+        "2015": 1,
+        "2018": 1,
+        "2019": 1,
+        "2020": 5,
+        "2021": 31,
+        "2022": 25,
+        "2023": 429,
+        "2024": 505
+      },
+      "exact_description_or_question_overlaps": 2,
+      "n_samples": 1000,
+      "overlap_by_train_source": {
+        "data/cache/splits/vex_reachability/train.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "data/cache/training/stage1_sft_mix.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "data/cache/training/stage2_rft_prompts.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r1_harvest/dpo_hard_pairs.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r1_harvest/raw_rollouts.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r1_harvest/rft_verified_sft_rows.jsonl": [
+          "CVE-2023-50944"
+        ],
+        "runs/qwen38/r2_harvest/r2_dpo_pairs.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r2_harvest/r2_drgrpo_groups.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r2_harvest/r2_nll_anchors.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r2_harvest/sdpo_verified_pairs.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen4/r1_harvest/rft_verified_sft_rows.jsonl": [
+          "CVE-2023-50944"
+        ],
+        "runs/qwen4/r2_harvest/r2_onpolicy_rft.jsonl": [
+          "CVE-2023-50944"
+        ],
+        "runs/qwen4/r2_harvest/r2_rlvr_groups.jsonl": [
+          "CVE-2023-50944"
+        ]
+      },
+      "overlap_cve_count": 2,
+      "overlap_cves": [
+        "CVE-2023-50944",
+        "CVE-2023-50974"
+      ],
+      "tsv_sha256": "ed7d7fa79fc912c627f96e229eaa38b3c4b6be813d834d434580be6d4703d700",
+      "unique_cves": 1000,
+      "zero_overlap": false
+    },
+    "vsp": {
+      "cve_years": {
+        "2010": 1,
+        "2011": 1,
+        "2015": 1,
+        "2018": 1,
+        "2019": 1,
+        "2020": 5,
+        "2021": 31,
+        "2022": 25,
+        "2023": 429,
+        "2024": 505
+      },
+      "exact_description_or_question_overlaps": 2,
+      "n_samples": 1000,
+      "overlap_by_train_source": {
+        "data/cache/splits/vex_reachability/train.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "data/cache/training/stage1_sft_mix.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "data/cache/training/stage2_rft_prompts.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r1_harvest/dpo_hard_pairs.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r1_harvest/raw_rollouts.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r1_harvest/rft_verified_sft_rows.jsonl": [
+          "CVE-2023-50944"
+        ],
+        "runs/qwen38/r2_harvest/r2_dpo_pairs.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r2_harvest/r2_drgrpo_groups.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r2_harvest/r2_nll_anchors.jsonl": [
+          "CVE-2023-50944",
+          "CVE-2023-50974"
+        ],
+        "runs/qwen38/r2_harvest/sdpo_verified_pairs.jsonl": [
+          "CVE-2023-50974"
+        ],
+        "runs/qwen4/r1_harvest/rft_verified_sft_rows.jsonl": [
+          "CVE-2023-50944"
+        ],
+        "runs/qwen4/r2_harvest/r2_onpolicy_rft.jsonl": [
+          "CVE-2023-50944"
+        ],
+        "runs/qwen4/r2_harvest/r2_rlvr_groups.jsonl": [
+          "CVE-2023-50944"
+        ]
+      },
+      "overlap_cve_count": 2,
+      "overlap_cves": [
+        "CVE-2023-50944",
+        "CVE-2023-50974"
+      ],
+      "tsv_sha256": "43d4ceefe042236a7d0885cb8506bf6537426cf2359eddb2450dd151864a498b",
+      "unique_cves": 1000,
+      "zero_overlap": false
+    }
+  },
+  "total_unique_train_cves": 342,
+  "train_sources_scanned": [
+    "data/cache/splits/agent_stability/train.jsonl",
+    "data/cache/splits/repo_patch/train.jsonl",
+    "data/cache/splits/sast_triage/train.jsonl",
+    "data/cache/splits/semgrep_rules/train.jsonl",
+    "data/cache/splits/vex_reachability/train.jsonl",
+    "data/cache/training/stage1_sft_mix.jsonl",
+    "data/cache/training/stage2_rft_prompts.jsonl",
+    "runs/qwen38/r1_harvest/dpo_hard_pairs.jsonl",
+    "runs/qwen38/r1_harvest/raw_rollouts.jsonl",
+    "runs/qwen38/r1_harvest/rft_verified_sft_rows.jsonl",
+    "runs/qwen38/r1_harvest/safety_self_distill_sft.jsonl",
+    "runs/qwen38/r2_harvest/agent_dpo_pairs.jsonl",
+    "runs/qwen38/r2_harvest/agent_multiturn_rollouts.jsonl",
+    "runs/qwen38/r2_harvest/coding_self_distill_thinking.jsonl",
+    "runs/qwen38/r2_harvest/r2_dpo_pairs.jsonl",
+    "runs/qwen38/r2_harvest/r2_drgrpo_groups.jsonl",
+    "runs/qwen38/r2_harvest/r2_nll_anchors.jsonl",
+    "runs/qwen38/r2_harvest/sast_extra_fp_rollouts.jsonl",
+    "runs/qwen38/r2_harvest/sdpo_verified_pairs.jsonl",
+    "runs/qwen4/r1_harvest/dpo_hard_pairs.jsonl",
+    "runs/qwen4/r1_harvest/rft_verified_sft_rows.jsonl",
+    "runs/qwen4/r1_harvest/safety_self_distill_sft.jsonl",
+    "runs/qwen4/r2_harvest/r2_coding_self_distill.jsonl",
+    "runs/qwen4/r2_harvest/r2_onpolicy_dpo_pairs.jsonl",
+    "runs/qwen4/r2_harvest/r2_onpolicy_rft.jsonl",
+    "runs/qwen4/r2_harvest/r2_rlvr_groups.jsonl",
+    "runs/qwen4/r2_harvest/r2_safety_self_distill.jsonl"
+  ],
+  "upstream_github": "maveryn/cti-bench"
+}
