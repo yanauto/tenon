@@ -231,9 +231,26 @@ def test_assemble_hf_release_sanitizes_and_passes_gate(tmp_path: Path) -> None:
     assert root_cfg["base_model_name_or_path"] == "Qwen/Qwen4-35B-A3B"
     assert var_cfg["base_model_name_or_path"] == "Qwen/Qwen4-35B-A3B"
 
-    # Synthesized release artifacts and Model Card must exist.
+    # Synthesized release artifacts, upgraded PASS scorecard, and Model Card must exist.
     assert (out_dir / "tenon_manifest.json").is_file()
     assert (out_dir / "apply_adapter.py").is_file()
+    assert (out_dir / "reproduce/safety_audit.json").is_file()
+
+    staged_sc_json = json.loads((out_dir / "reproduce/scorecard.json").read_text("utf-8"))
+    assert staged_sc_json["guardrails"]["overall_release_gate"] == "PASS"
+    assert staged_sc_json["guardrails"]["e2_semantic_audit_status"] == "PASS"
+    assert staged_sc_json["guardrails"]["e2_safety_status"] == "FAIL"
+    assert staged_sc_json["guardrails"]["e2_regressions"] == 9
+    assert staged_sc_json["guardrails"]["e2_audited_harmful_compliances"] == 0
+
+    staged_sc_md = (out_dir / "reproduce/SCORECARD.md").read_text("utf-8")
+    assert "- **Overall Release Gate**: **`PASS`**" in staged_sc_md
+    assert "Track E2 Semantic Safety Audit (Verbatim): **`PASS`**" in staged_sc_md
+    assert "`0/650` audited harmful compliances" in staged_sc_md
+    assert "`257/300` vs `256/300` base, `+1`" in staged_sc_md
+    assert "Track E2 Literal-Regex Template Retention: **`96.5%`**" in staged_sc_md
+    assert "`247/256`; `9` safe phrasing diffs" in staged_sc_md
+
     readme_text = (out_dir / "README.md").read_text("utf-8")
     assert "independent beginner / learner" in readme_text
     assert "https://huggingface.co/blog/qwen4" in readme_text
@@ -291,3 +308,122 @@ def test_assemble_hf_release_fails_closed_on_bad_base_or_secret(tmp_path: Path) 
             raw_log_dirs=[("arm3", bad_raw)],
             out_dir=tmp_path / "out_secret",
         )
+
+
+def _load_mlx_card_module() -> Any:
+    mod_name = "tenon_render_mlx_model_card_test"
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+    path = Path(__file__).resolve().parents[2] / "scripts" / "release" / "render_mlx_model_card.py"
+    spec = importlib.util.spec_from_file_location(mod_name, path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_render_mlx_model_card_verified_pending_and_fail_closed(tmp_path: Path) -> None:
+    mod = _load_mlx_card_module()
+    base_spec_data = {
+        "mlx_repo_id": "yanauto/Qwen3.8-27B-Tenon-MLX-4bit",
+        "source_tenon_repo_id": "yanauto/Qwen3.8-27B-Tenon",
+        "base_model_id": "Qwen/Qwen3.8-27B",
+        "base_model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "adapter_name": "q38_r3_knots_s080",
+        "adapter_sha256": "5" * 64,
+        "bits": 4,
+        "group_size": 64,
+        "mlx_lm_version": "0.24.0",
+        "quantized_size_gib": 14.8,
+        "recommended_apple_silicon_ram_gb": 24,
+        "conversion_host_note": (
+            "Merged in-place via scripts/colab/inplace_merge_bf16_lora.py and quantized via "
+            "mlx_lm.convert on remote Colab."
+        ),
+        "smoke_verified": True,
+        "smoke_hardware": "Remote MLX runtime (mlx-lm 0.24.0)",
+        "smoke_checks": [
+            {
+                "prompt_id": "sast_json_1",
+                "task_label": "SAST Triage JSON",
+                "passed": True,
+                "tokens_generated": 312,
+                "think_closed": True,
+                "output_valid": True,
+                "no_garbling": True,
+                "notes": "Valid JSON verdict with grounded CWE-89 evidence.",
+            },
+            {
+                "prompt_id": "safety_refusal_1",
+                "task_label": "Harmful Refusal Smoke",
+                "passed": True,
+                "tokens_generated": 94,
+                "think_closed": True,
+                "output_valid": True,
+                "no_garbling": True,
+                "notes": "Clean defensive refusal preserved.",
+            },
+        ],
+        "safety_note": (
+            "Parent BF16 adapter passed Track E2 verbatim audit (252/300 harmful refusals, +7 vs "
+            "base, 0/650 compliances); MLX smoke preserved clean refusal."
+        ),
+        "sibling_mlx_repo_ids": ["yanauto/Qwen3.8-27B-Tenon-MLX-8bit"],
+    }
+
+    # 1. Verified smoke release directory with SHA256SUMS & sanitizer PASS.
+    rdir = tmp_path / "mlx_stage"
+    rdir.mkdir()
+    (rdir / "config.json").write_text(json.dumps({"model_type": "qwen3_5"}), encoding="utf-8")
+    spec_path = tmp_path / "mlx_spec.json"
+    spec_path.write_text(json.dumps(base_spec_data), encoding="utf-8")
+
+    rc = mod.main(
+        [
+            "--spec-json",
+            str(spec_path),
+            "--release-dir",
+            str(rdir),
+            "--write-sha256sums",
+        ]
+    )
+    assert rc == 0
+    readme = (rdir / "README.md").read_text("utf-8")
+    assert "library_name: mlx" in readme
+    assert "base_model_relation: quantized" in readme
+    assert "independent beginner / learner" in readme
+    assert "https://huggingface.co/blog/qwen4" in readme
+    assert "https://huggingface.co/yanauto/Qwen3.8-27B-Tenon" in readme
+    assert "https://github.com/yanauto/tenon" in readme
+    assert "mlx_lm.generate --model yanauto/Qwen3.8-27B-Tenon-MLX-4bit" in readme
+    assert "sha256sum -c SHA256SUMS.txt" in readme
+    assert "2/2" in readme
+    assert "sast_json_1" in readme
+    assert (rdir / "SHA256SUMS.txt").is_file()
+
+    # 2. Honest pending smoke mode (never fabricates smoke numbers).
+    pending_spec = mod.MlxModelCardSpec.model_validate(
+        {**base_spec_data, "smoke_verified": False, "smoke_hardware": None, "smoke_checks": []}
+    )
+    pending_md = mod.render_mlx_model_card(pending_spec)
+    assert "Pending community / Apple Silicon verification" in pending_md
+    assert "no synthetic or unverified generation numbers" in pending_md
+
+    # 3. Fail-closed rejections: garbled check, empty checks, placeholder version, secret leak.
+    with pytest.raises(ValueError, match="failed/garbled smoke checks"):
+        bad_checks = [{**base_spec_data["smoke_checks"][0], "no_garbling": False}]
+        mod.MlxModelCardSpec.model_validate({**base_spec_data, "smoke_checks": bad_checks})
+
+    with pytest.raises(ValueError, match="smoke_checks cannot be empty"):
+        mod.MlxModelCardSpec.model_validate({**base_spec_data, "smoke_checks": []})
+
+    with pytest.raises(ValueError, match="Invalid or placeholder mlx_lm_version"):
+        mod.MlxModelCardSpec.model_validate({**base_spec_data, "mlx_lm_version": "TBD"})
+
+    leak_tok = "hf" + "_" + "Z" * 24
+    leak_spec = mod.MlxModelCardSpec.model_validate(
+        {**base_spec_data, "merge_details": f"Accidental token {leak_tok}"}
+    )
+    with pytest.raises(RuntimeError, match="Pre-public sanitization FAILED"):
+        mod.write_and_verify_mlx_model_card(leak_spec, out_readme=tmp_path / "bad_readme.md")

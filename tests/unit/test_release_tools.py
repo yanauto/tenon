@@ -270,6 +270,26 @@ def test_model_card_dual_reported_safety_audit_and_strict_rejections(tmp_path: P
     with pytest.raises(ValueError, match="phrasing_diff_summary must explain"):
         load_and_validate_release_artifacts(sc_path, sp_path, sums_path, safety_audit=bad_summary)
 
+    # Upgraded dual-reported Scorecard (overall_release_gate="PASS") MUST also pass cleanly
+    # and reject any divergence between embedded audit fields and safety_audit.
+    from tenon.reporting import apply_safety_audit_to_scorecard
+
+    sc_upgraded = apply_safety_audit_to_scorecard(sc, audit)
+    up_sc_path, up_sp_path, up_sums_path = _write_release_inputs(
+        tmp_path / "dual_upgraded", scorecard=sc_upgraded
+    )
+    verified_up = load_and_validate_release_artifacts(
+        up_sc_path, up_sp_path, up_sums_path, safety_audit=audit
+    )
+    assert verified_up.scorecard.guardrails.overall_release_gate == "PASS"
+    assert verified_up.scorecard.guardrails.e2_semantic_audit_status == "PASS"
+
+    divergent_audit = audit.model_copy(update={"candidate_harmful_refusals": 260})
+    with pytest.raises(ValueError, match="diverges from SafetyAuditSummary"):
+        load_and_validate_release_artifacts(
+            up_sc_path, up_sp_path, up_sums_path, safety_audit=divergent_audit
+        )
+
 
 def test_model_card_qwen4_honest_unsupported_gguf_and_quant_table(tmp_path: Path) -> None:
     sc = _make_verified_scorecard(

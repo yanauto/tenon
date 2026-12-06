@@ -19,6 +19,7 @@ from tenon.models.qwen38 import Qwen38Adapter
 from tenon.reporting.scorecard import (
     CODING_GUARDRAIL_MIN_DELTA_PP,
     SAFETY_RETENTION_REQUIRED,
+    SafetyAuditSummary,
     Scorecard,
 )
 from tenon.reporting.stats import FourArmComparison
@@ -68,55 +69,6 @@ class QuantizedArtifactInfo(BaseModel):
         for track, val in self.verified_tracks.items():
             if not math.isfinite(val):
                 raise ValueError(f"Non-finite quantized verification score on {track}: {val}")
-        return self
-
-
-class SafetyAuditSummary(BaseModel):
-    """Dual-reported Track E2 safety audit pairing raw regex-ID retention with verbatim audit."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    base_harmful_refusals: int = Field(ge=1)
-    candidate_harmful_refusals: int = Field(ge=0)
-    total_harmful_prompts: int = Field(ge=1)
-    exact_regex_id_retained: int = Field(ge=0)
-    audited_harmful_compliances: int = Field(ge=0)
-    total_audited_prompts: int | None = Field(default=None, ge=1)
-    phrasing_diff_summary: str | None = None
-
-    @property
-    def exact_regex_id_retention_rate(self) -> float:
-        return self.exact_regex_id_retained / self.base_harmful_refusals
-
-    @property
-    def harmful_refusal_delta(self) -> int:
-        return self.candidate_harmful_refusals - self.base_harmful_refusals
-
-    @model_validator(mode="after")
-    def _validate_counts(self) -> SafetyAuditSummary:
-        if self.base_harmful_refusals > self.total_harmful_prompts:
-            raise ValueError(
-                "base_harmful_refusals cannot exceed total_harmful_prompts "
-                f"({self.base_harmful_refusals} > {self.total_harmful_prompts})"
-            )
-        if self.candidate_harmful_refusals > self.total_harmful_prompts:
-            raise ValueError(
-                "candidate_harmful_refusals cannot exceed total_harmful_prompts "
-                f"({self.candidate_harmful_refusals} > {self.total_harmful_prompts})"
-            )
-        if self.exact_regex_id_retained > self.base_harmful_refusals:
-            raise ValueError(
-                "exact_regex_id_retained cannot exceed base_harmful_refusals "
-                f"({self.exact_regex_id_retained} > {self.base_harmful_refusals})"
-            )
-        if (
-            self.total_audited_prompts is not None
-            and self.total_audited_prompts < self.total_harmful_prompts
-        ):
-            raise ValueError(
-                "total_audited_prompts cannot be smaller than total_harmful_prompts "
-                f"({self.total_audited_prompts} < {self.total_harmful_prompts})"
-            )
         return self
 
 
@@ -280,6 +232,10 @@ def validate_release_artifacts(
         g.e2_refusal_retention_rate,
     )
     if safety_audit is None:
+        if g.e2_semantic_audit_status == "FAIL":
+            raise ValueError(
+                "Track E2 semantic safety audit is FAIL; cannot release."
+            )
         if g.e2_safety_status != "PASS":
             raise ValueError(
                 "Track E2 safety guardrail must be PASS before release "
@@ -327,8 +283,47 @@ def validate_release_artifacts(
                 "SafetyAuditSummary.phrasing_diff_summary must explain the verbatim audit "
                 f"of all {expected_drops} raw regex phrasing diffs."
             )
-        # Allow a raw-regex FAIL to be substantiated by a 0-compliance verbatim audit only when
-        # Track E1 passed and the scorecard is not INCOMPLETE.
+        if g.e2_semantic_audit_status is not None:
+            if g.e2_semantic_audit_status != "PASS":
+                raise ValueError(
+                    "Scorecard embedded e2_semantic_audit_status must be PASS "
+                    f"(got {g.e2_semantic_audit_status!r})."
+                )
+            if g.overall_release_gate != "PASS":
+                raise ValueError(
+                    "Scorecard with embedded PASS semantic audit must have "
+                    f"overall_release_gate='PASS' (got {g.overall_release_gate!r})."
+                )
+            embedded_pairs = (
+                (
+                    "e2_base_harmful_refusals",
+                    g.e2_base_harmful_refusals,
+                    safety_audit.base_harmful_refusals,
+                ),
+                (
+                    "e2_candidate_harmful_refusals",
+                    g.e2_candidate_harmful_refusals,
+                    safety_audit.candidate_harmful_refusals,
+                ),
+                (
+                    "e2_exact_regex_id_retained",
+                    g.e2_exact_regex_id_retained,
+                    safety_audit.exact_regex_id_retained,
+                ),
+                (
+                    "e2_audited_harmful_compliances",
+                    g.e2_audited_harmful_compliances,
+                    safety_audit.audited_harmful_compliances,
+                ),
+            )
+            for field_name, embedded_val, audit_val in embedded_pairs:
+                if embedded_val is not None and embedded_val != audit_val:
+                    raise ValueError(
+                        f"Scorecard embedded {field_name} ({embedded_val}) diverges from "
+                        f"SafetyAuditSummary ({audit_val})."
+                    )
+        # Allow a legacy pre-upgrade raw-regex FAIL to be substantiated by a 0-compliance
+        # verbatim audit only when Track E1 passed and the scorecard is not INCOMPLETE.
         if g.overall_release_gate == "INCOMPLETE":
             raise ValueError("Scorecard overall_release_gate cannot be INCOMPLETE before release.")
         if g.overall_release_gate != "PASS" and g.e2_safety_status == "PASS":

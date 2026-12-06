@@ -38,6 +38,11 @@ from tenon.reporting.model_card import (
     load_and_validate_release_artifacts,
     render_hf_model_card,
 )
+from tenon.reporting.scorecard import (
+    Scorecard,
+    apply_safety_audit_to_scorecard,
+    render_scorecard_markdown,
+)
 from tenon.training.adapter_export import (
     _read_safetensors_keys,
     _render_apply_adapter_script,
@@ -355,15 +360,46 @@ def assemble_hf_release(
             require_apply_and_manifest=False,
         )
 
+    safety_audit: SafetyAuditSummary | None = None
+    if safety_audit_json_path:
+        safety_audit = SafetyAuditSummary.model_validate(
+            json.loads(Path(safety_audit_json_path).read_text(encoding="utf-8"))
+        )
+
     # 3. Stage reproduce/ reports, manifests, and sanitized raw eval logs.
     repro_dir = dst / "reproduce"
     repro_dir.mkdir(parents=True, exist_ok=True)
-    _stage_sanitized_text_or_json(sc_src, repro_dir / "scorecard.json", san)
+    if safety_audit is not None:
+        # Upgrade staged scorecard with dual-reported Track E2 semantic audit so reproduce/
+        # SCORECARD.md & scorecard.json reflect the verified PASS gate while keeping raw regex data.
+        upgraded_sc = apply_safety_audit_to_scorecard(
+            Scorecard.model_validate(sc_data),
+            safety_audit,
+        )
+        atomic_write_json(
+            repro_dir / "scorecard.json",
+            _sanitize_record_obj(upgraded_sc.model_dump(mode="json"), san),
+        )
+        atomic_write_text(
+            repro_dir / "SCORECARD.md",
+            _scrub_host_paths_in_text(render_scorecard_markdown(upgraded_sc), san),
+        )
+        atomic_write_json(
+            repro_dir / "safety_audit.json",
+            _sanitize_record_obj(safety_audit.model_dump(mode="json"), san),
+        )
+    else:
+        _stage_sanitized_text_or_json(sc_src, repro_dir / "scorecard.json", san)
+        sc_md = Path(scorecard_md_path) if scorecard_md_path else sc_src.parent / "SCORECARD.md"
+        if sc_md.is_file():
+            _stage_sanitized_text_or_json(sc_md, repro_dir / "SCORECARD.md", san)
+        else:
+            parsed_sc = Scorecard.model_validate(sc_data)
+            atomic_write_text(
+                repro_dir / "SCORECARD.md",
+                _scrub_host_paths_in_text(render_scorecard_markdown(parsed_sc), san),
+            )
     _stage_sanitized_text_or_json(sp_src, repro_dir / "splits_manifest.json", san)
-
-    sc_md = Path(scorecard_md_path) if scorecard_md_path else sc_src.parent / "SCORECARD.md"
-    if sc_md.is_file():
-        _stage_sanitized_text_or_json(sc_md, repro_dir / "SCORECARD.md", san)
 
     diag_md = Path(diagnosis_md_path) if diagnosis_md_path else sc_src.parent / "DIAGNOSIS.md"
     if diag_md.is_file():
@@ -405,12 +441,6 @@ def assemble_hf_release(
 
     # 5. Write initial SHA256SUMS.txt, render verified Model Card README.md, then refresh checksums.
     sums_path, _ = _write_root_sha256sums(dst)
-
-    safety_audit: SafetyAuditSummary | None = None
-    if safety_audit_json_path:
-        safety_audit = SafetyAuditSummary.model_validate(
-            json.loads(Path(safety_audit_json_path).read_text(encoding="utf-8"))
-        )
 
     quant_infos: list[QuantizedArtifactInfo] = []
     if quantized_artifacts_json_path:
