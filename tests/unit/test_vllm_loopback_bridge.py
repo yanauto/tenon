@@ -219,6 +219,25 @@ def test_verify_colab_session_exists_fail_closed_and_exact_token() -> None:
             session="tenon-q38", ca_bundle="/tmp/fake-ca.pem", runner=fake_run
         )
 
+    def fake_run_bracketed(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(
+            args=cmd,
+            returncode=0,
+            stdout=(
+                "[tenon-q4-bench] gpu-a100-hm-1 | Hardware: A100 | Shape: High-RAM | Variant: GPU\n"
+                "[tenon-q38-gguf] gpu-a100-hm-2 | Hardware: A100 | Shape: High-RAM | Variant: GPU\n"
+            ),
+            stderr="",
+        )
+
+    bridge_mod.verify_colab_session_exists(
+        session="tenon-q38-gguf", ca_bundle="/tmp/fake-ca.pem", runner=fake_run_bracketed
+    )
+    with pytest.raises(bridge_mod.BridgeConfigError, match="not found"):
+        bridge_mod.verify_colab_session_exists(
+            session="tenon-q38", ca_bundle="/tmp/fake-ca.pem", runner=fake_run_bracketed
+        )
+
 
 def test_build_colab_and_hub_tunnel_cmds_enforces_zero_privkey_upload_and_loopback(
     tmp_path: Path,

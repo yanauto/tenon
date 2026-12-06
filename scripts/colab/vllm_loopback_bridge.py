@@ -252,8 +252,9 @@ def verify_colab_session_exists(
             f"`colab sessions` failed (rc={proc.returncode}): "
             f"{(proc.stderr or proc.stdout).strip()}"
         )
-    # Match session name as a standalone whitespace/table token so prefixes cannot collide.
-    token_re = re.compile(rf"(?:^|[\s│|]){re.escape(cleaned)}(?:$|[\s│|])", re.MULTILINE)
+    # Match session name as a standalone table/bracketed token (colab-cli >=0.8 prints `[name] ...`)
+    # so prefixes cannot collide.
+    token_re = re.compile(rf"(?:^|[\s│|\[]){re.escape(cleaned)}(?:$|[\s│|\]])", re.MULTILINE)
     if not token_re.search(proc.stdout or ""):
         raise BridgeConfigError(
             f"Colab session {cleaned!r} not found in `colab sessions`. "
