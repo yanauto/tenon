@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tenon"
+version = "0.1.0"
+description = "Tenon: purely defensive, model-agnostic AppSec evaluation, runtime harness, and LoRA post-training toolkit"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+# Cap below 3.14 so local macOS uv and Linux/Colab vLLM (<3.15) resolve identically.
+requires-python = ">=3.12,<3.14"
+
+# Strictly non-GPU, non-torch-execution dependencies for local Mac control plane.
+dependencies = [
+    "typer>=0.12.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "httpx>=0.27.0",
+    "rich>=13.7.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "datasets>=5.2.0",
+    "huggingface-hub>=0.25.0",
+    "datasketch>=1.6.5",
+    "rank-bm25>=0.2.2",
+    "semgrep>=1.188.0",
+    "pytest>=9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+    "pytest-asyncio>=0.24.0",
+]
+# Installed exclusively on Google Colab GPU VMs (T4/L4 tiny-model smoke or G4/H100/A100 30B runs).
+colab = [
+    "torch>=2.5.0",
+    "transformers>=5.26.0",
+    "peft>=0.22.0",
+    "trl>=1.19.0",
+    "accelerate>=1.16.0",
+    "tiktoken>=0.14.0",
+    "einops>=0.8.0",
+    "evalplus>=0.3.1",
+    "safetensors>=0.8.0",
+]
+
+[project.scripts]
+tenon = "tenon.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tenon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "colab_gpu: tests that require Google Colab GPU — NEVER run on local Mac",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

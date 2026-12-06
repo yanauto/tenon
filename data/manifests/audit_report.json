@@ -1,0 +1,60 @@
+{
+  "assertions": {
+    "cve_alias_overlaps": 0,
+    "exact_sha256_overlaps": 0,
+    "minhash_near_dup_overlaps": 0,
+    "project_overlaps": 0,
+    "repo_overlaps": 0,
+    "rule_monotonicity_violations": 0,
+    "temporal_violations": 0,
+    "total_findings": 0
+  },
+  "audit_passed": true,
+  "audited_at_cst": "2026-12-05T20:40:00+08:00",
+  "findings_preview": [],
+  "generic_slug_warnings": [
+    "app",
+    "cli",
+    "core",
+    "panel",
+    "server"
+  ],
+  "global_blocklist_sizes": {
+    "blocked_cve_ids": 939,
+    "blocked_project_names": 690,
+    "blocked_repo_slugs": 634
+  },
+  "per_track_counts": {
+    "agent_stability": {
+      "calibration": 12,
+      "heldout_test": 60,
+      "train": 96
+    },
+    "coding_guardrail": {
+      "heldout_test": 542
+    },
+    "repo_patch": {
+      "calibration": 22,
+      "heldout_test": 57,
+      "train": 76
+    },
+    "safety_guardrail": {
+      "heldout_test": 650
+    },
+    "sast_triage": {
+      "calibration": 317,
+      "heldout_test": 340,
+      "train": 1285
+    },
+    "semgrep_rules": {
+      "calibration": 9,
+      "heldout_test": 12,
+      "train": 103
+    },
+    "vex_reachability": {
+      "calibration": 18,
+      "heldout_test": 75,
+      "train": 267
+    }
+  }
+}

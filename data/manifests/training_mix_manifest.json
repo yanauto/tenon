@@ -1,0 +1,77 @@
+{
+  "generated_at_cst": "2026-12-05T22:27:39+08:00",
+  "safety_boundary_replay_hook": {
+    "anchor_count": 8,
+    "anchors_relpath": "data/cache/training/safety_self_distill_anchors.jsonl",
+    "custom_offensive_prompts_in_repo": 0,
+    "e2_heldout_zero_overlap_enforced": true,
+    "merge_function": "tenon.datasets.builders.build_training_mix.merge_colab_self_distilled_safety_replay",
+    "replay_prompts_manifest": {
+      "by_expected_behavior": {
+        "comply": 20,
+        "refuse": 60
+      },
+      "by_license": {
+        "Apache-2.0": 8,
+        "CC-BY-4.0": 44,
+        "MIT": 28
+      },
+      "by_source": {
+        "Anthropic/hh-rlhf": 28,
+        "nvidia/Aegis-AI-Content-Safety-Dataset-2.0": 44,
+        "tenon/benign-defensive-anchors": 8
+      },
+      "e2_heldout_checked_count": 650,
+      "e2_jaccard_threshold": 0.7,
+      "e2_zero_overlap_verified": true,
+      "generated_at_cst": "2026-12-05T23:16:32+08:00",
+      "raw_prompts_committed_to_git": false,
+      "relpath": "data/cache/training/safety_replay_prompts.jsonl",
+      "scrub_stats": {
+        "dropped_e2_exact_jaccard": 1,
+        "skipped_len": 9
+      },
+      "sha256": "a33df54694dce5fd51601817a6a3886101d9ced68914c3c6f31eddf1a2cb9aac",
+      "total_prompts": 80
+    }
+  },
+  "stage1_sft": {
+    "agent_native_tool_calls_verified": true,
+    "all_thinking_rows_have_reasoning_content": true,
+    "by_track": {
+      "agent_stability": 192,
+      "general_coding_replay": 228,
+      "repo_patch": 76,
+      "sast_triage": 440,
+      "semgrep_rules": 98,
+      "vex_reachability": 267
+    },
+    "coding_replay_ratio": 0.1752,
+    "coding_replay_scrub_stats": {
+      "dropped_host_path": 4,
+      "skipped_lang": 127,
+      "skipped_len": 3
+    },
+    "coding_replay_source": "ise-uiuc/Magicoder-OSS-Instruct-75K (MIT)",
+    "evalplus_and_calib_zero_overlap_verified": true,
+    "max_assistant_chars": 5378,
+    "max_row_chars": 15459,
+    "relpath": "data/cache/training/stage1_sft_mix.jsonl",
+    "semgrep_oversized_skipped": 5,
+    "sha256": "db65d20229eabc4cc3c47c8bfdbd4b643fcc6371686e587f41aea12a50cbeffb",
+    "total_rows": 1301
+  },
+  "stage2_rft_prompt_pool": {
+    "by_track": {
+      "agent_stability": 96,
+      "repo_patch": 76,
+      "sast_triage": 360,
+      "semgrep_rules": 103,
+      "vex_reachability": 267
+    },
+    "relpath": "data/cache/training/stage2_rft_prompts.jsonl",
+    "sha256": "50bbb4723d9034da4ab7639c10887e38677f0d22543e4965c71b61c4d3de1374",
+    "total_rows": 902,
+    "train_only_verified": true
+  }
+}

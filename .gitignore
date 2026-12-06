@@ -1,0 +1,33 @@
+# Environments & build caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime outputs, temporary workspaces & raw datasets (keep data/manifests/ tracked)
+runs/
+tmp/
+data/raw/
+data/cache/
+data/work/
+*.log
+
+# Model weights, checkpoints & unsafe serialized blobs
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.pkl
+*.gguf
+
+# Secrets & OS artifacts
+hf_token
+.env
+.env.*
+.DS_Store

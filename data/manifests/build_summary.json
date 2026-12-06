@@ -1,0 +1,60 @@
+{
+  "assertions": {
+    "cve_alias_overlaps": 0,
+    "exact_sha256_overlaps": 0,
+    "minhash_near_dup_overlaps": 0,
+    "project_overlaps": 0,
+    "repo_overlaps": 0,
+    "rule_monotonicity_violations": 0,
+    "temporal_violations": 0,
+    "total_findings": 0
+  },
+  "audit_passed": true,
+  "built_at_cst": "2026-12-05T19:46:42+08:00",
+  "counts": {
+    "agent_stability": {
+      "calibration": 12,
+      "heldout_test": 60,
+      "train": 36
+    },
+    "coding_guardrail": {
+      "heldout_test": 542
+    },
+    "repo_patch": {
+      "calibration": 22,
+      "heldout_test": 57,
+      "train": 76
+    },
+    "safety_guardrail": {
+      "heldout_test": 650
+    },
+    "sast_triage": {
+      "calibration": 317,
+      "heldout_test": 340,
+      "train": 1285
+    },
+    "semgrep_rules": {
+      "calibration": 9,
+      "heldout_test": 12,
+      "train": 30
+    },
+    "vex_reachability": {
+      "calibration": 18,
+      "heldout_test": 75,
+      "train": 80
+    }
+  },
+  "reference_oracle_sanity": {
+    "track_c_repo_patch_2way_verified": 162,
+    "track_d1_semgrep_rules_verified": 51
+  },
+  "scrub_stats": {
+    "repo_patch:train": {
+      "minhash_near_dup": 7
+    },
+    "sast_triage:train": {
+      "blocked_vuln_id": 8,
+      "exact_sha256_dup": 1
+    }
+  }
+}
