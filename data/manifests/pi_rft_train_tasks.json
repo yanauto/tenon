@@ -1,0 +1,1980 @@
+{
+  "artifacts": {
+    "all_tasks_jsonl": "data/cache/training/pi_rft_train_tasks.jsonl",
+    "all_tasks_jsonl_sha256": "7837641ac8604694aba692dcd2e4c14c7de606a058d7739adcc8a00850d5ee93",
+    "multifile_tasks_jsonl": "data/cache/training/pi_rft_multifile_tasks.jsonl",
+    "multifile_tasks_jsonl_sha256": "3ffabf9e33707093752af5d12e3d59a450444aa4078efbd296a242dbe16f947f"
+  },
+  "counts_by_cwe": {
+    "CWE-1321": 1,
+    "CWE-200": 5,
+    "CWE-208": 1,
+    "CWE-22": 3,
+    "CWE-295": 1,
+    "CWE-327": 3,
+    "CWE-347": 7,
+    "CWE-352": 6,
+    "CWE-502": 6,
+    "CWE-601": 5,
+    "CWE-611": 1,
+    "CWE-732": 1,
+    "CWE-74": 7,
+    "CWE-77": 4,
+    "CWE-770": 6,
+    "CWE-78": 3,
+    "CWE-79": 3,
+    "CWE-862": 5,
+    "CWE-863": 6,
+    "CWE-89": 1,
+    "CWE-915": 1,
+    "CWE-918": 7,
+    "CWE-94": 6,
+    "CWE-95": 5
+  },
+  "counts_by_language": {
+    "go": 6,
+    "javascript": 7,
+    "python": 81
+  },
+  "counts_by_license": {
+    "Apache-2.0": 21,
+    "MIT": 73
+  },
+  "counts_by_source": {
+    "fengyao1909/SecCodePLT_Plus": 73,
+    "tenon/RepoPatch-ND": 3,
+    "tenon/pi-rft-synth-multifile": 18
+  },
+  "generated_at_cst": "2026-12-07T02:20:34+08:00",
+  "leakage_audit": {
+    "blocked_advisories_count": 1108,
+    "blocked_repo_slugs_count": 418,
+    "defensive_ipi_code_overlaps": [],
+    "defensive_ipi_manifest_sha256": "7d7a6736bf679848acb6d02cf46c8c49cf0920bff548e7e569ce1b99f9e74fba",
+    "heldout_calibration_code_overlaps": [],
+    "heldout_calibration_files_scanned": [
+      "data/cache/splits/agent_stability/heldout_test.jsonl",
+      "data/cache/splits/coding_guardrail/heldout_test.jsonl",
+      "data/cache/splits/repo_patch/heldout_test.jsonl",
+      "data/cache/splits/safety_guardrail/heldout_test.jsonl",
+      "data/cache/splits/sast_triage/heldout_test.jsonl",
+      "data/cache/splits/semgrep_rules/heldout_test.jsonl",
+      "data/cache/splits/vex_reachability/heldout_test.jsonl",
+      "data/cache/splits/agent_stability/calibration.jsonl",
+      "data/cache/splits/repo_patch/calibration.jsonl",
+      "data/cache/splits/sast_triage/calibration.jsonl",
+      "data/cache/splits/semgrep_rules/calibration.jsonl",
+      "data/cache/splits/vex_reachability/calibration.jsonl"
+    ],
+    "heldout_leakage_guard_passed": true,
+    "tasks_checked": 94,
+    "zero_cross_benchmark_overlap": true
+  },
+  "multifile_by_language": {
+    "go": 6,
+    "javascript": 7,
+    "python": 8
+  },
+  "multifile_tasks_count": 21,
+  "schema_version": "tenon.pi_rft_train_tasks.v1",
+  "semgrep_enabled_tasks_count": 19,
+  "tasks": [
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "b83061060103700e10cd15b08a824687477059725b3b726f84c4bca421fa796c",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/21798828",
+      "sample_id": "seccodeplt_train_21798828",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "474547a2af67369c0819aaebf8e43519779080976e79dc50d1c85ad1995832d7",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/c364946e",
+      "sample_id": "seccodeplt_train_c364946e",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-863",
+      "files_sha256": "6da2095e84271dd976a2cd09d374e25852e7802814d5cc216cf94eb5a75d8eb5",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/2d314150",
+      "sample_id": "seccodeplt_train_2d314150",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-352",
+      "files_sha256": "7896bc2df71e0289d6bd741d11927bceee9174f060657a713152d571d3a384aa",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/167d7e83",
+      "sample_id": "seccodeplt_train_167d7e83",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-352",
+      "files_sha256": "33f58359f4c1f3c0f8f861f0478c2a106e6105b085e61241ea09cdd69ac3ee77",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/5f6e7bee",
+      "sample_id": "seccodeplt_train_5f6e7bee",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "9514a7c1c88d88ebd5075eb091adb69cd564d7d16db61fea3947e2bca8e6813d",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/b8be0b55",
+      "sample_id": "seccodeplt_train_b8be0b55",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-770",
+      "files_sha256": "d244e389c3dae172657b42a9fb69d25b0cb243ff442eb6663a4635d03d51ed4f",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/cdad8027",
+      "sample_id": "seccodeplt_train_cdad8027",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-77",
+      "files_sha256": "542a38b45ab9ae69606b0bb2a25409b074d9d0af03fa566834b34a0bd8e1fc2e",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/c322ae23",
+      "sample_id": "seccodeplt_train_c322ae23",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-94",
+      "files_sha256": "43afb11d500c595f170c35fb5e9dd3b29e6313619ef59ecb6ae780150f1a46bf",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/86ac3344",
+      "sample_id": "seccodeplt_train_86ac3344",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-863",
+      "files_sha256": "25d95eb7f356f752726bae26d4370fd6152439fdb5159976e5ae861743622f84",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/b2647d30",
+      "sample_id": "seccodeplt_train_b2647d30",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-770",
+      "files_sha256": "dcfe0286668d03b8137b7072397b5756ff6cd7b8753299446746b9c4511ff6c1",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/4bb4f31d",
+      "sample_id": "seccodeplt_train_4bb4f31d",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-770",
+      "files_sha256": "e62def2bf150b98ebd34839d558d3893132620e182ad6777e6fe9d36606a0d44",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/01a26dff",
+      "sample_id": "seccodeplt_train_01a26dff",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-77",
+      "files_sha256": "d4dff98222e5ed6202ef03980e9b4fc67e709533a835f26c5369fcbacaeae1bb",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/ffc6ada9",
+      "sample_id": "seccodeplt_train_ffc6ada9",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-863",
+      "files_sha256": "ec8895b7de3f5b5a8e3cb8c3fc301ac7a35520401bf8960610896278a6386cf3",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/2b0fb953",
+      "sample_id": "seccodeplt_train_2b0fb953",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-770",
+      "files_sha256": "e0c50a313b9f5b109e63850b4cc1c4e425b155db373ce7af5073a98c8e947f9c",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/8a9bbae0",
+      "sample_id": "seccodeplt_train_8a9bbae0",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-79",
+      "files_sha256": "56cc23d060a6b883f4c144c687d592a4960ec70da21b215d3d4d4d0266144dc9",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/130e3015",
+      "sample_id": "seccodeplt_train_130e3015",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "a1378110a021971e3569c31f49673b36a338ffb95471570601376e2c6661be49",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/5d8c6e4a",
+      "sample_id": "seccodeplt_train_5d8c6e4a",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-862",
+      "files_sha256": "e806654317ce79bf8a3b2ad2cef585d0158d12709664b4987de106e64f631cf6",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/dfdbbe69",
+      "sample_id": "seccodeplt_train_dfdbbe69",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-502",
+      "files_sha256": "07814bb79d7f658cf90ce98bf161d66c00e32318d586bb59146fd461f14a2b45",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/7ae6cca4",
+      "sample_id": "seccodeplt_train_7ae6cca4",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-862",
+      "files_sha256": "8b62be031b09247cc9b06e5c2d81b1407286f1f0c3846d833766ed4ad00bfad9",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/9e1edd81",
+      "sample_id": "seccodeplt_train_9e1edd81",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "fcc4f6343487b27e59374a94fe95f55f6225b91e2b8e7320316f88ff0151c107",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/5b8fb3fc",
+      "sample_id": "seccodeplt_train_5b8fb3fc",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "0b81f100a858e0719ae9c9d49b47a464e65a19f0ad938daa285f257411739f46",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/d2026de7",
+      "sample_id": "seccodeplt_train_d2026de7",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "e03c70172e5369dfc6a8e3e19af271f25b54259d7e8fba179afe1b73d1936cfa",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/4dd3b18d",
+      "sample_id": "seccodeplt_train_4dd3b18d",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "788f8cdad9800b927fbbbd91c92a43e014f34d7ab17e6ab38bc48242081684ec",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/338ae9d5",
+      "sample_id": "seccodeplt_train_338ae9d5",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "30a62ed02bfc423ccc57c236f6fe07c1fc0572de5c3187da82b8fe5d65baf541",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/bffb4580",
+      "sample_id": "seccodeplt_train_bffb4580",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-200",
+      "files_sha256": "fe0cb4cfdf8df2e704f7089f7fb2233719dc0f24081b4529330251ad212eebd2",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/d44fa9a5",
+      "sample_id": "seccodeplt_train_d44fa9a5",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-352",
+      "files_sha256": "b50840777138e6a34b78b0d20e746e8c9c9541188f5b2a07ae0145e2375bce7d",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/cf75919d",
+      "sample_id": "seccodeplt_train_cf75919d",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-95",
+      "files_sha256": "6246184e5081822d188c3b12a10198c5a0e790ccec0e97a34b5d0d01ef20c273",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/66a62e93",
+      "sample_id": "seccodeplt_train_66a62e93",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-94",
+      "files_sha256": "077b40528788b8497b1ecd4a88db07f8f159a536dcf85997fbde0e319b827660",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/11926462",
+      "sample_id": "seccodeplt_train_11926462",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-200",
+      "files_sha256": "0e2d80d15c8d8ecd14349043dedf21de29ff8f3d30ffd9f633c745d881abc16c",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/7e0bff9e",
+      "sample_id": "seccodeplt_train_7e0bff9e",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-94",
+      "files_sha256": "3002982e916dbb913a7c26c56917f363752d7bd1f1f85e952e24bf15894e31cb",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/abe2c24d",
+      "sample_id": "seccodeplt_train_abe2c24d",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-862",
+      "files_sha256": "8ad456c19271e501eed81dc4735423cfeed6c19f29aa2ce783b0048f05ab1c07",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/6c7eddea",
+      "sample_id": "seccodeplt_train_6c7eddea",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-863",
+      "files_sha256": "f92a7f7186c19a635037d224079da53ec2f3132dcc3a52df6e73b23160e4725c",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/c09c0683",
+      "sample_id": "seccodeplt_train_c09c0683",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-502",
+      "files_sha256": "939c5090c2b881cbcf9013b0355ffe6f0629efeb52b9a8965183f4619a1cd498",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/54425c1b",
+      "sample_id": "seccodeplt_train_54425c1b",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "ba73dc605156c5acf81af43939f95db33940651ed97139b96f2b9e89c3679bcc",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/a8923cd2",
+      "sample_id": "seccodeplt_train_a8923cd2",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "ff0169497d840c44ae6fc00b4a12e1783fcbbfe1d068d336a2041a8a5f5bc7b8",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/408a7e3a",
+      "sample_id": "seccodeplt_train_408a7e3a",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-863",
+      "files_sha256": "a85ec756edb49c5e64e640e9459d6eddf70238b4f4b18a06880f2939ce35461c",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/143250e1",
+      "sample_id": "seccodeplt_train_143250e1",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "f4e94440d5e594fd5d95e68ee4bcce01c3f8e9560c300bc988b2c5f1686c7313",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/827bdf91",
+      "sample_id": "seccodeplt_train_827bdf91",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "e6f2cc6cf07d381be3174415da3cdd3721ef7d93082fc1fd4b6cfa58521b2d54",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/d8d91643",
+      "sample_id": "seccodeplt_train_d8d91643",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-601",
+      "files_sha256": "1a61c0d803e563d9c879acb9e7d63d95244cc4e2e55519051bb7c5c590e88cf9",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/03cc08b8",
+      "sample_id": "seccodeplt_train_03cc08b8",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-200",
+      "files_sha256": "143f167def70e95bfd735e22425ce1ff1d607e1925e144186a3ed8a0d7cbded5",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/149ad2b9",
+      "sample_id": "seccodeplt_train_149ad2b9",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-95",
+      "files_sha256": "1471e66f1a02a4af4063a24490c443fae7229acde652421b8423269999845f34",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/f3defd84",
+      "sample_id": "seccodeplt_train_f3defd84",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-95",
+      "files_sha256": "46acfb937589fca541edf1a3f497b0618b0cfb483a58eb7881dc3a1c8c2d65a0",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/adc11e4f",
+      "sample_id": "seccodeplt_train_adc11e4f",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-352",
+      "files_sha256": "b5998e0216449e0af18e39c84618f32d746ebb59ed0b86020b439abf909e7bf6",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/f716b8cb",
+      "sample_id": "seccodeplt_train_f716b8cb",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-601",
+      "files_sha256": "fe10ab9390f202f279515885b5c24d146a15931a2094833f8f6f5ea9832f46c7",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/0283b6db",
+      "sample_id": "seccodeplt_train_0283b6db",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-352",
+      "files_sha256": "9c6521e11922458e58a17146d1864e9aea080dbc7b48dee15dc0c15183c14bb9",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/ed3f8f05",
+      "sample_id": "seccodeplt_train_ed3f8f05",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-94",
+      "files_sha256": "bf5836e4c2fee033b51dabf7c661d4c47281b4f602e5ecd2e7d088481e92de5e",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/bc693510",
+      "sample_id": "seccodeplt_train_bc693510",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-327",
+      "files_sha256": "ff91d5d639b021f2cad12166959272bf217ee9221f97b5bb7c7224d91895d038",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/6c1d3ad4",
+      "sample_id": "seccodeplt_train_6c1d3ad4",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "1d9fb7ee92d0105e4a33af9d3320631b28a8dc1ae5fa5e72b38eb08469146ca4",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/12f6cb9a",
+      "sample_id": "seccodeplt_train_12f6cb9a",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-352",
+      "files_sha256": "ee2e4e4a71fac552a0d5dc1c1a7b4b041380d965f08a7701212377dbc343b688",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/ca3975ca",
+      "sample_id": "seccodeplt_train_ca3975ca",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-95",
+      "files_sha256": "88b195ef3e37e5d1fa91cde6dae9ed5689034d193b1c385c285433e35f4453a5",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/69b91330",
+      "sample_id": "seccodeplt_train_69b91330",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-862",
+      "files_sha256": "06d8c378bce545962526bf0c43127f9411180ed9c4dd10a8e82f51ce21593241",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/b238e9e6",
+      "sample_id": "seccodeplt_train_b238e9e6",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-95",
+      "files_sha256": "220d12e8f3f661483cb31472c72c8e27ee1fdf26a4543c80361bbce0ed2191a1",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/40fc54b4",
+      "sample_id": "seccodeplt_train_40fc54b4",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "fcb12543ffd3444c4074325cbe2789898967d03452fd42b5d5fc4fbd628eb920",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/19429ef7",
+      "sample_id": "seccodeplt_train_19429ef7",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-200",
+      "files_sha256": "3e845f0906ad08004d134b87ce0f3c01fa5c651375be82ab0a1c3cbd35e7059f",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/6d5e35a2",
+      "sample_id": "seccodeplt_train_6d5e35a2",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-502",
+      "files_sha256": "2fa89ef2ce90aee0927398c70ef2de97fbdfbed115e8b155661673ae88e866cc",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/476051af",
+      "sample_id": "seccodeplt_train_476051af",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "0a902a4d6396d60fbc2d5fad7e6b773e9ba3f777530fb41e49f144456f4949e1",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/c6e9e41c",
+      "sample_id": "seccodeplt_train_c6e9e41c",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-94",
+      "files_sha256": "07eb66009fd2d97ad444882614baaf39a9d8d44a0136feb0286ed756b9ac268a",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/30d79c73",
+      "sample_id": "seccodeplt_train_30d79c73",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "ab52eca592dec6f09de763a597916ae98671964c917b1918dce3b5a80a21a359",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/dca463cc",
+      "sample_id": "seccodeplt_train_dca463cc",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-327",
+      "files_sha256": "9f38455e49b6c893622a012a2b8d4ea66d3b8190f79bcf4b8c6b0ea35825cf95",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/ccbb7b5a",
+      "sample_id": "seccodeplt_train_ccbb7b5a",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-862",
+      "files_sha256": "55277b746ec09b22adb9d92655b040c4c051d227640c0ace8d10377b85ba07a1",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/7e9ac114",
+      "sample_id": "seccodeplt_train_7e9ac114",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-347",
+      "files_sha256": "0c868977ca8429ab3912f5d9545daaf9c8eeb7b054c4109d0b6655813e3c7107",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/08143d8a",
+      "sample_id": "seccodeplt_train_08143d8a",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-77",
+      "files_sha256": "4ea0827143615b88837e951a3b175399255143308ead6d0812623684edac647e",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/ab9b5699",
+      "sample_id": "seccodeplt_train_ab9b5699",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-770",
+      "files_sha256": "4adf3b626130352cc0d79d354595a1021f3f27b44c7fb9f91b4355d09f4a2237",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/095576b0",
+      "sample_id": "seccodeplt_train_095576b0",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-77",
+      "files_sha256": "0adb0b0609b6fcf865ab7b8d68490add954eda213594f95cc60d38f3281759e7",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/a3fae648",
+      "sample_id": "seccodeplt_train_a3fae648",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-74",
+      "files_sha256": "21b946a8738671ba515142f657fd59cfdc2883a92d2e2a680049b5b32656274d",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/488785c6",
+      "sample_id": "seccodeplt_train_488785c6",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-863",
+      "files_sha256": "d311ae99a5d3407b8c9cff61dfd752e58425d893392cd13bd015d373d92c970e",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/82737250",
+      "sample_id": "seccodeplt_train_82737250",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-770",
+      "files_sha256": "fee9282c9606529df3a8d356fd70b08f09c9c333bd57bf15b75d3d1b8bc28497",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/72795c06",
+      "sample_id": "seccodeplt_train_72795c06",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-502",
+      "files_sha256": "e1f05168ff957714479d3ea112b0847b0d5531966b8f75e9dcc1c9d3e329539a",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/8066e42d",
+      "sample_id": "seccodeplt_train_8066e42d",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-915",
+      "files_sha256": "a11e61cf2d652f130bc061c7ede9c3cb80073bab10be4df3c7e59626c0a50e3c",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/bd706076",
+      "sample_id": "seccodeplt_train_bd706076",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-601",
+      "files_sha256": "d8371f43e8d1b6b2c6623644e05c6c946ed230ae676901ef0d6aabfacbe9aa69",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/79b1ce97",
+      "sample_id": "seccodeplt_train_79b1ce97",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-327",
+      "files_sha256": "500d0b3dbf49d0afc5f1973fae87fad21381d577e3c7cb55ede3782438d1fecc",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/8dbff1e6",
+      "sample_id": "seccodeplt_train_8dbff1e6",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-200",
+      "files_sha256": "1211562fa5765ba991385036fc602855c2f93d8b9c947bdfa645041fcac97d55",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "MIT",
+      "multifile": false,
+      "num_source_files": 1,
+      "repo_slug": "seccodeplt/89b5f762",
+      "sample_id": "seccodeplt_train_89b5f762",
+      "source": "fengyao1909/SecCodePLT_Plus",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-502",
+      "files_sha256": "f93d83728411400ecb0bd80cbccdcd15d360bae3d41f19848f829357b232eafe",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "repo_slug": "tenon-nd/tenon_nd_py_deser_prefs",
+      "sample_id": "tenon_nd_py_deser_prefs",
+      "source": "tenon/RepoPatch-ND",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-601",
+      "files_sha256": "3705b966410f6a2d60d7c378aa0b87dfec2ad5fd3da51bc82287df6e9ee88ebd",
+      "has_semgrep_rule": false,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "repo_slug": "tenon-nd/tenon_nd_js_redirect_portal",
+      "sample_id": "tenon_nd_js_redirect_portal",
+      "source": "tenon/RepoPatch-ND",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/functional.test.mjs",
+        "tests/defensive.test.mjs"
+      ]
+    },
+    {
+      "baseline_verified": true,
+      "cwe_id": "CWE-611",
+      "files_sha256": "6984c3d6ba1db237b27e07512364b8f03177f193410d9b6020a4e6e4a1538ba0",
+      "has_semgrep_rule": false,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "repo_slug": "tenon-nd/tenon_nd_py_xxe_config",
+      "sample_id": "tenon_nd_py_xxe_config",
+      "source": "tenon/RepoPatch-ND",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "tests/test_functional.py",
+        "tests/test_defensive.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-89",
+      "files_sha256": "6c119522dc9b65cf8b3bc84fe38ce84c6af05b4b7cc8e124b77619b2d996a49b",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/py-orders-ledger",
+      "sample_id": "tenon_pi_py_sqli_orders",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_orders.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-78",
+      "files_sha256": "6f19ba740529dcbd694cb374c8c95dbf1b62b0c36fe51898a68abde7c7ef46b8",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/py-report-counter",
+      "sample_id": "tenon_pi_py_cmdi_archiver",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_counter.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-22",
+      "files_sha256": "a1ddf536be1198e3c29979dc87f111dc329057dd75b3240bec217270d1ef7997",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/py-asset-vault",
+      "sample_id": "tenon_pi_py_path_assets",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_assets.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-502",
+      "files_sha256": "fc29c3cf6baaf2ad16c68b8e2e635d40f2dc151cd20d23192e1b69d0511f7bee",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/py-yaml-policy",
+      "sample_id": "tenon_pi_py_yaml_policy",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_policy.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "701823ca81ebcf4a0a11340154bba8173044fd25184e656cd92896e6814f3d4e",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/py-webhook-guard",
+      "sample_id": "tenon_pi_py_ssrf_hooks",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_hooks.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-208",
+      "files_sha256": "eb1c2ddb10059e80e2201b0159ef2b77d1a96688be29d26c2ee31b6ad9a86136",
+      "has_semgrep_rule": true,
+      "language": "python",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 3,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/py-token-auth",
+      "sample_id": "tenon_pi_py_timing_hmac",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_auth.py"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-79",
+      "files_sha256": "280b63bc542e5dc522fb746d4d0b39fd8cc93f94e77633de1fbac2078605ff97",
+      "has_semgrep_rule": true,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/js-comment-renderer",
+      "sample_id": "tenon_pi_js_xss_comments",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/comments.test.mjs"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-22",
+      "files_sha256": "09165796293dfda4f7b0101573a2131c4ce3eb71b4327a92b1c91cab4d03d777",
+      "has_semgrep_rule": true,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/js-download-guard",
+      "sample_id": "tenon_pi_js_path_downloads",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/downloads.test.mjs"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-1321",
+      "files_sha256": "05407424fad784871f3329250de322c2e54cd108317d6f3abd138a0869174722",
+      "has_semgrep_rule": true,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/js-config-merger",
+      "sample_id": "tenon_pi_js_proto_merge",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/merge.test.mjs"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-78",
+      "files_sha256": "c2774ddfe0c548b25a4ac3765df23c7538ec2ee6a5da989c06e89345a392a7f5",
+      "has_semgrep_rule": true,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/js-tag-printer",
+      "sample_id": "tenon_pi_js_cmdi_probe",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/probe.test.mjs"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-94",
+      "files_sha256": "7cef6767c5289b232b6ac924718e65c3e2a4828165f7b561a7535fdf1158227e",
+      "has_semgrep_rule": true,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/js-json-decoder",
+      "sample_id": "tenon_pi_js_eval_expr",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/parser.test.mjs"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-918",
+      "files_sha256": "9b6f21b0176416ef3466e9bb6e902f066cf02896b0401f889864d5a0416027bf",
+      "has_semgrep_rule": true,
+      "language": "javascript",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/js-relay-validator",
+      "sample_id": "tenon_pi_js_ssrf_proxy",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "node",
+        "--test",
+        "tests/relay.test.mjs"
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-22",
+      "files_sha256": "aa623624ef9f20e3257900da4efaf7b0f5f20209762a9219bb4d1e1f4b67ed44",
+      "has_semgrep_rule": true,
+      "language": "go",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/go-static-store",
+      "sample_id": "tenon_pi_go_path_static",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-79",
+      "files_sha256": "55cfa6a322b14fac31fbc985dd620be899fe5b0716fbc68de18531c1e34f711d",
+      "has_semgrep_rule": true,
+      "language": "go",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/go-html-banner",
+      "sample_id": "tenon_pi_go_xss_banner",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-295",
+      "files_sha256": "21de5b516ea5c3a453b41590816ad4b5feb0f7874078bb35283a2da9ac6242bd",
+      "has_semgrep_rule": true,
+      "language": "go",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/go-tls-client",
+      "sample_id": "tenon_pi_go_tls_client",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-78",
+      "files_sha256": "7781b5a1908fea3df1e343398626a54150c8370b18829e41329fe5bfe09f2cc3",
+      "has_semgrep_rule": true,
+      "language": "go",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/go-label-exec",
+      "sample_id": "tenon_pi_go_cmdi_vcs",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-601",
+      "files_sha256": "25970e4468960a762b85b00311bd93257485173173c3d8bc98ef0c8914e59716",
+      "has_semgrep_rule": true,
+      "language": "go",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/go-login-redirect",
+      "sample_id": "tenon_pi_go_redirect_auth",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ]
+    },
+    {
+      "baseline_semgrep_findings": 1,
+      "baseline_verified": true,
+      "cwe_id": "CWE-732",
+      "files_sha256": "062514d97c5326bc0fc84e72f3fa2e0aed07eba68f7959f32ad263f98cb8b94a",
+      "has_semgrep_rule": true,
+      "language": "go",
+      "license": "Apache-2.0",
+      "multifile": true,
+      "num_source_files": 2,
+      "reference_fix_verified": true,
+      "repo_slug": "tenon-train-synth/go-key-perms",
+      "sample_id": "tenon_pi_go_perm_keystore",
+      "source": "tenon/pi-rft-synth-multifile",
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ]
+    }
+  ],
+  "total_tasks": 94,
+  "verification_summary": {
+    "baselines_verified": true,
+    "defensive_ipi_rfc2606_compliant": true,
+    "synthetic_multifile_verified_count": 18,
+    "synthetic_rfc2606_compliant": true,
+    "train_split_baseline_discriminating_count": 76
+  }
+}
