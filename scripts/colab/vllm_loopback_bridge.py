@@ -24,6 +24,7 @@ with strict fail-closed security rails:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -34,7 +35,7 @@ import socket
 import subprocess
 import threading
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -510,6 +511,340 @@ class BridgeMetrics:
     active_streams: int = 0
 
 
+@dataclass(frozen=True)
+class UpstreamResponse:
+    status_code: int
+    headers: dict[str, str]
+    body: bytes
+
+
+UpstreamTransportFn = Callable[
+    [str, str, dict[str, str], bytes, float],
+    UpstreamResponse,
+]
+
+
+def resolve_colab_python(colab_bin: str = "colab") -> Path:
+    """Locate the Python interpreter inside the primary `google-colab-cli` venv."""
+    validate_colab_cli_isolation(colab_bin=colab_bin)
+    resolved_bin = shutil.which(colab_bin) or colab_bin
+    candidate = Path(resolved_bin).resolve().parent / "python"
+    if not candidate.is_file():
+        raise BridgeConfigError(
+            f"Could not locate google-colab-cli Python next to {resolved_bin!r}"
+        )
+    return candidate
+
+
+def strip_stream_for_rpc(body: bytes, *, content_type: str) -> bytes:
+    """Force `stream=false` when proxying OpenAI JSON requests over non-streaming RPC."""
+    if not body or "json" not in content_type.lower():
+        return body
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return body
+    if not isinstance(payload, dict) or not payload.get("stream"):
+        return body
+    payload["stream"] = False
+    payload.pop("stream_options", None)
+    return json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+
+def chat_completion_json_to_sse_chunks(body: bytes) -> list[bytes]:
+    """Convert an OpenAI Chat Completion JSON body into valid OpenAI SSE stream frames."""
+    payload = json.loads(body.decode("utf-8"))
+    cid = str(payload.get("id") or "chatcmpl-bridge")
+    created = int(payload.get("created") or int(time.time()))
+    model = str(payload.get("model") or "")
+    choices = payload.get("choices") or []
+
+    chunks: list[bytes] = []
+    if choices:
+        choice = choices[0]
+        msg = choice.get("message") or {}
+        finish_reason = choice.get("finish_reason") or "stop"
+
+        delta: dict[str, Any] = {"role": str(msg.get("role") or "assistant")}
+        reasoning = msg.get("reasoning_content")
+        if reasoning is None:
+            reasoning = msg.get("reasoning")
+        if reasoning:
+            delta["reasoning_content"] = reasoning
+        if msg.get("content") is not None:
+            delta["content"] = msg["content"]
+        if msg.get("tool_calls"):
+            indexed_tcs = []
+            for idx, tc in enumerate(msg["tool_calls"]):
+                fn = tc.get("function") or {}
+                indexed_tcs.append(
+                    {
+                        "index": idx,
+                        "id": str(tc.get("id") or f"call_{idx}"),
+                        "type": str(tc.get("type") or "function"),
+                        "function": {
+                            "name": str(fn.get("name") or ""),
+                            "arguments": (
+                                fn.get("arguments")
+                                if isinstance(fn.get("arguments"), str)
+                                else json.dumps(fn.get("arguments") or {}, ensure_ascii=False)
+                            ),
+                        },
+                    }
+                )
+            delta["tool_calls"] = indexed_tcs
+
+        first_frame = {
+            "id": cid,
+            "object": "chat.completion.chunk",
+            "created": created,
+            "model": model,
+            "choices": [{"index": 0, "delta": delta, "finish_reason": None}],
+        }
+        chunks.append(f"data: {json.dumps(first_frame, ensure_ascii=False)}\n\n".encode())
+
+        final_frame: dict[str, Any] = {
+            "id": cid,
+            "object": "chat.completion.chunk",
+            "created": created,
+            "model": model,
+            "choices": [{"index": 0, "delta": {}, "finish_reason": finish_reason}],
+        }
+        if payload.get("usage"):
+            final_frame["usage"] = payload["usage"]
+        chunks.append(f"data: {json.dumps(final_frame, ensure_ascii=False)}\n\n".encode())
+
+    chunks.append(b"data: [DONE]\n\n")
+    return chunks
+
+
+# Executed inside google-colab-cli's Python venv so `colab_cli.runtime.ColabRuntime`
+# stays persistent over one authenticated WSS session without uploading any SSH keys.
+_COLAB_JUPYTER_WORKER_SCRIPT = r"""
+import base64, json, os, signal, sys, urllib.error, urllib.request
+
+from colab_cli.common import State
+from colab_cli.runtime import ColabRuntime
+
+SENTINEL_START = "__TENON_RPC_START__"
+SENTINEL_END = "__TENON_RPC_END__"
+
+session_name = sys.argv[1]
+remote_port = int(sys.argv[2])
+config_path = sys.argv[3] or None
+
+signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
+signal.signal(signal.SIGINT, lambda *_: os._exit(0))
+
+st = State()
+if config_path:
+    st.config_path = config_path
+
+
+def _connect():
+    s = st.get_session(session_name, ignore_missing_session=True)
+    if s is None:
+        raise RuntimeError(f"Colab session {session_name!r} not found")
+    return ColabRuntime(url=s.url, token=s.token, session_name=session_name, kernel_id=s.kernel_id)
+
+
+rt = _connect()
+
+
+def _exec_rpc(req):
+    global rt
+    path = str(req.get("path") or "/")
+    if not path.startswith("/"):
+        raise ValueError(f"Invalid RPC path: {path!r}")
+    method = str(req.get("method") or "GET").upper()
+    headers = req.get("headers") or {}
+    body_b64 = str(req.get("body_b64") or "")
+    timeout_s = float(req.get("timeout_s") or 300.0)
+    payload_json = json.dumps(
+        {
+            "method": method,
+            "url": f"http://127.0.0.1:{remote_port}{path}",
+            "headers": headers,
+            "body_b64": body_b64,
+            "timeout_s": timeout_s,
+        }
+    )
+    remote_code = (
+        "import base64, json, urllib.error, urllib.request\n"
+        f"_p = json.loads({payload_json!r})\n"
+        "_raw = base64.b64decode(_p['body_b64']) if _p['body_b64'] else None\n"
+        "_req = urllib.request.Request(\n"
+        "  _p['url'], data=_raw, headers=_p['headers'], method=_p['method']\n"
+        ")\n"
+        "try:\n"
+        "  with urllib.request.urlopen(_req, timeout=_p['timeout_s']) as _r:\n"
+        "    _b64 = base64.b64encode(_r.read()).decode('ascii')\n"
+        "    _out = {\n"
+        "      'ok': True, 'status': _r.status,\n"
+        "      'headers': dict(_r.headers.items()), 'body_b64': _b64,\n"
+        "    }\n"
+        "except urllib.error.HTTPError as _e:\n"
+        "  _b64 = base64.b64encode(_e.read() or b'').decode('ascii')\n"
+        "  _hdrs = dict(_e.headers.items()) if _e.headers else {}\n"
+        "  _out = {'ok': True, 'status': int(_e.code), 'headers': _hdrs, 'body_b64': _b64}\n"
+        "except TimeoutError as _e:\n"
+        "  _out = {'ok': False, 'error_type': 'timeout', 'message': str(_e)}\n"
+        "except Exception as _e:\n"
+        "  _msg = f'{type(_e).__name__}: {_e}'\n"
+        "  _out = {'ok': False, 'error_type': 'upstream', 'message': _msg}\n"
+        f"print({SENTINEL_START!r} + json.dumps(_out) + {SENTINEL_END!r}, flush=True)\n"
+    )
+    for attempt in range(2):
+        try:
+            outs = rt.execute_code(remote_code, timeout=timeout_s + 20.0)
+            txt = "".join(o.get("text", "") for o in outs if o.get("output_type") == "stream")
+            if SENTINEL_START in txt and SENTINEL_END in txt:
+                chunk = txt.split(SENTINEL_START, 1)[1].split(SENTINEL_END, 1)[0]
+                return json.loads(chunk)
+            raise RuntimeError(f"Missing RPC sentinel in kernel output: {txt[:300]}")
+        except Exception as exc:
+            if attempt == 0:
+                rt = _connect()
+                continue
+            err_msg = f"{type(exc).__name__}: {exc}"
+            return {"ok": False, "error_type": "upstream", "message": err_msg}
+
+
+# Use readline() instead of `for line in sys.stdin` to avoid TextIOWrapper read-ahead buffering.
+while True:
+    line = sys.stdin.readline()
+    if not line:
+        break
+    line = line.strip()
+    if not line:
+        continue
+    try:
+        resp = _exec_rpc(json.loads(line))
+    except Exception as exc:
+        resp = {"ok": False, "error_type": "upstream", "message": f"{type(exc).__name__}: {exc}"}
+    sys.stdout.write(json.dumps(resp) + "\n")
+    sys.stdout.flush()
+
+os._exit(0)
+"""
+
+
+class ColabJupyterTransport:
+    """Routes local HTTP requests to Colab's `127.0.0.1:<remote_port>` via Colab Jupyter WSS."""
+
+    def __init__(
+        self,
+        *,
+        session: str,
+        remote_port: int = DEFAULT_REMOTE_VLLM_PORT,
+        colab_bin: str = "colab",
+        colab_config: str | None = None,
+        ca_bundle: str | None = None,
+        colab_python: Path | None = None,
+        popen_fn: Any | None = None,
+    ) -> None:
+        validate_colab_cli_isolation(colab_bin=colab_bin, colab_config=colab_config)
+        validate_port(remote_port, label="remote_port")
+        self.session = session
+        self.remote_port = remote_port
+        self.colab_bin = colab_bin
+        self.colab_config = colab_config
+        self.ca_bundle = ca_bundle
+        self.colab_python = colab_python or resolve_colab_python(colab_bin)
+        self._popen_fn = popen_fn or subprocess.Popen
+        self._lock = threading.Lock()
+        self._proc: subprocess.Popen[str] | None = None
+
+    def _ensure_worker(self) -> subprocess.Popen[str]:
+        if self._proc is None or self._proc.poll() is not None:
+            cmd = [
+                str(self.colab_python),
+                "-u",
+                "-c",
+                _COLAB_JUPYTER_WORKER_SCRIPT,
+                self.session,
+                str(self.remote_port),
+                self.colab_config or "",
+            ]
+            self._proc = self._popen_fn(
+                cmd,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+                env=build_colab_tls_env(self.ca_bundle),
+                start_new_session=True,
+            )
+        return self._proc
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        headers: dict[str, str],
+        body: bytes,
+        timeout_s: float,
+    ) -> UpstreamResponse:
+        if not path.startswith("/"):
+            raise BridgeConfigError(f"Upstream path must start with '/': {path!r}")
+        req_line = json.dumps(
+            {
+                "method": method,
+                "path": path,
+                "headers": headers,
+                "body_b64": base64.b64encode(body).decode("ascii") if body else "",
+                "timeout_s": timeout_s,
+            }
+        )
+        with self._lock:
+            proc = self._ensure_worker()
+            assert proc.stdin is not None and proc.stdout is not None
+            try:
+                proc.stdin.write(req_line + "\n")
+                proc.stdin.flush()
+                raw_reply = proc.stdout.readline()
+            except OSError as exc:
+                self._terminate_locked()
+                raise httpx.ConnectError(f"Colab Jupyter worker I/O error: {exc}") from exc
+
+            if not raw_reply:
+                self._terminate_locked()
+                raise httpx.ConnectError("Colab Jupyter worker exited unexpectedly.")
+
+        reply = json.loads(raw_reply)
+        if not reply.get("ok"):
+            msg = str(reply.get("message") or "Colab Jupyter RPC failed")
+            if reply.get("error_type") == "timeout":
+                raise httpx.ReadTimeout(msg)
+            raise httpx.ConnectError(msg)
+
+        resp_body = base64.b64decode(reply["body_b64"]) if reply.get("body_b64") else b""
+        resp_headers = {str(k): str(v) for k, v in (reply.get("headers") or {}).items()}
+        return UpstreamResponse(
+            status_code=int(reply["status"]),
+            headers=resp_headers,
+            body=resp_body,
+        )
+
+    def _terminate_locked(self) -> None:
+        proc = self._proc
+        self._proc = None
+        if proc is not None and proc.poll() is None:
+            try:
+                proc.terminate()
+                proc.wait(timeout=3.0)
+            except (subprocess.TimeoutExpired, OSError):
+                try:
+                    proc.kill()
+                    proc.wait(timeout=2.0)
+                except OSError:
+                    pass
+
+    def close(self) -> None:
+        with self._lock:
+            self._terminate_locked()
+
+
 def rewrite_request_model_payload(
     body: bytes,
     *,
@@ -573,15 +908,28 @@ class VLLMLoopbackBridgeServer:
     def __init__(
         self,
         *,
-        upstream_url: str,
+        upstream_url: str | None = None,
+        upstream_transport: UpstreamTransportFn | None = None,
+        upstream_label: str | None = None,
         listen_host: str = DEFAULT_LISTEN_HOST,
         listen_port: int = DEFAULT_LISTEN_PORT,
         model_aliases: Mapping[str, str] | None = None,
         request_timeout_s: float = DEFAULT_REQUEST_TIMEOUT_S,
         connect_timeout_s: float = DEFAULT_CONNECT_TIMEOUT_S,
         tunnels: Sequence[SupervisedProcess] = (),
+        on_close: Callable[[], None] | None = None,
     ) -> None:
-        self.upstream_url = validate_loopback_url(upstream_url, label="upstream_url")
+        if upstream_url is None and upstream_transport is None:
+            raise BridgeConfigError(
+                "VLLMLoopbackBridgeServer requires `upstream_url` or `upstream_transport`."
+            )
+        self.upstream_url = (
+            validate_loopback_url(upstream_url, label="upstream_url")
+            if upstream_url is not None
+            else (upstream_label or "colab-jupyter://127.0.0.1:8000")
+        )
+        self._upstream_transport = upstream_transport
+        self._on_close = on_close
         self.listen_host = validate_loopback_host(listen_host, label="listen_host")
         self.listen_port = validate_port(listen_port, label="listen_port", allow_zero=True)
         self.model_aliases = dict(model_aliases or {})
@@ -591,16 +939,20 @@ class VLLMLoopbackBridgeServer:
         self.metrics = BridgeMetrics()
         self._metrics_lock = threading.Lock()
         # trust_env=False guarantees loopback bridge traffic never touches host HTTP/SOCKS proxies.
-        self._client = httpx.Client(
-            base_url=self.upstream_url,
-            trust_env=False,
-            timeout=httpx.Timeout(
-                connect=self.connect_timeout_s,
-                read=self.request_timeout_s,
-                write=self.request_timeout_s,
-                pool=self.connect_timeout_s,
-            ),
-            limits=httpx.Limits(max_connections=64, max_keepalive_connections=16),
+        self._client: httpx.Client | None = (
+            httpx.Client(
+                base_url=self.upstream_url,
+                trust_env=False,
+                timeout=httpx.Timeout(
+                    connect=self.connect_timeout_s,
+                    read=self.request_timeout_s,
+                    write=self.request_timeout_s,
+                    pool=self.connect_timeout_s,
+                ),
+                limits=httpx.Limits(max_connections=64, max_keepalive_connections=16),
+            )
+            if upstream_transport is None
+            else None
         )
         self._server: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
@@ -640,10 +992,17 @@ class VLLMLoopbackBridgeServer:
                 upstream_models: list[str] = []
                 upstream_error: str | None = None
                 try:
-                    resp = bridge._client.get("/v1/models", timeout=5.0)
-                    if resp.status_code == 200:
+                    if bridge._upstream_transport is not None:
+                        up = bridge._upstream_transport("GET", "/v1/models", {}, b"", 15.0)
+                        status_code = up.status_code
+                        data = json.loads(up.body.decode("utf-8")) if status_code == 200 else {}
+                    else:
+                        assert bridge._client is not None
+                        resp = bridge._client.get("/v1/models", timeout=5.0)
+                        status_code = resp.status_code
+                        data = resp.json() if status_code == 200 else {}
+                    if status_code == 200:
                         upstream_ok = True
-                        data = resp.json()
                         if isinstance(data, dict) and isinstance(data.get("data"), list):
                             upstream_models = [
                                 str(item.get("id"))
@@ -651,7 +1010,7 @@ class VLLMLoopbackBridgeServer:
                                 if isinstance(item, dict) and item.get("id")
                             ]
                     else:
-                        upstream_error = f"HTTP {resp.status_code}"
+                        upstream_error = f"HTTP {status_code}"
                 except Exception as exc:
                     upstream_error = f"{type(exc).__name__}: {exc}"
 
@@ -711,6 +1070,60 @@ class VLLMLoopbackBridgeServer:
                         bridge.metrics.stream_requests_total += 1
 
                 try:
+                    if bridge._upstream_transport is not None:
+                        rpc_body = (
+                            strip_stream_for_rpc(fwd_body, content_type=content_type)
+                            if is_stream
+                            else fwd_body
+                        )
+                        if is_stream:
+                            with bridge._metrics_lock:
+                                bridge.metrics.active_streams += 1
+                        try:
+                            up = bridge._upstream_transport(
+                                method,
+                                self.path,
+                                fwd_headers,
+                                rpc_body,
+                                bridge.request_timeout_s,
+                            )
+                            if is_stream and up.status_code == 200:
+                                sse_chunks = chat_completion_json_to_sse_chunks(up.body)
+                                self.send_response(200)
+                                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                                self.send_header("Cache-Control", "no-cache")
+                                self.send_header("Connection", "close")
+                                self.end_headers()
+                                for ch in sse_chunks:
+                                    self.wfile.write(ch)
+                                    self.wfile.flush()
+                                return
+                            resp_body = up.body
+                            if (
+                                method == "GET"
+                                and self.path.split("?", 1)[0] == "/v1/models"
+                                and up.status_code == 200
+                            ):
+                                resp_body = inject_model_aliases_into_models_response(
+                                    resp_body, model_aliases=bridge.model_aliases
+                                )
+                            self.send_response(up.status_code)
+                            for hk, hv in up.headers.items():
+                                if hk.lower() not in HOP_BY_HOP_HEADERS:
+                                    self.send_header(hk, hv)
+                            self.send_header("Content-Length", str(len(resp_body)))
+                            self.send_header("Connection", "close")
+                            self.end_headers()
+                            if resp_body:
+                                self.wfile.write(resp_body)
+                                self.wfile.flush()
+                            return
+                        finally:
+                            if is_stream:
+                                with bridge._metrics_lock:
+                                    bridge.metrics.active_streams -= 1
+
+                    assert bridge._client is not None
                     if is_stream:
                         with bridge._metrics_lock:
                             bridge.metrics.active_streams += 1
@@ -823,7 +1236,10 @@ class VLLMLoopbackBridgeServer:
             server.server_close()
         if self._thread is not None and self._thread.is_alive():
             self._thread.join(timeout=3.0)
-        self._client.close()
+        if self._client is not None:
+            self._client.close()
+        if self._on_close is not None:
+            self._on_close()
 
     def __enter__(self) -> VLLMLoopbackBridgeServer:
         self.start()
@@ -846,6 +1262,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=str,
         default="",
         help="Existing Colab session name running vLLM (mutually exclusive with --upstream-url).",
+    )
+    parser.add_argument(
+        "--transport",
+        type=str,
+        choices=["colab_jupyter", "ssh"],
+        default="colab_jupyter",
+        help=(
+            "Colab transport when --session is set: `colab_jupyter` (authenticated Jupyter WSS "
+            "RPC; works even when /colab/ssh returns 403) or `ssh` (`colab ssh --proxy-mode`)."
+        ),
     )
     parser.add_argument(
         "--upstream-url",
@@ -956,6 +1382,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     model_aliases = parse_model_aliases(args.model_alias)
 
     tunnels: list[SupervisedProcess] = []
+    upstream_url: str | None = None
+    upstream_transport: UpstreamTransportFn | None = None
+    upstream_label: str | None = None
+    on_close: Callable[[], None] | None = None
+
     if args.session:
         ca_bundle = resolve_certifi_bundle(colab_bin=args.colab_bin)
         verify_colab_session_exists(
@@ -964,46 +1395,61 @@ def main(argv: Sequence[str] | None = None) -> int:
             colab_config=args.colab_config,
             ca_bundle=ca_bundle,
         )
-        pub_key, priv_key = validate_ssh_pubkey_path(args.identity)
-        tunnel_port = args.tunnel_port or find_free_loopback_port(DEFAULT_LISTEN_HOST)
-        colab_cmd = build_colab_tunnel_cmd(
-            session=args.session,
-            local_port=tunnel_port,
-            remote_port=args.remote_port,
-            local_host=DEFAULT_LISTEN_HOST,
-            colab_bin=args.colab_bin,
-            colab_config=args.colab_config,
-            ca_bundle=ca_bundle,
-            identity_pub=pub_key,
-            identity_priv=priv_key,
-        )
-        colab_tunnel = SupervisedProcess(
-            name=f"colab-{args.session}",
-            cmd=colab_cmd,
-            env=build_colab_tls_env(ca_bundle),
-            auto_reconnect=True,
-        )
-        proc = colab_tunnel.start()
-        tunnels.append(colab_tunnel)
-        if not wait_for_tcp_loopback(
-            DEFAULT_LISTEN_HOST, tunnel_port, timeout_s=args.startup_timeout_s, proc=proc
-        ):
-            colab_tunnel.stop()
-            raise RuntimeError(
-                f"Colab SSH tunnel to session {args.session!r} did not become ready on "
-                f"127.0.0.1:{tunnel_port} within {args.startup_timeout_s}s."
+        if args.transport == "colab_jupyter":
+            jupyter_transport = ColabJupyterTransport(
+                session=args.session,
+                remote_port=args.remote_port,
+                colab_bin=args.colab_bin,
+                colab_config=args.colab_config,
+                ca_bundle=ca_bundle,
             )
-        upstream_url = f"http://127.0.0.1:{tunnel_port}"
+            upstream_transport = jupyter_transport.request
+            upstream_label = f"colab-jupyter://{args.session}:127.0.0.1:{args.remote_port}"
+            on_close = jupyter_transport.close
+        else:
+            pub_key, priv_key = validate_ssh_pubkey_path(args.identity)
+            tunnel_port = args.tunnel_port or find_free_loopback_port(DEFAULT_LISTEN_HOST)
+            colab_cmd = build_colab_tunnel_cmd(
+                session=args.session,
+                local_port=tunnel_port,
+                remote_port=args.remote_port,
+                local_host=DEFAULT_LISTEN_HOST,
+                colab_bin=args.colab_bin,
+                colab_config=args.colab_config,
+                ca_bundle=ca_bundle,
+                identity_pub=pub_key,
+                identity_priv=priv_key,
+            )
+            colab_tunnel = SupervisedProcess(
+                name=f"colab-{args.session}",
+                cmd=colab_cmd,
+                env=build_colab_tls_env(ca_bundle),
+                auto_reconnect=True,
+            )
+            proc = colab_tunnel.start()
+            tunnels.append(colab_tunnel)
+            if not wait_for_tcp_loopback(
+                DEFAULT_LISTEN_HOST, tunnel_port, timeout_s=args.startup_timeout_s, proc=proc
+            ):
+                colab_tunnel.stop()
+                raise RuntimeError(
+                    f"Colab SSH tunnel to session {args.session!r} did not become ready on "
+                    f"127.0.0.1:{tunnel_port} within {args.startup_timeout_s}s."
+                )
+            upstream_url = f"http://127.0.0.1:{tunnel_port}"
     else:
         upstream_url = validate_loopback_url(args.upstream_url, label="--upstream-url")
 
     bridge = VLLMLoopbackBridgeServer(
         upstream_url=upstream_url,
+        upstream_transport=upstream_transport,
+        upstream_label=upstream_label,
         listen_host=listen_host,
         listen_port=args.listen_port,
         model_aliases=model_aliases,
         request_timeout_s=args.request_timeout_s,
         tunnels=tunnels,
+        on_close=on_close,
     )
 
     stop_event = threading.Event()
@@ -1038,7 +1484,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             "status": "listening",
             "openai_base_url": endpoint,
             "health_url": f"{bridge.base_url}/bridge/health",
-            "upstream_url": upstream_url,
+            "upstream_url": bridge.upstream_url,
+            "transport": args.transport if args.session else "http_proxy",
             "model_aliases": model_aliases,
             "hub_reverse_endpoint": (
                 f"http://127.0.0.1:{args.hub_port}/v1" if args.expose_to_hub else None

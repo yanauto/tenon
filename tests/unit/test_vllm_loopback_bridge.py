@@ -432,3 +432,126 @@ def test_real_pi_headless_streams_sse_and_lora_alias_through_bridge(tmp_path: Pa
             assert bridge.metrics.active_streams == 0
             assert bridge.metrics.errors_total == 0
             assert [r.get("model") for r in mock.recorded_requests] == ["q38_r3_knots_s080"]
+
+
+def test_colab_jupyter_rpc_transport_sse_synthesis_with_real_pi_tool_calls(
+    tmp_path: Path,
+) -> None:
+    import shutil
+
+    if shutil.which("pi") is None:
+        pytest.skip("pi CLI not installed")
+
+    from tenon.pi_bridge.runner import PiBridgeConfig, run_pi_headless
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "app.py").write_text("VALUE = 42\n", encoding="utf-8")
+
+    seen_rpc_requests: list[dict[str, Any]] = []
+    turn_counter = {"n": 0}
+
+    def fake_jupyter_rpc(
+        method: str,
+        path: str,
+        headers: dict[str, str],
+        body: bytes,
+        timeout_s: float,
+    ) -> Any:
+        if method == "GET" and path == "/v1/models":
+            return bridge_mod.UpstreamResponse(
+                status_code=200,
+                headers={"Content-Type": "application/json"},
+                body=json.dumps(
+                    {
+                        "object": "list",
+                        "data": [{"id": "Qwen/Qwen4-35B-A3B-FP8", "object": "model"}],
+                    }
+                ).encode("utf-8"),
+            )
+        req = json.loads(body.decode("utf-8"))
+        # RPC transport MUST have forced stream=False for uncorrupted JSON framing.
+        assert req.get("stream") is False
+        seen_rpc_requests.append(req)
+        turn = turn_counter["n"]
+        turn_counter["n"] += 1
+        if turn == 0:
+            payload = {
+                "id": "chatcmpl-rpc-1",
+                "created": 1700000000,
+                "model": req["model"],
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {
+                            "role": "assistant",
+                            "reasoning_content": "Read app.py first.",
+                            "content": "",
+                            "tool_calls": [
+                                {
+                                    "id": "call_read_1",
+                                    "type": "function",
+                                    "function": {
+                                        "name": "read",
+                                        "arguments": json.dumps({"path": "app.py"}),
+                                    },
+                                }
+                            ],
+                        },
+                        "finish_reason": "tool_calls",
+                    }
+                ],
+                "usage": {"prompt_tokens": 50, "completion_tokens": 20, "total_tokens": 70},
+            }
+        else:
+            payload = {
+                "id": "chatcmpl-rpc-2",
+                "created": 1700000001,
+                "model": req["model"],
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {
+                            "role": "assistant",
+                            "content": "Read VALUE=42 via Jupyter RPC bridge.",
+                        },
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {"prompt_tokens": 80, "completion_tokens": 12, "total_tokens": 92},
+            }
+        return bridge_mod.UpstreamResponse(
+            status_code=200,
+            headers={"Content-Type": "application/json"},
+            body=json.dumps(payload).encode("utf-8"),
+        )
+
+    with bridge_mod.VLLMLoopbackBridgeServer(
+        upstream_transport=fake_jupyter_rpc,
+        upstream_label="colab-jupyter://tenon-q4-bench:127.0.0.1:8000",
+        listen_host="127.0.0.1",
+        listen_port=0,
+        model_aliases={"tenon": "exp2c_knots_rft_tv_ps"},
+    ) as bridge:
+        with httpx.Client(trust_env=False, timeout=5.0) as client:
+            health = client.get(f"{bridge.base_url}/bridge/health")
+            assert health.status_code == 200
+            assert health.json()["upstream_healthy"] is True
+
+        cfg = PiBridgeConfig(
+            base_url=f"{bridge.base_url}/v1",
+            model_id="tenon",
+            timeout_s=30,
+        )
+        res = run_pi_headless(repo, "Read app.py and report VALUE.", cfg)
+        assert res.exit_code == 0
+        assert res.settled is True
+        assert len(res.tool_calls) == 1
+        assert res.tool_calls[0].tool_name == "read"
+        assert "VALUE=42" in res.final_assistant_text
+        assert [r["model"] for r in seen_rpc_requests] == [
+            "exp2c_knots_rft_tv_ps",
+            "exp2c_knots_rft_tv_ps",
+        ]
+        assert bridge.metrics.stream_requests_total == 2
+        assert bridge.metrics.active_streams == 0
