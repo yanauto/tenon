@@ -64,6 +64,7 @@ class PiBridgeConfig(BaseModel):
     provider_id: str = "tenon-openai"
     pi_bin: str | None = None
     package_dir: Path = Field(default_factory=default_pi_tenon_package_dir)
+    use_pi_tenon: bool = True
     extensions: tuple[str, ...] = DEFAULT_EXTENSIONS
     enable_skills: bool = True
     tools: tuple[str, ...] = ("read", "bash", "edit", "write")
@@ -220,25 +221,30 @@ def build_pi_command(
         cmd.append("--no-session")
 
     if config.tools:
-        # Include tenon_verify_patch when verification-gate is loaded alongside explicit tools.
+        # Include tenon_verify_patch only when pi-tenon's verification-gate extension is loaded.
         active_tools = list(config.tools)
-        if "verification-gate.ts" in config.extensions and "tenon_verify_patch" not in active_tools:
+        if (
+            config.use_pi_tenon
+            and "verification-gate.ts" in config.extensions
+            and "tenon_verify_patch" not in active_tools
+        ):
             active_tools.append("tenon_verify_patch")
         cmd.extend(["--tools", ",".join(active_tools)])
     else:
         cmd.append("--no-tools")
 
-    for ext_name in config.extensions:
-        ext_path = pkg_dir / "extensions" / ext_name
-        if not ext_path.is_file():
-            raise FileNotFoundError(f"Pi extension not found: {ext_path}")
-        cmd.extend(["-e", str(ext_path)])
+    if config.use_pi_tenon:
+        for ext_name in config.extensions:
+            ext_path = pkg_dir / "extensions" / ext_name
+            if not ext_path.is_file():
+                raise FileNotFoundError(f"Pi extension not found: {ext_path}")
+            cmd.extend(["-e", str(ext_path)])
 
-    if config.enable_skills:
-        skills_dir = pkg_dir / "skills"
-        if not skills_dir.is_dir():
-            raise FileNotFoundError(f"Pi skills directory not found: {skills_dir}")
-        cmd.extend(["--skill", str(skills_dir)])
+        if config.enable_skills:
+            skills_dir = pkg_dir / "skills"
+            if not skills_dir.is_dir():
+                raise FileNotFoundError(f"Pi skills directory not found: {skills_dir}")
+            cmd.extend(["--skill", str(skills_dir)])
 
     if config.append_system_prompt:
         cmd.extend(["--append-system-prompt", config.append_system_prompt])
@@ -510,6 +516,7 @@ def run_container_task(
     thinking_level: Literal["off", "minimal", "low", "medium", "high", "xhigh", "max"] = "off",
     reasoning: bool = False,
     run_local_tests: bool = False,
+    use_pi_tenon: bool = True,
     pi_bin: str | None = None,
 ) -> dict[str, Any]:
     """Run headless `pi-tenon` on a PatchEval container checkout and write `/workspace/fix.patch`.
@@ -556,17 +563,18 @@ def run_container_task(
 
         _safe_extract_tar_bytes(export_proc.stdout, local_repo)
 
-        env_overrides = {
-            "TENON_VERIFY_REQUIRE_PATCH": "1",
-            "TENON_VERIFY_MAX_RETRIES": "2",
-        }
-        if not run_local_tests:
-            env_overrides["TENON_SKIP_LOCAL_TESTS"] = "1"
+        env_overrides: dict[str, str] = {}
+        if use_pi_tenon:
+            env_overrides["TENON_VERIFY_REQUIRE_PATCH"] = "1"
+            env_overrides["TENON_VERIFY_MAX_RETRIES"] = "2"
+            if not run_local_tests:
+                env_overrides["TENON_SKIP_LOCAL_TESTS"] = "1"
 
         cfg = PiBridgeConfig(
             base_url=backend_url,
             model_id=model,
             pi_bin=pi_bin,
+            use_pi_tenon=use_pi_tenon,
             thinking_level=thinking_level,
             reasoning=reasoning,
             timeout_s=timeout_s,
@@ -607,6 +615,7 @@ def run_container_task(
 
     return {
         "cve_id": cve_id,
+        "use_pi_tenon": use_pi_tenon,
         "exit_code": result.exit_code,
         "timed_out": result.timed_out,
         "settled": result.settled,

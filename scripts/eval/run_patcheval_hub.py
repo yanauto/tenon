@@ -709,6 +709,7 @@ class RollingPodmanRunner:
         adapter_name: str | None = None,
         harness_mode: Literal["raw", "defensive"] = "defensive",
         pi_bridge_cmd: str | None = None,
+        use_pi_tenon: bool = True,
         backend_url: str | None = None,
         model_name: str | None = None,
     ) -> None:
@@ -726,6 +727,7 @@ class RollingPodmanRunner:
         self.adapter_name = adapter_name
         self.harness_mode = harness_mode
         self.pi_bridge_cmd = pi_bridge_cmd
+        self.use_pi_tenon = use_pi_tenon
         self.backend_url = backend_url
         self.model_name = model_name
         self._image_lock = threading.Lock()
@@ -968,7 +970,10 @@ class RollingPodmanRunner:
             prompt_file = task_log_dir / "pi_prompt.txt"
             atomic_write_text(prompt_file, prompt_text)
 
-            bridge_meta: dict[str, Any] = {"workdir": workdir}
+            bridge_meta: dict[str, Any] = {
+                "workdir": workdir,
+                "use_pi_tenon": self.use_pi_tenon,
+            }
             if self.pi_bridge_cmd:
                 formatted_cmd = self.pi_bridge_cmd.format(
                     container=shlex.quote(cid_gen),
@@ -978,6 +983,7 @@ class RollingPodmanRunner:
                     model=shlex.quote(self.model_name or ""),
                     cve_id=shlex.quote(sample.cve_id),
                     ssh_host=shlex.quote(self.executor.ssh_host or "local"),
+                    use_pi_tenon="1" if self.use_pi_tenon else "0",
                 )
                 proc = subprocess.run(
                     ["bash", "-lc", formatted_cmd],
@@ -1032,6 +1038,7 @@ class RollingPodmanRunner:
                     cve_id=sample.cve_id,
                     thinking_level=thinking_level,
                     reasoning=reasoning_flag,
+                    use_pi_tenon=self.use_pi_tenon,
                 )
 
             collect = self.executor.exec_container(
@@ -1387,6 +1394,7 @@ def run_patcheval_suite(
         "max_workers": runner.max_workers,
         "min_free_gib": runner.min_free_gib,
         "network_mode": runner.network,
+        "use_pi_tenon": runner.use_pi_tenon if mode == "pi_tenon" else None,
         "total_requested": len(samples),
         "completed_tasks": total_n,
         "passed_tasks": passed_n,
@@ -1595,7 +1603,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="",
         help=(
             "Optional command template for pi_tenon mode with {container},{workdir},"
-            "{prompt_file},{backend_url},{model},{cve_id},{ssh_host}."
+            "{prompt_file},{backend_url},{model},{cve_id},{ssh_host},{use_pi_tenon}."
+        ),
+    )
+    parser.add_argument(
+        "--vanilla-pi",
+        action="store_true",
+        help=(
+            "Ablation flag for pi_tenon mode: disable packages/pi-tenon extensions and skills "
+            "so vanilla 4-primitive pi (read,bash,edit,write) runs without Tenon guards."
         ),
     )
     return parser
@@ -1684,6 +1700,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         adapter_name=args.adapter_name,
         harness_mode=args.harness_mode,
         pi_bridge_cmd=args.pi_bridge_cmd or None,
+        use_pi_tenon=not args.vanilla_pi,
         backend_url=backend_url,
         model_name=args.model or None,
     )

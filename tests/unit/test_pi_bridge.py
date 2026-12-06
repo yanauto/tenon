@@ -609,7 +609,80 @@ def test_run_container_task_hook_enforces_loopback_and_streams_patch(
         )
 
     assert meta["cve_id"] == "CVE-2026-0001"
+    assert meta["use_pi_tenon"] is True
     assert meta["exit_code"] == 0
     assert meta["settled"] is True
     assert meta["patch_bytes"] > 0
     assert "SELECT name, role FROM users WHERE name = ?" in captured_patch["text"]
+
+
+@pytest.mark.skipif(not _has_real_pi(), reason="pi CLI not installed")
+def test_vanilla_pi_ablation_disables_tenon_extensions_and_skills_in_real_pi(
+    tmp_path: Path,
+) -> None:
+    repo_dir = tmp_path / "repo"
+    _create_vulnerable_git_repo(repo_dir)
+
+    cmd_cfg = PiBridgeConfig(
+        base_url="http://127.0.0.1:18080/v1",
+        model_id="mock-tenon-model",
+        pi_bin="/usr/bin/env",
+        use_pi_tenon=False,
+    )
+    cmd = build_pi_command(cmd_cfg, tmp_path / "agent", "Audit repository")
+    assert "--no-extensions" in cmd
+    assert "--no-skills" in cmd
+    assert "-e" not in cmd
+    assert "--skill" not in cmd
+    tools_arg = cmd[cmd.index("--tools") + 1]
+    assert tools_arg == "read,bash,edit,write"
+    assert "tenon_verify_patch" not in tools_arg
+
+    def handler(_req: dict[str, Any], turn: int) -> MockTurnResponse:
+        if turn == 0:
+            return MockTurnResponse(
+                tool_calls=(
+                    MockToolCall(
+                        id="call_vanilla_read",
+                        name="read",
+                        arguments={"path": "src/app.py"},
+                    ),
+                )
+            )
+        return MockTurnResponse(content="Vanilla pi 4-primitive inspection complete.")
+
+    with MockOpenAIServer(handler) as srv:
+        cfg = PiBridgeConfig(
+            base_url=srv.base_url,
+            model_id=srv.model_id,
+            use_pi_tenon=False,
+            timeout_s=60,
+        )
+        result = run_pi_headless(repo_dir, "Inspect src/app.py.", cfg)
+
+        assert result.exit_code == 0, f"vanilla pi failed: {result.stderr}"
+        assert result.settled is True
+        assert result.bash_guard_blocks == []
+        assert result.loop_breaker_events == []
+        assert result.verification_reports == []
+
+        first_req = srv.recorded_requests[0]
+        system_blob = "\n".join(
+            str(m.get("content", ""))
+            for m in first_req.get("messages", [])
+            if m.get("role") == "system"
+        )
+        for skill in (
+            "sast-triage",
+            "vex-reachability",
+            "minimal-sec-patch",
+            "semgrep-rule-author",
+        ):
+            assert skill not in system_blob, f"Skill {skill} leaked into vanilla pi ablation!"
+
+        tool_names = {
+            t["function"]["name"]
+            for t in first_req.get("tools", [])
+            if isinstance(t, dict) and isinstance(t.get("function"), dict)
+        }
+        assert tool_names == {"read", "bash", "edit", "write"}

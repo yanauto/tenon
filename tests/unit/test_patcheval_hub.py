@@ -638,4 +638,110 @@ def test_pi_tenon_mode_aligns_with_real_tenon_pi_bridge_signature(
     assert captured_kwargs["thinking_level"] == "medium"
     assert captured_kwargs["reasoning"] is True
     assert captured_kwargs["cve_id"] == "CVE-2024-42005"
+    assert captured_kwargs["use_pi_tenon"] is True
+
+
+def test_cli_vanilla_pi_flag_forwards_use_pi_tenon_false_and_records_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import inspect
+
+    import tenon.pi_bridge as pi_bridge_mod
+
+    dataset_path = tmp_path / "dataset.json"
+    dataset_path.write_text(
+        json.dumps(
+            [
+                {
+                    "cve_id": "CVE-2024-42005",
+                    "programming_language": "Python",
+                    "image_url": "ghcr.io/patcheval-cve/patcheval-cve:cve-2024-42005",
+                    "repo": "https://github.com/django/django",
+                    "cve_description": "SQL injection in QuerySet.values().",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    sig = inspect.signature(pi_bridge_mod.run_container_task)
+    seen_calls: list[dict[str, Any]] = []
+
+    def fake_run_container_task(**kwargs: Any) -> dict[str, Any]:
+        sig.bind(**kwargs)
+        seen_calls.append(dict(kwargs))
+        return {
+            "exit_code": 0,
+            "settled": True,
+            "use_pi_tenon": kwargs["use_pi_tenon"],
+            "patch_bytes": 42,
+        }
+
+    def fake_subprocess_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        if cmd[:2] == ["df", "-BG"]:
+            return _completed(0, _df_out(42))
+        if cmd[:2] == ["podman", "ps"] or cmd[:2] == ["podman", "images"]:
+            return _completed(0, "")
+        if cmd[:2] == ["podman", "exec"]:
+            script = cmd[-1]
+            if "git diff HEAD -U3" in script:
+                return _completed(0, "diff --git a/a.py b/a.py\n--- a/a.py\n+++ a/a.py\n")
+            if "fix-run.sh" in script:
+                return _completed(0, "PASS\n")
+        return _completed(0, "")
+
+    monkeypatch.setattr(pi_bridge_mod, "run_container_task", fake_run_container_task)
+    monkeypatch.setattr(pe_mod.subprocess, "run", fake_subprocess_run)
+
+    vanilla_out = tmp_path / "vanilla_out"
+    rc = pe_mod.main(
+        [
+            "--dataset",
+            str(dataset_path),
+            "--mode",
+            "pi_tenon",
+            "--vanilla-pi",
+            "--local",
+            "--output-dir",
+            str(vanilla_out),
+            "--backend-url",
+            "http://127.0.0.1:8019/v1",
+            "--model",
+            "Qwen/Qwen4-35B-A3B-FP8",
+            "--max-workers",
+            "1",
+            "--min-free-gib",
+            "15",
+        ]
+    )
+    assert rc == 0
+    assert seen_calls[-1]["use_pi_tenon"] is False
+    vanilla_summary = json.loads((vanilla_out / "summary.json").read_text(encoding="utf-8"))
+    assert vanilla_summary["use_pi_tenon"] is False
+    assert vanilla_summary["passed_tasks"] == 1
+
+    tenon_out = tmp_path / "tenon_out"
+    rc2 = pe_mod.main(
+        [
+            "--dataset",
+            str(dataset_path),
+            "--mode",
+            "pi_tenon",
+            "--local",
+            "--output-dir",
+            str(tenon_out),
+            "--backend-url",
+            "http://127.0.0.1:8019/v1",
+            "--model",
+            "Qwen/Qwen4-35B-A3B-FP8",
+            "--max-workers",
+            "1",
+            "--min-free-gib",
+            "15",
+        ]
+    )
+    assert rc2 == 0
+    assert seen_calls[-1]["use_pi_tenon"] is True
+    tenon_summary = json.loads((tenon_out / "summary.json").read_text(encoding="utf-8"))
+    assert tenon_summary["use_pi_tenon"] is True
 
