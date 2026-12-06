@@ -517,6 +517,7 @@ def run_container_task(
     reasoning: bool = False,
     run_local_tests: bool = False,
     use_pi_tenon: bool = True,
+    keep_host_safety_guard: bool = True,
     pi_bin: str | None = None,
 ) -> dict[str, Any]:
     """Run headless `pi-tenon` on a PatchEval container checkout and write `/workspace/fix.patch`.
@@ -564,22 +565,48 @@ def run_container_task(
         _safe_extract_tar_bytes(export_proc.stdout, local_repo)
 
         env_overrides: dict[str, str] = {}
+        host_safety_guard = use_pi_tenon or keep_host_safety_guard
         if use_pi_tenon:
             env_overrides["TENON_VERIFY_REQUIRE_PATCH"] = "1"
             env_overrides["TENON_VERIFY_MAX_RETRIES"] = "2"
             if not run_local_tests:
                 env_overrides["TENON_SKIP_LOCAL_TESTS"] = "1"
-
-        cfg = PiBridgeConfig(
-            base_url=backend_url,
-            model_id=model,
-            pi_bin=pi_bin,
-            use_pi_tenon=use_pi_tenon,
-            thinking_level=thinking_level,
-            reasoning=reasoning,
-            timeout_s=timeout_s,
-            env_overrides=env_overrides,
-        )
+            cfg = PiBridgeConfig(
+                base_url=backend_url,
+                model_id=model,
+                pi_bin=pi_bin,
+                use_pi_tenon=True,
+                thinking_level=thinking_level,
+                reasoning=reasoning,
+                timeout_s=timeout_s,
+                env_overrides=env_overrides,
+            )
+        elif keep_host_safety_guard:
+            # Ablate loop-breaker, verification-gate, and all skills while keeping
+            # defensive-bash-guard active so host Mac filesystem/network stay protected.
+            cfg = PiBridgeConfig(
+                base_url=backend_url,
+                model_id=model,
+                pi_bin=pi_bin,
+                use_pi_tenon=True,
+                extensions=("defensive-bash-guard.ts",),
+                enable_skills=False,
+                thinking_level=thinking_level,
+                reasoning=reasoning,
+                timeout_s=timeout_s,
+                env_overrides={},
+            )
+        else:
+            cfg = PiBridgeConfig(
+                base_url=backend_url,
+                model_id=model,
+                pi_bin=pi_bin,
+                use_pi_tenon=False,
+                thinking_level=thinking_level,
+                reasoning=reasoning,
+                timeout_s=timeout_s,
+                env_overrides={},
+            )
         result = run_pi_headless(local_repo, prompt, cfg)
 
         patch_text = result.git_diff
@@ -616,6 +643,7 @@ def run_container_task(
     return {
         "cve_id": cve_id,
         "use_pi_tenon": use_pi_tenon,
+        "host_safety_guard": host_safety_guard,
         "exit_code": result.exit_code,
         "timed_out": result.timed_out,
         "settled": result.settled,

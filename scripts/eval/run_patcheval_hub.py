@@ -973,6 +973,7 @@ class RollingPodmanRunner:
             bridge_meta: dict[str, Any] = {
                 "workdir": workdir,
                 "use_pi_tenon": self.use_pi_tenon,
+                "host_safety_guard": True,
             }
             if self.pi_bridge_cmd:
                 formatted_cmd = self.pi_bridge_cmd.format(
@@ -1039,6 +1040,7 @@ class RollingPodmanRunner:
                     thinking_level=thinking_level,
                     reasoning=reasoning_flag,
                     use_pi_tenon=self.use_pi_tenon,
+                    keep_host_safety_guard=True,
                 )
 
             collect = self.executor.exec_container(
@@ -1395,6 +1397,7 @@ def run_patcheval_suite(
         "min_free_gib": runner.min_free_gib,
         "network_mode": runner.network,
         "use_pi_tenon": runner.use_pi_tenon if mode == "pi_tenon" else None,
+        "host_safety_guard": True if mode == "pi_tenon" else None,
         "total_requested": len(samples),
         "completed_tasks": total_n,
         "passed_tasks": passed_n,

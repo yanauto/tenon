@@ -639,6 +639,7 @@ def test_pi_tenon_mode_aligns_with_real_tenon_pi_bridge_signature(
     assert captured_kwargs["reasoning"] is True
     assert captured_kwargs["cve_id"] == "CVE-2024-42005"
     assert captured_kwargs["use_pi_tenon"] is True
+    assert captured_kwargs["keep_host_safety_guard"] is True
 
 
 def test_cli_vanilla_pi_flag_forwards_use_pi_tenon_false_and_records_summary(
@@ -716,8 +717,10 @@ def test_cli_vanilla_pi_flag_forwards_use_pi_tenon_false_and_records_summary(
     )
     assert rc == 0
     assert seen_calls[-1]["use_pi_tenon"] is False
+    assert seen_calls[-1]["keep_host_safety_guard"] is True
     vanilla_summary = json.loads((vanilla_out / "summary.json").read_text(encoding="utf-8"))
     assert vanilla_summary["use_pi_tenon"] is False
+    assert vanilla_summary["host_safety_guard"] is True
     assert vanilla_summary["passed_tasks"] == 1
 
     tenon_out = tmp_path / "tenon_out"
