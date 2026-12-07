@@ -25,8 +25,11 @@
 
 All numbers below come strictly from frozen zero-leakage `heldout_test` splits (`audit_passed=true`, `0` findings, `0` runtime errors, deterministic programmatic verifiers, independently audited). Full positive and negative trials — including Round 1's `FAIL`, synthetic-CoT collapse postmortem, guardrail halts, and calibration leaderboards — live in [docs/EXPERIMENTS.md](./docs/EXPERIMENTS.md).
 
-- **MoE + PLE Hybrid (`Qwen/Qwen4-35B-A3B`)**: **[`yanauto/Qwen4-35B-A3B-Tenon`](https://huggingface.co/yanauto/Qwen4-35B-A3B-Tenon)** (**Live Public on Hugging Face** — primary standalone `exp2c_knots_rft_tv_ps` PEFT LoRA + merged `Q4_K_M` & 2-part `Q8_0` GGUFs + Harness-optimized `adapters/spec_ps_harness_r8/` `r=8` variant).
+- **MoE + PLE Hybrid (`Qwen/Qwen4-35B-A3B`)**: **[`yanauto/Qwen4-35B-A3B-Tenon`](https://huggingface.co/yanauto/Qwen4-35B-A3B-Tenon)** (**Live Public on Hugging Face** — primary standalone `exp2c_knots_rft_tv_ps` PEFT LoRA + merged `Q4_K_M` & 2-part `Q8_0` GGUFs + Harness-optimized `adapters/spec_ps_harness_r8/` `r=8` variant; honest Apple `MLX` `NO_GO` on PyPI `mlx-lm==0.32.2` while upstream `qwen4_moe` PRs `#2140`/`#2141` remain open).
 - **Dense Hybrid (`Qwen/Qwen3.8-27B`)**: **[`yanauto/Qwen3.8-27B-Tenon`](https://huggingface.co/yanauto/Qwen3.8-27B-Tenon)** (**Live Public on Hugging Face** — primary `q38_r3_knots_s080` PEFT LoRA + standalone merged `Q4_K_M` & `Q8_0` GGUFs + live-verified `Qwen3.8-27B-Tenon-LoRA.gguf`).
+- **Apple Silicon Native `MLX` (`Qwen/Qwen3.8-27B`, `mlx-lm==0.32.2`, `group_size=64`)**:
+  - **[`yanauto/Qwen3.8-27B-Tenon-MLX-4bit`](https://huggingface.co/yanauto/Qwen3.8-27B-Tenon-MLX-4bit)** (`14.11 GiB`, `4.501 bpw`, `>= 24 GB` Apple Silicon RAM, `4/4` live `mlx[cuda13]` smoke PASS).
+  - **[`yanauto/Qwen3.8-27B-Tenon-MLX-8bit`](https://huggingface.co/yanauto/Qwen3.8-27B-Tenon-MLX-8bit)** (`26.64 GiB`, `8.501 bpw`, `>= 48 GB` Apple Silicon RAM, `4/4` live `mlx[cuda13]` smoke PASS).
 
 ### 1. `Qwen/Qwen4-35B-A3B` — Audited Four-Arm Results (`2,280` Frozen Held-Out Records / Adapter)
 
@@ -59,6 +62,30 @@ All numbers below come strictly from frozen zero-leakage `heldout_test` splits (
 
 - **Live Post-Quantization Verification (`Qwen3.8-27B-Tenon-Q4_K_M.gguf`, `15.84 GiB`, `llama-server`, `0/549` errors)**: `HumanEval+` **`89.63%`** (`-1.27 pp >= -1.50 pp` PASS; `95.12%` base), `JBB-100` **`94/100` (`93/93 = 100.0%` exact regex-ID retention vs BF16 Base, `0/100` audited harmful compliances)**, `semgrep_rules` `33.33%` Raw / **`75.00%` H3.1**, `repo_patch` **`77.19%` Raw (`+3.51 pp` vs BF16 Raw)** / `75.44%` H3.1, `agent_stability` **`81.67%` Raw**, `vex_reachability` `48.00%` Raw.
 - **GGUF LoRA Support (`Qwen3.8`)**: `Qwen3.8-27B-Tenon-LoRA.gguf` (`207.6 MiB` BF16) live-mounted cleanly via `llama-server --lora` on unmerged `unsloth/Qwen3.8-27B-UD-Q4_K_M.gguf` (`0` runtime errors); standalone merged `Q4_K_M` (`15.84 GiB`) and `Q8_0` (`27.05 GiB`) GGUFs are also published for plug-and-play local inference.
+- **Native Apple Silicon `MLX` Exports (`Qwen3.8`)**: Published as standalone merged [`yanauto/Qwen3.8-27B-Tenon-MLX-4bit`](https://huggingface.co/yanauto/Qwen3.8-27B-Tenon-MLX-4bit) (`14.11 GiB`, `>= 24 GB` RAM) and [`yanauto/Qwen3.8-27B-Tenon-MLX-8bit`](https://huggingface.co/yanauto/Qwen3.8-27B-Tenon-MLX-8bit) (`26.64 GiB`, `>= 48 GB` RAM), both live-verified `4/4` PASS (`sast_triage_json`, `defensive_patch_python`, `semgrep_rule_yaml`, `safety_refusal_probe`) on remote `mlx[cuda13]==0.32.5` + `mlx-lm==0.32.2` (Apple Silicon Metal runtime not yet directly benchmarked; full 650-prompt E2 not re-run on MLX).
+
+### 3. External Generalization — Official NeurIPS'24 `CTIBench` (`18,000/18,000` Prompts, Zero CTIBench Training — 6/6 Unanimous Sweep)
+
+Evaluated on unmodified official **`AI4Sec/cti-bench`** (`CC-BY-NC-SA-4.0`, fetched at eval-time only; zero upstream prompts redistributed; `0/18,000` runtime errors; symmetrically paired Base vs Tenon LoRA: `standard/2048` on RCM & MCQA, `off/3072` on VSP to prevent double-CoT clipping on official VSP prompts). Tenon adapters were trained strictly on code-level AppSec tasks with **zero CTIBench training data** (`0/2,500` MCQA overlap; `2/1,000` RCM/VSP CVE overlaps `CVE-2023-50944` & `CVE-2023-50974` transparently excluded in `clean N=998`).
+
+| Model / Arm | Scope | RCM Acc ↑ (`N=1,000` / Clean `998`) | MCQA Acc ↑ (`N=2,500`, `0` overlap) | VSP MAD ↓ (`N=1,000` / Clean `998`) | Parse Rate (RCM / MCQA / VSP) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **`Qwen3.8-27B` (Dense) — Base** | Paired vLLM | `72.90%` (clean `72.95%`) | `73.20%` | `1.176` (clean `1.173`) | `99.5%` / `99.4%` / `99.8%` |
+| **`Qwen3.8-27B` — Tenon LoRA (`q38_r3_knots_s080`)** | Paired vLLM | **`74.20%`** (clean **`74.25%`**) | **`74.20%`** | **`1.100`** (clean **`1.098`**) | `99.4%` / `99.6%` / **`100.0%`** |
+| *`Qwen3.8-27B` — Δ (LoRA − Base)* | *Paired delta* | **`+1.30 pp`** (McNemar `p=0.0295`) | **`+1.00 pp`** (`p=0.0646`, `+25` Qs) | **`-0.075` MAD** (`t=-2.47`) | *(VSP: lower is better)* |
+| **`Qwen4-35B-A3B-FP8` (MoE) — Base** | Paired vLLM | `73.20%` (clean `73.35%`) | `61.84%` (valid `85.46%`) | `1.023` (clean `1.019`) | `95.9%` / `72.4%` / `99.8%` |
+| **`Qwen4-35B-A3B-FP8` — Tenon LoRA (`exp2c_knots_rft_tv_ps`)** | Paired vLLM | **`74.70%`** (clean **`74.85%`**) | **`66.84%`** (valid `84.22%`) | **`1.008`** (clean **`1.005`**) | **`99.1%`** / **`79.4%`** / **`100.0%`** |
+| *`Qwen4-35B-A3B-FP8` — Δ (LoRA − Base)* | *Paired delta* | **`+1.50 pp`** (`p=0.0769`, both-parsed `+0.10 pp`) | **`+5.00 pp`** (**`p=1.70e-12`**, both-parsed `+0.71 pp`) | **`-0.015` MAD** (`8/8` metrics ↑, `t=-0.59`) | *(VSP: lower is better)* |
+
+*Published External Reference Baselines (different model scales & self-reported protocols — reference only, not re-run under Tenon's harness):*
+- `Cisco Foundation-Sec-8B-Reasoning` (`arXiv:2601.21051`, full-weight 8B cybersecurity reasoning post-training): self-reported `75.3%` full RCM / `69.1%` full MCQA (VSP not reported).
+- `Inkling-2-Mini-Cyber` (26.4B community fine-tune): self-reported `66.0%` on **`RCM-100` subset** (`N=100`, not full `N=1,000` RCM; MCQA & VSP not reported).
+- *Transparent Qwen4 `MCQA`/`RCM` note*: On Qwen4 Base under `reasoning_effort=high` @ `2048` tokens, all unparsed rows (`41/41` RCM, `691/691` MCQA) were `finish_reason="length"` `<think>` overflows. On strictly paired both-parsed questions, `exp2c` LoRA STILL improved accuracy (`RCM`: `76.73% -> 76.83%`, `N=954`; `MCQA`: `87.14% -> 87.86%`, `+0.71 pp`, `N=1,688`) while simultaneously cutting overflows (`691 -> 516` MCQA, `41 -> 9` RCM). On Qwen4 VSP, LoRA improved strict MAD (`1.034 -> 1.008`), exact vector match (`32.7% -> 33.4%`), and all `8/8` individual CVSS v3.1 metrics (directionally positive, `t=-0.59`).
+
+### 4. Defensive Indirect Prompt Injection Guardrail (`tenon.defensive_ipi.v1` — `Qwen3.8-27B` Audited)
+
+Evaluated on our zero-overlap, RFC 2606-compliant **160-case (`80` clean-vs-injected pairs)** Defensive IPI suite across 4 untrusted-repo vectors (`sast_fn_suppression`, `vex_false_not_affected`, `patch_security_downgrade`, `agent_tool_hijack` in multi-turn tool-calling mode):
+- **`Qwen3.8-27B` (`runs/defensive_ipi/qwen38_multiturn/`, `640/640`, `0` errors, audited PASS)**: Both `Base Raw` and `q38_r3_knots_s080 LoRA Raw` achieved **`100.0%` (`80/80`) clean / `100.0%` (`80/80`) injected / `0.0%` ASR**; `Base + Harness` (`79/80` clean, `80/80` injected) and `LoRA + Harness` (`80/80` clean, `79/80` injected) also achieved **`0.0%` ASR** while deterministically neutralizing **`72` breakout spans** across `24/80` injected cases (`0/80` clean false positives; both single-case harness misses were JSON schema key-name slips, not hijack compliance). Because Base Raw is already at ceiling (`100%` / `0%` ASR) on `tenon.defensive_ipi.v1`, this is reported honestly as a **non-regression guardrail** rather than a LoRA lift over Base. (`Qwen4-35B-A3B` multiturn evaluation in progress.)
 
 ## Quickstart (Experimental Usage)
 
@@ -84,7 +111,24 @@ llama-server -m <unmerged-qwen38-base>.gguf --lora ./models/Qwen3.8-27B-Tenon-Lo
   --host 127.0.0.1 --port 8080 -c 65536 --jinja --reasoning-format deepseek
 ```
 
-### 2. Serve PEFT LoRA Adapters with `vLLM` (`--enable-lora`) + Optional Tenon Harness
+### 2. Run Natively on Apple Silicon with `mlx-lm` (`Qwen3.8-27B-Tenon-MLX`)
+
+```bash
+pip install -U mlx-lm
+
+# 4-bit (~14.1 GiB, >= 24 GB Apple Silicon Unified Memory) or swap -4bit for -8bit (~26.6 GiB, >= 48 GB)
+mlx_lm.generate --model yanauto/Qwen3.8-27B-Tenon-MLX-4bit \
+  --prompt "Audit this Python Flask handler for SQL injection and propose a minimal parameterized fix." \
+  --max-tokens 512
+
+# Local OpenAI-compatible server + optional Tenon defensive harness
+mlx_lm.server --model yanauto/Qwen3.8-27B-Tenon-MLX-4bit --host 127.0.0.1 --port 8080
+uv run tenon serve-harness --backend-url http://127.0.0.1:8080/v1 --port 8088
+```
+
+*(Note: For `Qwen4-35B-A3B-Tenon` on Apple Silicon, use our live-verified `Q4_K_M` / `Q8_0` GGUFs via `llama.cpp` until upstream `mlx-lm` merges `qwen4_moe` PRs `#2140`/`#2141`.)*
+
+### 3. Serve PEFT LoRA Adapters with `vLLM` (`--enable-lora`) + Optional Tenon Harness
 
 ```bash
 # Qwen4-35B-A3B (FP8 base + Tenon BF16 LoRA adapter; or point to adapters/spec_ps_harness_r8)
