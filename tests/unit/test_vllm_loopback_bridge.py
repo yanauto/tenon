@@ -574,3 +574,191 @@ def test_colab_jupyter_rpc_transport_sse_synthesis_with_real_pi_tool_calls(
         ]
         assert bridge.metrics.stream_requests_total == 2
         assert bridge.metrics.active_streams == 0
+
+
+def test_rewrite_payload_symmetric_reasoning_effort_and_max_tokens_cap() -> None:
+    base_body = json.dumps(
+        {
+            "model": "Qwen/Qwen3.8-27B",
+            "messages": [{"role": "user", "content": "hi"}],
+            "max_tokens": 4096,
+        }
+    ).encode("utf-8")
+    lora_body = json.dumps(
+        {
+            "model": "q38_r3_knots_s080",
+            "messages": [{"role": "user", "content": "hi"}],
+            "max_completion_tokens": 8192,
+        }
+    ).encode("utf-8")
+
+    # 1. Qwen3.8 `off` translates to chat_template_kwargs.enable_thinking=False symmetrically.
+    out_b, _, _ = bridge_mod.rewrite_request_model_payload(
+        base_body,
+        content_type="application/json",
+        model_aliases={},
+        default_reasoning_effort="off",
+        default_max_tokens=2048,
+        model_family="qwen38",
+    )
+    out_l, _, _ = bridge_mod.rewrite_request_model_payload(
+        lora_body,
+        content_type="application/json",
+        model_aliases={},
+        default_reasoning_effort="off",
+        default_max_tokens=2048,
+        model_family="qwen38",
+    )
+    pb, pl = json.loads(out_b), json.loads(out_l)
+    assert pb["max_tokens"] == 2048
+    assert pl["max_completion_tokens"] == 2048
+    assert "reasoning_effort" not in pb and "reasoning_effort" not in pl
+    assert pb["chat_template_kwargs"] == {"enable_thinking": False}
+    assert pl["chat_template_kwargs"] == {"enable_thinking": False}
+
+    # 2. Qwen3.8 `low` sets bounded reasoning_effort + enable_thinking=True.
+    out_low, _, _ = bridge_mod.rewrite_request_model_payload(
+        base_body,
+        content_type="application/json",
+        model_aliases={},
+        default_reasoning_effort="low",
+        default_max_tokens=1536,
+        model_family="qwen38",
+    )
+    p_low = json.loads(out_low)
+    assert p_low["max_tokens"] == 1536
+    assert p_low["reasoning_effort"] == "low"
+    assert p_low["chat_template_kwargs"] == {
+        "enable_thinking": True,
+        "reasoning_effort": "low",
+        "preserve_thinking": True,
+    }
+
+    # 3. Qwen4 `off` uses top-level reasoning_effort='none' without conflicting enable_thinking.
+    q4_body = json.dumps(
+        {
+            "model": "Qwen/Qwen4-35B-A3B-FP8",
+            "messages": [{"role": "user", "content": "hi"}],
+            "chat_template_kwargs": {"enable_thinking": True},
+        }
+    ).encode("utf-8")
+    out_q4_off, _, _ = bridge_mod.rewrite_request_model_payload(
+        q4_body,
+        content_type="application/json",
+        model_aliases={},
+        default_reasoning_effort="off",
+        default_max_tokens=2048,
+        model_family="auto",
+    )
+    pq4 = json.loads(out_q4_off)
+    assert pq4["max_tokens"] == 2048
+    assert pq4["reasoning_effort"] == "none"
+    assert "chat_template_kwargs" not in pq4
+
+    # 4. Qwen4 normalizes `medium` -> `high` (never sending unsupported 'medium' to Qwen4).
+    q4_med = json.dumps(
+        {
+            "model": "exp2c_knots_rft_tv_ps",
+            "messages": [{"role": "user", "content": "hi"}],
+            "reasoning_effort": "medium",
+        }
+    ).encode("utf-8")
+    out_q4_med, _, _ = bridge_mod.rewrite_request_model_payload(
+        q4_med,
+        content_type="application/json",
+        model_aliases={},
+        model_family="auto",
+    )
+    pq4m = json.loads(out_q4_med)
+    assert pq4m["reasoning_effort"] == "high"
+    assert pq4m["chat_template_kwargs"]["reasoning_effort"] == "high"
+    assert "enable_thinking" not in pq4m["chat_template_kwargs"]
+
+
+def test_colab_jupyter_transport_cancels_on_client_disconnect_and_unblocks_next_request(
+    tmp_path: Path,
+) -> None:
+    # Real subprocess worker that stalls on /v1/stall and replies immediately on /v1/fast.
+    worker_script = tmp_path / "fake_worker.py"
+    worker_script.write_text(
+        "import base64, json, sys, time\n"
+        "while True:\n"
+        "    line = sys.stdin.readline()\n"
+        "    if not line: break\n"
+        "    req = json.loads(line)\n"
+        "    if req['path'] == '/v1/stall':\n"
+        "        time.sleep(30)\n"
+        "    b64 = base64.b64encode(b'{\"ok\": true}').decode('ascii')\n"
+        "    out = {'ok': True, 'status': 200, 'headers': {}, 'body_b64': b64}\n"
+        "    sys.stdout.write(json.dumps(out) + '\\n')\n"
+        "    sys.stdout.flush()\n",
+        encoding="utf-8",
+    )
+
+    def spawn_fake(cmd: list[str], **kwargs: Any) -> subprocess.Popen[str]:
+        return subprocess.Popen([sys.executable, "-u", str(worker_script)], **kwargs)
+
+    transport = bridge_mod.ColabJupyterTransport(
+        session="tenon-q4-bench",
+        remote_port=8000,
+        colab_python=Path(sys.executable),
+        max_rpc_timeout_s=30.0,
+        popen_fn=spawn_fake,
+    )
+    reset_calls = {"n": 0}
+
+    def on_reset() -> None:
+        reset_calls["n"] += 1
+        transport.reset()
+
+    with bridge_mod.VLLMLoopbackBridgeServer(
+        upstream_transport=transport.request,
+        listen_host="127.0.0.1",
+        listen_port=0,
+        request_timeout_s=30.0,
+        on_close=transport.close,
+        on_reset=on_reset,
+    ) as bridge:
+        # 1. Start a stalling request and disconnect the client after 0.15s.
+        sock = socket.create_connection(("127.0.0.1", bridge.bound_port), timeout=5.0)
+        sock.sendall(b"GET /v1/stall HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+        time.sleep(0.15)
+        sock.close()
+
+        # 2. Next request MUST complete rapidly (<3s), proving lock did NOT stall for 30s!
+        t0 = time.monotonic()
+        with httpx.Client(trust_env=False, timeout=5.0) as client:
+            fast = client.get(f"{bridge.base_url}/v1/fast")
+            assert fast.status_code == 200
+            assert fast.json() == {"ok": True}
+            elapsed = time.monotonic() - t0
+            assert elapsed < 3.0
+            assert transport.cancelled_requests >= 1
+
+            # 3. POST /bridge/reset interrupts an active stalled RPC in <3s without deadlocking.
+            stalled_result: dict[str, Any] = {}
+
+            def run_stalled() -> None:
+                with httpx.Client(trust_env=False, timeout=15.0) as stall_client:
+                    r = stall_client.get(f"{bridge.base_url}/v1/stall")
+                    stalled_result["status"] = r.status_code
+
+            t = threading.Thread(target=run_stalled, daemon=True)
+            t.start()
+            time.sleep(0.2)
+
+            t_rst = time.monotonic()
+            rst = client.post(f"{bridge.base_url}/bridge/reset")
+            rst_elapsed = time.monotonic() - t_rst
+            assert rst.status_code == 200
+            assert rst_elapsed < 3.0
+            assert reset_calls["n"] == 1
+
+            t.join(timeout=3.0)
+            assert not t.is_alive()
+            assert stalled_result.get("status") == 504
+
+            # 4. Subsequent request succeeds cleanly after active-RPC reset.
+            fast2 = client.get(f"{bridge.base_url}/v1/fast")
+            assert fast2.status_code == 200
+            assert fast2.json() == {"ok": True}

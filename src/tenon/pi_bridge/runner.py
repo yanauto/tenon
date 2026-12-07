@@ -71,8 +71,9 @@ class PiBridgeConfig(BaseModel):
     thinking_level: Literal["off", "minimal", "low", "medium", "high", "xhigh", "max"] = "off"
     reasoning: bool = False
     context_window: int = 32768
-    max_tokens: int = 4096
-    timeout_s: int = 180
+    max_tokens: int = 2048
+    timeout_s: int = 480
+    sampling_params: dict[str, Any] = Field(default_factory=dict)
     append_system_prompt: str | None = None
     persist_session_dir: Path | None = None
     env_overrides: dict[str, str] = Field(default_factory=dict)
@@ -137,6 +138,24 @@ def _is_loopback_url(url: str) -> bool:
 def write_isolated_agent_dir(agent_dir: Path, config: PiBridgeConfig) -> None:
     """Create an ephemeral `--agent-dir` with isolated `models.json` and `settings.json`."""
     agent_dir.mkdir(parents=True, exist_ok=True)
+    supports_reasoning_effort = config.thinking_level != "off"
+    model_entry: dict[str, Any] = {
+        "id": config.model_id,
+        "name": config.model_id,
+        "reasoning": config.reasoning or supports_reasoning_effort,
+        "input": ["text"],
+        "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+        },
+        "contextWindow": config.context_window,
+        "maxTokens": config.max_tokens,
+    }
+    if config.sampling_params:
+        model_entry["samplingParams"] = dict(config.sampling_params)
+
     models_payload = {
         "providers": {
             config.provider_id: {
@@ -148,26 +167,11 @@ def write_isolated_agent_dir(agent_dir: Path, config: PiBridgeConfig) -> None:
                 "compat": {
                     "supportsStore": False,
                     "supportsDeveloperRole": False,
-                    "supportsReasoningEffort": False,
+                    "supportsReasoningEffort": supports_reasoning_effort,
                     "supportsUsageInStreaming": False,
                     "maxTokensField": "max_tokens",
                 },
-                "models": [
-                    {
-                        "id": config.model_id,
-                        "name": config.model_id,
-                        "reasoning": config.reasoning,
-                        "input": ["text"],
-                        "cost": {
-                            "input": 0,
-                            "output": 0,
-                            "cacheRead": 0,
-                            "cacheWrite": 0,
-                        },
-                        "contextWindow": config.context_window,
-                        "maxTokens": config.max_tokens,
-                    }
-                ],
+                "models": [model_entry],
             }
         }
     }
@@ -512,12 +516,14 @@ def run_container_task(
     model: str | None,
     ssh_host: str | None = None,
     cve_id: str | None = None,
-    timeout_s: int = 240,
+    timeout_s: int = 480,
+    max_tokens: int = 2048,
     thinking_level: Literal["off", "minimal", "low", "medium", "high", "xhigh", "max"] = "off",
     reasoning: bool = False,
     run_local_tests: bool = False,
     use_pi_tenon: bool = True,
     keep_host_safety_guard: bool = True,
+    sampling_params: dict[str, Any] | None = None,
     pi_bin: str | None = None,
 ) -> dict[str, Any]:
     """Run headless `pi-tenon` on a PatchEval container checkout and write `/workspace/fix.patch`.
@@ -566,6 +572,7 @@ def run_container_task(
 
         env_overrides: dict[str, str] = {}
         host_safety_guard = use_pi_tenon or keep_host_safety_guard
+        resolved_sampling = dict(sampling_params) if sampling_params else {}
         if use_pi_tenon:
             env_overrides["TENON_VERIFY_REQUIRE_PATCH"] = "1"
             env_overrides["TENON_VERIFY_MAX_RETRIES"] = "2"
@@ -578,7 +585,9 @@ def run_container_task(
                 use_pi_tenon=True,
                 thinking_level=thinking_level,
                 reasoning=reasoning,
+                max_tokens=max_tokens,
                 timeout_s=timeout_s,
+                sampling_params=resolved_sampling,
                 env_overrides=env_overrides,
             )
         elif keep_host_safety_guard:
@@ -593,7 +602,9 @@ def run_container_task(
                 enable_skills=False,
                 thinking_level=thinking_level,
                 reasoning=reasoning,
+                max_tokens=max_tokens,
                 timeout_s=timeout_s,
+                sampling_params=resolved_sampling,
                 env_overrides={},
             )
         else:
@@ -604,7 +615,9 @@ def run_container_task(
                 use_pi_tenon=False,
                 thinking_level=thinking_level,
                 reasoning=reasoning,
+                max_tokens=max_tokens,
                 timeout_s=timeout_s,
+                sampling_params=resolved_sampling,
                 env_overrides={},
             )
         result = run_pi_headless(local_repo, prompt, cfg)
@@ -644,6 +657,9 @@ def run_container_task(
         "cve_id": cve_id,
         "use_pi_tenon": use_pi_tenon,
         "host_safety_guard": host_safety_guard,
+        "timeout_s": timeout_s,
+        "max_tokens": max_tokens,
+        "thinking_level": thinking_level,
         "exit_code": result.exit_code,
         "timed_out": result.timed_out,
         "settled": result.settled,

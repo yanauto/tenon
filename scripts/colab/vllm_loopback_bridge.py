@@ -28,6 +28,7 @@ import base64
 import json
 import os
 import re
+import select
 import shlex
 import shutil
 import signal
@@ -39,7 +40,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlparse
 
 import httpx
@@ -71,7 +72,11 @@ DEFAULT_LISTEN_HOST = "127.0.0.1"
 DEFAULT_LISTEN_PORT = 8019
 DEFAULT_REMOTE_VLLM_PORT = 8000
 DEFAULT_REQUEST_TIMEOUT_S = 300.0
+DEFAULT_RPC_TIMEOUT_S = 120.0
 DEFAULT_CONNECT_TIMEOUT_S = 10.0
+
+ReasoningEffortOption = Literal["off", "low", "medium", "high"]
+ModelFamilyOption = Literal["auto", "qwen38", "qwen4"]
 
 
 class BridgeConfigError(ValueError):
@@ -520,7 +525,7 @@ class UpstreamResponse:
 
 
 UpstreamTransportFn = Callable[
-    [str, str, dict[str, str], bytes, float],
+    ...,
     UpstreamResponse,
 ]
 
@@ -623,6 +628,7 @@ def chat_completion_json_to_sse_chunks(body: bytes) -> list[bytes]:
 # stays persistent over one authenticated WSS session without uploading any SSH keys.
 _COLAB_JUPYTER_WORKER_SCRIPT = r"""
 import base64, json, os, signal, sys, urllib.error, urllib.request
+import requests
 
 from colab_cli.common import State
 from colab_cli.runtime import ColabRuntime
@@ -634,18 +640,46 @@ session_name = sys.argv[1]
 remote_port = int(sys.argv[2])
 config_path = sys.argv[3] or None
 
-signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
-signal.signal(signal.SIGINT, lambda *_: os._exit(0))
-
 st = State()
 if config_path:
     st.config_path = config_path
 
+_cur_session = None
+rt = None
+
+
+def _interrupt_kernel():
+    try:
+        s = _cur_session or st.get_session(session_name, ignore_missing_session=True)
+        kid = getattr(rt, "kernel_id", None) or (s.kernel_id if s else None)
+        if s and kid:
+            requests.post(
+                f"{s.url.rstrip('/')}/api/kernels/{kid}/interrupt",
+                headers={
+                    "X-Colab-Runtime-Proxy-Token": s.token,
+                    "X-Colab-Client-Agent": "colab-cli",
+                },
+                timeout=3,
+            )
+    except Exception:
+        pass
+
+
+def _on_term(*_):
+    _interrupt_kernel()
+    os._exit(0)
+
+
+signal.signal(signal.SIGTERM, _on_term)
+signal.signal(signal.SIGINT, _on_term)
+
 
 def _connect():
+    global _cur_session
     s = st.get_session(session_name, ignore_missing_session=True)
     if s is None:
         raise RuntimeError(f"Colab session {session_name!r} not found")
+    _cur_session = s
     return ColabRuntime(url=s.url, token=s.token, session_name=session_name, kernel_id=s.kernel_id)
 
 
@@ -660,7 +694,7 @@ def _exec_rpc(req):
     method = str(req.get("method") or "GET").upper()
     headers = req.get("headers") or {}
     body_b64 = str(req.get("body_b64") or "")
-    timeout_s = float(req.get("timeout_s") or 300.0)
+    timeout_s = float(req.get("timeout_s") or 120.0)
     payload_json = json.dumps(
         {
             "method": method,
@@ -697,12 +731,15 @@ def _exec_rpc(req):
     )
     for attempt in range(2):
         try:
-            outs = rt.execute_code(remote_code, timeout=timeout_s + 20.0)
+            outs = rt.execute_code(remote_code, timeout=timeout_s + 10.0)
             txt = "".join(o.get("text", "") for o in outs if o.get("output_type") == "stream")
             if SENTINEL_START in txt and SENTINEL_END in txt:
                 chunk = txt.split(SENTINEL_START, 1)[1].split(SENTINEL_END, 1)[0]
                 return json.loads(chunk)
             raise RuntimeError(f"Missing RPC sentinel in kernel output: {txt[:300]}")
+        except TimeoutError as exc:
+            _interrupt_kernel()
+            return {"ok": False, "error_type": "timeout", "message": str(exc)}
         except Exception as exc:
             if attempt == 0:
                 rt = _connect()
@@ -730,6 +767,19 @@ os._exit(0)
 """
 
 
+def _is_client_disconnected(sock: socket.socket | None) -> bool:
+    if sock is None:
+        return False
+    try:
+        readable, _, _ = select.select([sock], [], [], 0.0)
+        if not readable:
+            return False
+        peek = sock.recv(1, socket.MSG_PEEK)
+        return peek == b""
+    except OSError:
+        return True
+
+
 class ColabJupyterTransport:
     """Routes local HTTP requests to Colab's `127.0.0.1:<remote_port>` via Colab Jupyter WSS."""
 
@@ -742,6 +792,7 @@ class ColabJupyterTransport:
         colab_config: str | None = None,
         ca_bundle: str | None = None,
         colab_python: Path | None = None,
+        max_rpc_timeout_s: float = DEFAULT_RPC_TIMEOUT_S,
         popen_fn: Any | None = None,
     ) -> None:
         validate_colab_cli_isolation(colab_bin=colab_bin, colab_config=colab_config)
@@ -752,9 +803,12 @@ class ColabJupyterTransport:
         self.colab_config = colab_config
         self.ca_bundle = ca_bundle
         self.colab_python = colab_python or resolve_colab_python(colab_bin)
+        self.max_rpc_timeout_s = max(5.0, float(max_rpc_timeout_s))
         self._popen_fn = popen_fn or subprocess.Popen
         self._lock = threading.Lock()
+        self._cancel_event = threading.Event()
         self._proc: subprocess.Popen[str] | None = None
+        self.cancelled_requests = 0
 
     def _ensure_worker(self) -> subprocess.Popen[str]:
         if self._proc is None or self._proc.poll() is not None:
@@ -778,6 +832,42 @@ class ColabJupyterTransport:
             )
         return self._proc
 
+    def _readline_with_cancel(
+        self,
+        proc: subprocess.Popen[str],
+        *,
+        deadline_s: float,
+        client_sock: socket.socket | None = None,
+    ) -> str:
+        assert proc.stdout is not None
+        deadline = time.monotonic() + deadline_s
+        while True:
+            if self._cancel_event.is_set():
+                self.cancelled_requests += 1
+                self._terminate_locked()
+                raise httpx.ReadTimeout("Colab Jupyter RPC cancelled by bridge reset.")
+            if _is_client_disconnected(client_sock):
+                self.cancelled_requests += 1
+                # SIGTERM triggers the worker's remote kernel interrupt before exiting,
+                # preventing abandoned slow turns from stalling the next CVE.
+                self._terminate_locked()
+                raise httpx.ReadTimeout("Local client disconnected; cancelled remote Colab RPC.")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                self.cancelled_requests += 1
+                self._terminate_locked()
+                raise httpx.ReadTimeout(
+                    f"Colab Jupyter RPC exceeded bounded deadline ({deadline_s:.1f}s)."
+                )
+            wait_slice = min(0.2, remaining)
+            try:
+                ready, _, _ = select.select([proc.stdout], [], [], wait_slice)
+            except (OSError, ValueError):
+                # Fallback for mocked non-fd stdout streams in unit tests.
+                return proc.stdout.readline()
+            if ready:
+                return proc.stdout.readline()
+
     def request(
         self,
         method: str,
@@ -785,16 +875,19 @@ class ColabJupyterTransport:
         headers: dict[str, str],
         body: bytes,
         timeout_s: float,
+        *,
+        client_sock: socket.socket | None = None,
     ) -> UpstreamResponse:
         if not path.startswith("/"):
             raise BridgeConfigError(f"Upstream path must start with '/': {path!r}")
+        effective_timeout = max(1.0, min(float(timeout_s), self.max_rpc_timeout_s))
         req_line = json.dumps(
             {
                 "method": method,
                 "path": path,
                 "headers": headers,
                 "body_b64": base64.b64encode(body).decode("ascii") if body else "",
-                "timeout_s": timeout_s,
+                "timeout_s": effective_timeout,
             }
         )
         with self._lock:
@@ -803,7 +896,13 @@ class ColabJupyterTransport:
             try:
                 proc.stdin.write(req_line + "\n")
                 proc.stdin.flush()
-                raw_reply = proc.stdout.readline()
+                raw_reply = self._readline_with_cancel(
+                    proc,
+                    deadline_s=effective_timeout + 15.0,
+                    client_sock=client_sock,
+                )
+            except httpx.TimeoutException:
+                raise
             except OSError as exc:
                 self._terminate_locked()
                 raise httpx.ConnectError(f"Colab Jupyter worker I/O error: {exc}") from exc
@@ -827,13 +926,24 @@ class ColabJupyterTransport:
             body=resp_body,
         )
 
+    def reset(self) -> None:
+        """Cancel any active RPC by signaling the waiter and terminating the worker."""
+        # Signal before acquiring _lock so an in-flight _readline_with_cancel() aborts
+        # immediately rather than deadlocking reset() until the stalled RPC times out.
+        self._cancel_event.set()
+        with self._lock:
+            try:
+                self._terminate_locked()
+            finally:
+                self._cancel_event.clear()
+
     def _terminate_locked(self) -> None:
         proc = self._proc
         self._proc = None
         if proc is not None and proc.poll() is None:
             try:
                 proc.terminate()
-                proc.wait(timeout=3.0)
+                proc.wait(timeout=4.0)
             except (subprocess.TimeoutExpired, OSError):
                 try:
                     proc.kill()
@@ -842,8 +952,40 @@ class ColabJupyterTransport:
                     pass
 
     def close(self) -> None:
+        self._cancel_event.set()
         with self._lock:
-            self._terminate_locked()
+            try:
+                self._terminate_locked()
+            finally:
+                self._cancel_event.clear()
+
+
+def _resolve_model_family(
+    *,
+    configured_family: ModelFamilyOption,
+    resolved_model: str | None,
+) -> Literal["qwen38", "qwen4"]:
+    if configured_family in {"qwen38", "qwen4"}:
+        return configured_family
+    lower = (resolved_model or "").lower()
+    if any(tok in lower for tok in ("qwen4", "exp2c", "spec_ps")):
+        return "qwen4"
+    return "qwen38"
+
+
+def _normalize_reasoning_effort(raw: Any) -> ReasoningEffortOption | None:
+    if not isinstance(raw, str):
+        return None
+    tok = raw.strip().lower()
+    if tok in {"off", "none", "disabled"}:
+        return "off"
+    if tok in {"minimal", "low"}:
+        return "low"
+    if tok == "medium":
+        return "medium"
+    if tok in {"high", "xhigh", "max"}:
+        return "high"
+    return None
 
 
 def rewrite_request_model_payload(
@@ -851,8 +993,11 @@ def rewrite_request_model_payload(
     *,
     content_type: str,
     model_aliases: Mapping[str, str],
+    default_reasoning_effort: ReasoningEffortOption | None = None,
+    default_max_tokens: int | None = None,
+    model_family: ModelFamilyOption = "auto",
 ) -> tuple[bytes, bool, str | None]:
-    """Apply optional logical model aliases (`Base` vs `Tenon LoRA`) and detect streaming."""
+    """Apply model aliases plus symmetric reasoning-effort and max_tokens controls."""
     if not body or "json" not in content_type.lower():
         return body, False, None
     try:
@@ -862,12 +1007,72 @@ def rewrite_request_model_payload(
     if not isinstance(payload, dict):
         return body, False, None
 
+    mutated = False
     is_stream = bool(payload.get("stream"))
     requested_model = payload.get("model")
     resolved_model = str(requested_model) if isinstance(requested_model, str) else None
     if resolved_model and resolved_model in model_aliases:
         resolved_model = model_aliases[resolved_model]
         payload["model"] = resolved_model
+        mutated = True
+
+    is_chat_req = isinstance(payload.get("messages"), list)
+    if is_chat_req:
+        if default_max_tokens is not None and default_max_tokens > 0:
+            cap = int(default_max_tokens)
+            for key in ("max_tokens", "max_completion_tokens"):
+                if key in payload and isinstance(payload[key], int):
+                    if payload[key] > cap:
+                        payload[key] = cap
+                        mutated = True
+            if "max_tokens" not in payload and "max_completion_tokens" not in payload:
+                payload["max_tokens"] = cap
+                mutated = True
+
+        req_effort = _normalize_reasoning_effort(payload.get("reasoning_effort"))
+        effective_effort = req_effort if req_effort is not None else default_reasoning_effort
+        if effective_effort is not None:
+            family = _resolve_model_family(
+                configured_family=model_family,
+                resolved_model=resolved_model,
+            )
+            raw_ctk = payload.get("chat_template_kwargs")
+            ctk: dict[str, Any] = dict(raw_ctk) if isinstance(raw_ctk, dict) else {}
+            if effective_effort == "off":
+                # Qwen4 forbids conflicting enable_thinking + reasoning_effort; use
+                # top-level reasoning_effort='none'. Qwen3.8 uses enable_thinking=False.
+                ctk.pop("reasoning_effort", None)
+                if family == "qwen4":
+                    ctk.pop("enable_thinking", None)
+                    payload["reasoning_effort"] = "none"
+                    if ctk:
+                        payload["chat_template_kwargs"] = ctk
+                    else:
+                        payload.pop("chat_template_kwargs", None)
+                else:
+                    payload.pop("reasoning_effort", None)
+                    ctk["enable_thinking"] = False
+                    payload["chat_template_kwargs"] = ctk
+                mutated = True
+            else:
+                if family == "qwen4":
+                    # Qwen4 encoding_qwen4.py accepts ('low', 'high', 'xhigh'), never 'medium'.
+                    mapped = "low" if effective_effort == "low" else "high"
+                    ctk.pop("enable_thinking", None)
+                    ctk["reasoning_effort"] = mapped
+                    ctk["preserve_thinking"] = True
+                    payload["reasoning_effort"] = mapped
+                    payload["chat_template_kwargs"] = ctk
+                else:
+                    mapped = "xhigh" if effective_effort == "high" else effective_effort
+                    ctk["enable_thinking"] = True
+                    ctk["reasoning_effort"] = mapped
+                    ctk["preserve_thinking"] = True
+                    payload["reasoning_effort"] = mapped
+                    payload["chat_template_kwargs"] = ctk
+                mutated = True
+
+    if mutated:
         return json.dumps(payload, ensure_ascii=False).encode("utf-8"), is_stream, resolved_model
     return body, is_stream, resolved_model
 
@@ -915,14 +1120,22 @@ class VLLMLoopbackBridgeServer:
         listen_host: str = DEFAULT_LISTEN_HOST,
         listen_port: int = DEFAULT_LISTEN_PORT,
         model_aliases: Mapping[str, str] | None = None,
+        default_reasoning_effort: ReasoningEffortOption | None = None,
+        default_max_tokens: int | None = None,
+        model_family: ModelFamilyOption = "auto",
         request_timeout_s: float = DEFAULT_REQUEST_TIMEOUT_S,
         connect_timeout_s: float = DEFAULT_CONNECT_TIMEOUT_S,
         tunnels: Sequence[SupervisedProcess] = (),
         on_close: Callable[[], None] | None = None,
+        on_reset: Callable[[], None] | None = None,
     ) -> None:
         if upstream_url is None and upstream_transport is None:
             raise BridgeConfigError(
                 "VLLMLoopbackBridgeServer requires `upstream_url` or `upstream_transport`."
+            )
+        if default_max_tokens is not None and default_max_tokens < 1:
+            raise BridgeConfigError(
+                f"default_max_tokens must be >= 1, got {default_max_tokens!r}"
             )
         self.upstream_url = (
             validate_loopback_url(upstream_url, label="upstream_url")
@@ -931,9 +1144,13 @@ class VLLMLoopbackBridgeServer:
         )
         self._upstream_transport = upstream_transport
         self._on_close = on_close
+        self._on_reset = on_reset
         self.listen_host = validate_loopback_host(listen_host, label="listen_host")
         self.listen_port = validate_port(listen_port, label="listen_port", allow_zero=True)
         self.model_aliases = dict(model_aliases or {})
+        self.default_reasoning_effort = default_reasoning_effort
+        self.default_max_tokens = default_max_tokens
+        self.model_family = model_family
         self.request_timeout_s = request_timeout_s
         self.connect_timeout_s = connect_timeout_s
         self.tunnels = list(tunnels)
@@ -1033,6 +1250,9 @@ class VLLMLoopbackBridgeServer:
                         "upstream_models": upstream_models,
                         "upstream_error": upstream_error,
                         "model_aliases": bridge.model_aliases,
+                        "default_reasoning_effort": bridge.default_reasoning_effort,
+                        "default_max_tokens": bridge.default_max_tokens,
+                        "model_family": bridge.model_family,
                         "tunnels": [
                             {
                                 "name": t.name,
@@ -1050,6 +1270,11 @@ class VLLMLoopbackBridgeServer:
                 if method == "GET" and self.path == "/bridge/health":
                     self._handle_bridge_health()
                     return
+                if method == "POST" and self.path == "/bridge/reset":
+                    if bridge._on_reset is not None:
+                        bridge._on_reset()
+                    self._send_json(200, {"status": "reset", "timestamp_cst": now_cst_iso()})
+                    return
 
                 content_length = int(self.headers.get("Content-Length") or "0")
                 raw_body = self.rfile.read(content_length) if content_length > 0 else b""
@@ -1058,6 +1283,9 @@ class VLLMLoopbackBridgeServer:
                     raw_body,
                     content_type=content_type,
                     model_aliases=bridge.model_aliases,
+                    default_reasoning_effort=bridge.default_reasoning_effort,
+                    default_max_tokens=bridge.default_max_tokens,
+                    model_family=bridge.model_family,
                 )
 
                 fwd_headers = {
@@ -1081,13 +1309,23 @@ class VLLMLoopbackBridgeServer:
                             with bridge._metrics_lock:
                                 bridge.metrics.active_streams += 1
                         try:
-                            up = bridge._upstream_transport(
-                                method,
-                                self.path,
-                                fwd_headers,
-                                rpc_body,
-                                bridge.request_timeout_s,
-                            )
+                            try:
+                                up = bridge._upstream_transport(
+                                    method,
+                                    self.path,
+                                    fwd_headers,
+                                    rpc_body,
+                                    bridge.request_timeout_s,
+                                    client_sock=self.connection,
+                                )
+                            except TypeError:
+                                up = bridge._upstream_transport(
+                                    method,
+                                    self.path,
+                                    fwd_headers,
+                                    rpc_body,
+                                    bridge.request_timeout_s,
+                                )
                             if is_stream and up.status_code == 200:
                                 sse_chunks = chat_completion_json_to_sse_chunks(up.body)
                                 self.send_response(200)
@@ -1177,6 +1415,8 @@ class VLLMLoopbackBridgeServer:
                     if resp_body:
                         self.wfile.write(resp_body)
                         self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    return
                 except httpx.TimeoutException as exc:
                     with bridge._metrics_lock:
                         bridge.metrics.errors_total += 1
@@ -1333,10 +1573,39 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Optional ALIAS=TARGET_MODEL routing entry (repeatable, e.g. tenon=spec_ps).",
     )
     parser.add_argument(
+        "--default-reasoning-effort",
+        type=str,
+        choices=["off", "low", "medium", "high"],
+        default=None,
+        help=(
+            "Optional default reasoning effort injected symmetrically for Base & LoRA on "
+            "chat completions (`off` disables thinking; `low`/`medium`/`high` bounds thinking)."
+        ),
+    )
+    parser.add_argument(
+        "--default-max-tokens",
+        type=int,
+        default=None,
+        help="Optional per-turn max_tokens cap applied symmetrically to chat completions.",
+    )
+    parser.add_argument(
+        "--model-family",
+        type=str,
+        choices=["auto", "qwen38", "qwen4"],
+        default="auto",
+        help="Model family for reasoning_effort/chat_template_kwargs translation (default: auto).",
+    )
+    parser.add_argument(
         "--request-timeout-s",
         type=float,
         default=DEFAULT_REQUEST_TIMEOUT_S,
         help="Upstream read/write timeout per inference request in seconds.",
+    )
+    parser.add_argument(
+        "--rpc-timeout-s",
+        type=float,
+        default=DEFAULT_RPC_TIMEOUT_S,
+        help="Hard per-RPC deadline in seconds for `--transport colab_jupyter` (default: 120).",
     )
     parser.add_argument(
         "--expose-to-hub",
@@ -1387,6 +1656,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     upstream_transport: UpstreamTransportFn | None = None
     upstream_label: str | None = None
     on_close: Callable[[], None] | None = None
+    on_reset: Callable[[], None] | None = None
 
     if args.session:
         ca_bundle = resolve_certifi_bundle(colab_bin=args.colab_bin)
@@ -1403,10 +1673,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 colab_bin=args.colab_bin,
                 colab_config=args.colab_config,
                 ca_bundle=ca_bundle,
+                max_rpc_timeout_s=args.rpc_timeout_s,
             )
             upstream_transport = jupyter_transport.request
             upstream_label = f"colab-jupyter://{args.session}:127.0.0.1:{args.remote_port}"
             on_close = jupyter_transport.close
+            on_reset = jupyter_transport.reset
         else:
             pub_key, priv_key = validate_ssh_pubkey_path(args.identity)
             tunnel_port = args.tunnel_port or find_free_loopback_port(DEFAULT_LISTEN_HOST)
@@ -1448,9 +1720,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         listen_host=listen_host,
         listen_port=args.listen_port,
         model_aliases=model_aliases,
+        default_reasoning_effort=args.default_reasoning_effort,
+        default_max_tokens=args.default_max_tokens,
+        model_family=args.model_family,
         request_timeout_s=args.request_timeout_s,
         tunnels=tunnels,
         on_close=on_close,
+        on_reset=on_reset,
     )
 
     stop_event = threading.Event()
@@ -1488,6 +1764,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             "upstream_url": bridge.upstream_url,
             "transport": args.transport if args.session else "http_proxy",
             "model_aliases": model_aliases,
+            "default_reasoning_effort": args.default_reasoning_effort,
+            "default_max_tokens": args.default_max_tokens,
+            "model_family": args.model_family,
             "hub_reverse_endpoint": (
                 f"http://127.0.0.1:{args.hub_port}/v1" if args.expose_to_hub else None
             ),

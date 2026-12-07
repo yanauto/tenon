@@ -736,3 +736,38 @@ def test_vanilla_pi_ablation_disables_tenon_extensions_and_skills_in_real_pi(
             if isinstance(t, dict) and isinstance(t.get("function"), dict)
         }
         assert tool_names == {"read", "bash", "edit", "write"}
+
+
+@pytest.mark.skipif(not _has_real_pi(), reason="pi CLI not installed")
+def test_real_pi_honors_max_tokens_and_reasoning_effort_on_the_wire(tmp_path: Path) -> None:
+    repo_dir = tmp_path / "repo"
+    _create_vulnerable_git_repo(repo_dir)
+
+    with MockOpenAIServer(lambda _req, _turn: MockTurnResponse(content="ok")) as srv:
+        # Thinking enabled -> supportsReasoningEffort=True sends reasoning_effort + max_tokens.
+        cfg_low = PiBridgeConfig(
+            base_url=srv.base_url,
+            model_id=srv.model_id,
+            thinking_level="low",
+            max_tokens=1536,
+            timeout_s=60,
+        )
+        res_low = run_pi_headless(repo_dir, "Summarize src/app.py briefly.", cfg_low)
+        assert res_low.exit_code == 0, f"pi low thinking failed: {res_low.stderr}"
+        req_low = srv.recorded_requests[-1]
+        assert req_low.get("max_tokens") == 1536
+        assert req_low.get("reasoning_effort") == "low"
+
+        # Thinking off -> supportsReasoningEffort=False omits reasoning_effort & honors max_tokens.
+        cfg_off = PiBridgeConfig(
+            base_url=srv.base_url,
+            model_id=srv.model_id,
+            thinking_level="off",
+            max_tokens=1024,
+            timeout_s=60,
+        )
+        res_off = run_pi_headless(repo_dir, "Summarize src/app.py briefly.", cfg_off)
+        assert res_off.exit_code == 0, f"pi off thinking failed: {res_off.stderr}"
+        req_off = srv.recorded_requests[-1]
+        assert req_off.get("max_tokens") == 1024
+        assert "reasoning_effort" not in req_off

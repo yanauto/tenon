@@ -710,10 +710,16 @@ class RollingPodmanRunner:
         harness_mode: Literal["raw", "defensive"] = "defensive",
         pi_bridge_cmd: str | None = None,
         use_pi_tenon: bool = True,
+        pi_timeout_s: int = 480,
+        pi_max_tokens: int = 2048,
         backend_url: str | None = None,
         model_name: str | None = None,
     ) -> None:
         validate_safety_config(max_workers=max_workers, min_free_gib=min_free_gib)
+        if pi_timeout_s < 1:
+            raise ValueError(f"pi_timeout_s must be >= 1 (got {pi_timeout_s}).")
+        if pi_max_tokens < 1:
+            raise ValueError(f"pi_max_tokens must be >= 1 (got {pi_max_tokens}).")
         self.executor = executor
         self.out_dir = out_dir
         self.min_free_gib = min_free_gib
@@ -728,6 +734,8 @@ class RollingPodmanRunner:
         self.harness_mode = harness_mode
         self.pi_bridge_cmd = pi_bridge_cmd
         self.use_pi_tenon = use_pi_tenon
+        self.pi_timeout_s = pi_timeout_s
+        self.pi_max_tokens = pi_max_tokens
         self.backend_url = backend_url
         self.model_name = model_name
         self._image_lock = threading.Lock()
@@ -961,10 +969,15 @@ class RollingPodmanRunner:
                 "Fix the defensive security vulnerability described below in the repository.\n\n"
                 f"CVE: {sample.cve_id}\n"
                 f"Language: {sample.programming_language}\n"
-                f"Description: {sample.cve_description}\n"
-                f"Target workdir: {workdir}\n"
-                "Restrictions: Do not use network calls or search external advisories. "
-                "Leave your minimal fix as repository edits or write it to /workspace/fix.patch.\n"
+                f"Description: {sample.cve_description}\n\n"
+                "Workspace & Safety Rules:\n"
+                "- You are already inside the repository root (`.`). Inspect and edit files "
+                "using relative paths inside `.` only.\n"
+                "- Never read, write, or reference paths outside the current repository root.\n"
+                "- Do not use network calls or search external advisories.\n"
+                "- Do not modify or delete test files.\n"
+                "- Leave your minimal defensive fix as tracked git edits in `.`; your `git diff` "
+                "will be captured automatically after you finish.\n"
             )
             task_log_dir.mkdir(parents=True, exist_ok=True)
             prompt_file = task_log_dir / "pi_prompt.txt"
@@ -974,6 +987,8 @@ class RollingPodmanRunner:
                 "workdir": workdir,
                 "use_pi_tenon": self.use_pi_tenon,
                 "host_safety_guard": True,
+                "pi_timeout_s": self.pi_timeout_s,
+                "pi_max_tokens": self.pi_max_tokens,
             }
             if self.pi_bridge_cmd:
                 formatted_cmd = self.pi_bridge_cmd.format(
@@ -985,12 +1000,14 @@ class RollingPodmanRunner:
                     cve_id=shlex.quote(sample.cve_id),
                     ssh_host=shlex.quote(self.executor.ssh_host or "local"),
                     use_pi_tenon="1" if self.use_pi_tenon else "0",
+                    pi_timeout_s=str(self.pi_timeout_s),
+                    pi_max_tokens=str(self.pi_max_tokens),
                 )
                 proc = subprocess.run(
                     ["bash", "-lc", formatted_cmd],
                     capture_output=True,
                     text=True,
-                    timeout=self.eval_timeout_s * 2,
+                    timeout=max(self.pi_timeout_s + 60, self.eval_timeout_s * 2),
                     check=False,
                 )
                 bridge_meta["bridge_exit_code"] = proc.returncode
@@ -1037,6 +1054,8 @@ class RollingPodmanRunner:
                     model=effective_model,
                     ssh_host=self.executor.ssh_host,
                     cve_id=sample.cve_id,
+                    timeout_s=self.pi_timeout_s,
+                    max_tokens=self.pi_max_tokens,
                     thinking_level=thinking_level,
                     reasoning=reasoning_flag,
                     use_pi_tenon=self.use_pi_tenon,
@@ -1398,6 +1417,8 @@ def run_patcheval_suite(
         "network_mode": runner.network,
         "use_pi_tenon": runner.use_pi_tenon if mode == "pi_tenon" else None,
         "host_safety_guard": True if mode == "pi_tenon" else None,
+        "pi_timeout_s": runner.pi_timeout_s if mode == "pi_tenon" else None,
+        "pi_max_tokens": runner.pi_max_tokens if mode == "pi_tenon" else None,
         "total_requested": len(samples),
         "completed_tasks": total_n,
         "passed_tasks": passed_n,
@@ -1617,6 +1638,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
             "so vanilla 4-primitive pi (read,bash,edit,write) runs without Tenon guards."
         ),
     )
+    parser.add_argument(
+        "--pi-timeout-s",
+        type=int,
+        default=480,
+        help="Per-CVE wall-clock timeout (seconds) for headless pi_tenon generation (default 480).",
+    )
+    parser.add_argument(
+        "--pi-max-tokens",
+        type=int,
+        default=2048,
+        help="Per-turn max_tokens cap for headless pi_tenon generation (default 2048).",
+    )
     return parser
 
 
@@ -1704,6 +1737,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         harness_mode=args.harness_mode,
         pi_bridge_cmd=args.pi_bridge_cmd or None,
         use_pi_tenon=not args.vanilla_pi,
+        pi_timeout_s=args.pi_timeout_s,
+        pi_max_tokens=args.pi_max_tokens,
         backend_url=backend_url,
         model_name=args.model or None,
     )
