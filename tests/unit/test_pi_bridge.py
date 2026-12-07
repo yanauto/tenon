@@ -548,19 +548,22 @@ def test_run_container_task_hook_enforces_loopback_and_streams_patch(
     source_repo = tmp_path / "container_repo"
     _create_vulnerable_git_repo(source_repo)
     tar_buf = io.BytesIO()
-    with tarfile.open(fileobj=tar_buf, mode="w") as tf:
+    with tarfile.open(fileobj=tar_buf, mode="w:gz") as tf:
         for item in sorted(source_repo.iterdir()):
             tf.add(item, arcname=item.name)
     tar_bytes = tar_buf.getvalue()
 
     captured_patch: dict[str, str] = {}
+    seen_export_calls: list[tuple[list[str], int | None]] = []
     real_subprocess_run = subprocess.run
 
     def fake_run(cmd: Any, *args: Any, **kwargs: Any) -> Any:
-        if isinstance(cmd, list) and cmd and cmd[0] == "podman":
-            if "tar" in cmd:
+        if isinstance(cmd, list) and cmd and (cmd[0] == "podman" or cmd[0] == "ssh"):
+            joined = " ".join(cmd)
+            if "tar" in joined:
+                seen_export_calls.append((list(cmd), kwargs.get("timeout")))
                 return subprocess.CompletedProcess(cmd, 0, stdout=tar_bytes, stderr=b"")
-            if "-i" in cmd:
+            if "-i" in joined:
                 raw_in = kwargs.get("input", b"")
                 captured_patch["text"] = (
                     raw_in.decode("utf-8") if isinstance(raw_in, bytes) else str(raw_in)
@@ -615,6 +618,30 @@ def test_run_container_task_hook_enforces_loopback_and_streams_patch(
     assert meta["settled"] is True
     assert meta["patch_bytes"] > 0
     assert "SELECT name, role FROM users WHERE name = ?" in captured_patch["text"]
+    local_cmd, local_timeout = seen_export_calls[0]
+    assert "-czf" in local_cmd
+    assert "--exclude" not in " ".join(local_cmd)
+    assert local_timeout == 240
+
+    # Verify remote ssh_host="hub" path also uses gzip-compressed tar -czf with 240s timeout.
+    with MockOpenAIServer(lambda _req, _turn: MockTurnResponse(content="ok")) as srv_ssh:
+        ssh_meta = run_container_task(
+            container="tenon-pe-mock-ssh",
+            workdir="/workspace/consul",
+            prompt="Inspect repository.",
+            backend_url=srv_ssh.base_url,
+            model=srv_ssh.model_id,
+            ssh_host="hub",
+            cve_id="CVE-2021-41803",
+            use_pi_tenon=False,
+            timeout_s=60,
+        )
+    assert ssh_meta["exit_code"] == 0
+    ssh_cmd, ssh_timeout = seen_export_calls[-1]
+    assert ssh_cmd[0] == "ssh" and "hub" in ssh_cmd
+    assert "tar -C /workspace/consul -czf - ." in ssh_cmd[-1]
+    assert "--exclude" not in ssh_cmd[-1]
+    assert ssh_timeout == 240
 
     # Vanilla container ablation keeps defensive-bash-guard active by default on host
     # while stripping loop-breaker, verification-gate, and all 4 AppSec skills.

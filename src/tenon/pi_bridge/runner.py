@@ -482,6 +482,9 @@ def run_pi_headless(
     )
 
 
+DEFAULT_CONTAINER_SYNC_TIMEOUT_S = 240
+
+
 def _podman_prefix(ssh_host: str | None) -> list[str]:
     if ssh_host:
         return ["ssh", "-o", "BatchMode=yes", ssh_host, "podman"]
@@ -517,6 +520,7 @@ def run_container_task(
     ssh_host: str | None = None,
     cve_id: str | None = None,
     timeout_s: int = 480,
+    sync_timeout_s: int = DEFAULT_CONTAINER_SYNC_TIMEOUT_S,
     max_tokens: int = 2048,
     thinking_level: Literal["off", "minimal", "low", "medium", "high", "xhigh", "max"] = "off",
     reasoning: bool = False,
@@ -552,16 +556,20 @@ def run_container_task(
                 "ssh",
                 "-o",
                 "BatchMode=yes",
+                "-o",
+                "ServerAliveInterval=15",
+                "-o",
+                "ServerAliveCountMax=4",
                 ssh_host,
-                f"podman exec {shlex.quote(container)} tar -C {shlex.quote(workdir)} -cf - .",
+                f"podman exec {shlex.quote(container)} tar -C {shlex.quote(workdir)} -czf - .",
             ]
         else:
-            export_cmd = [*prefix, "exec", container, "tar", "-C", workdir, "-cf", "-", "."]
+            export_cmd = [*prefix, "exec", container, "tar", "-C", workdir, "-czf", "-", "."]
 
         export_proc = subprocess.run(
             export_cmd,
             capture_output=True,
-            timeout=90,
+            timeout=sync_timeout_s,
             check=False,
         )
         if export_proc.returncode != 0:
